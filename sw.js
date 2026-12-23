@@ -1,7 +1,7 @@
 /* Language Hub service worker — cache-first / stale-while-revalidate PWA cache */
 'use strict';
 
-const CACHE_VERSION = 'lang-hub-v3';
+const CACHE_VERSION = 'lang-hub-v4';
 const CACHE_PREFIX = 'lang-hub-';
 
 /* App shell: HTML, manifests, icons, small pictures, stroke-order JSON, CSS/JS (cached first, required for offline start) */
@@ -1030,6 +1030,7 @@ const PRECACHE_MEDIA = [
   "./jp/jlpt_lesson3.mp3",
   "./jp/jlpt_n2_guide.pdf",
   "./jp/jp_vocab_appendix.pdf",
+  "./speaking-lab/male_20s_register_guide.pdf",
   "./tr/tr_vocab_appendix.pdf",
   "./tr/turkish_travel.mp3",
   "./zh/chinese_hsk_guide.pdf",
@@ -1038,8 +1039,8 @@ const PRECACHE_MEDIA = [
   "./zh/zh_vocab_appendix.pdf"
 ];
 
-/* Rough total for the quota guard (bundle is about 20.6MB incl. stroke-order JSON) */
-const APPROX_TOTAL_BYTES = Math.ceil(20.6 * 1024 * 1024);
+/* Rough total for the quota guard (bundle is about 21.2MB incl. stroke-order JSON + register guide PDF) */
+const APPROX_TOTAL_BYTES = Math.ceil(21.2 * 1024 * 1024);
 
 const MAX_SINGLE_FILE_BYTES = 25 * 1024 * 1024;
 const BATCH_SIZE = 3;
