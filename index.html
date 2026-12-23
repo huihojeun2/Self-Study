@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>언어 학습 허브 — 4개 언어 PWA</title>
+<meta name="description" content="일본어 JLPT N2 · 중국어 HSK · 스페인어 DELE · 튀르키예 여행 회화 — 4개 언어 학습 앱 허브">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14181F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="언어 학습">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  color-scheme: light dark;
+  --ground:#F2F4F7; --card:#FFFFFF; --fill:#F3F4F6;
+  --text:#111214; --quiet:#6B7078; --faint:#9AA0A8; --line:rgba(17,18,20,.08);
+  --key:#111214; --on-key:#FFFFFF;
+  --ok:#1B7A3D; --ok-bg:rgba(27,122,61,.12);
+  --warn:#8A5A00; --warn-bg:rgba(138,90,0,.12);
+  --shadow:0 1px 2px rgba(17,18,20,.05), 0 8px 24px rgba(17,18,20,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490; --line:rgba(255,255,255,.09);
+    --key:#F4F5F7; --on-key:#111214;
+    --ok:#7FD99A; --ok-bg:rgba(127,217,154,.16);
+    --warn:#F3C56B; --warn-bg:rgba(243,197,107,.16);
+    --shadow:0 1px 2px rgba(0,0,0,.25), 0 10px 28px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+}
+a{color:inherit; text-decoration:none}
+span{display:inline-block}
+main, .top, .foot{max-width:880px; margin:0 auto; padding-left:16px; padding-right:16px}
+.top{padding-top:calc(22px + env(safe-area-inset-top)); padding-bottom:6px}
+.brand{display:flex; align-items:center; gap:12px}
+.brandmark{
+  width:46px; height:46px; flex:none; display:grid; place-items:center;
+  border-radius:14px; color:#fff; font-weight:800; font-size:22px;
+  background:linear-gradient(135deg,#14181F,#2D3646);
+  box-shadow:0 0 0 1px rgba(255,255,255,.06) inset, var(--shadow);
+}
+.eyebrow{margin:0; font-size:12px; font-weight:700; color:var(--quiet); letter-spacing:.02em}
+h1{margin:0; font-size:24px; font-weight:800; letter-spacing:-.03em; line-height:1.2}
+.lead{margin:14px 2px 0; font-size:14px; color:var(--quiet); line-height:1.55}
+
+.status{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 18px; align-items:center}
+.pill{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:7px 12px; border-radius:999px; background:var(--card);
+  border:1px solid var(--line); font-size:12.5px; font-weight:600; color:var(--quiet);
+  box-shadow:var(--shadow);
+}
+.pill .ic{width:15px; height:15px; flex:none}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--ok); display:inline-block}
+.dot.off{background:var(--warn)}
+.installbtn{
+  appearance:none; border:0; border-radius:999px; padding:8px 14px; cursor:pointer;
+  background:var(--key); color:var(--on-key); font:inherit; font-size:12.5px; font-weight:700;
+}
+.installbtn:active{transform:translateY(1px)}
+
+.grid{display:grid; gap:12px}
+@media (min-width:680px){ .grid{grid-template-columns:1fr 1fr} }
+.app{
+  position:relative; display:grid; grid-template-columns:56px 1fr 22px; column-gap:14px;
+  align-items:start; padding:16px; border-radius:20px; background:var(--card);
+  border:1px solid var(--line); box-shadow:var(--shadow);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.app:active{transform:scale(.992)}
+.app:focus-visible{outline:3px solid var(--key); outline-offset:2px}
+.tile{
+  width:56px; height:56px; border-radius:16px; display:grid; place-items:center;
+  color:#fff; font-weight:800; font-size:27px; line-height:1;
+  background:linear-gradient(135deg, var(--a1), var(--a2));
+  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;
+}
+.appbody{min-width:0; display:flex; flex-direction:column; align-items:flex-start}
+.kicker{margin:1px 0 0; font-size:11.5px; font-weight:700; color:var(--a1); letter-spacing:.01em}
+@media (prefers-color-scheme: dark){ .kicker{color:var(--a2)} }
+.title{font-size:17px; font-weight:800; line-height:1.3; letter-spacing:-.02em; margin-top:1px}
+.desc{margin-top:4px; font-size:13px; color:var(--quiet); line-height:1.5}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.chips span{
+  padding:3px 8px; border-radius:8px; background:var(--fill);
+  font-size:11.5px; font-weight:600; color:var(--quiet);
+}
+.badge{
+  margin-top:10px; display:inline-flex; align-items:center; gap:5px;
+  padding:4px 9px; border-radius:999px; font-size:11.5px; font-weight:700;
+  background:var(--warn-bg); color:var(--warn);
+}
+.badge::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+.badge[data-state="ok"]{background:var(--ok-bg); color:var(--ok)}
+.go{
+  width:22px; height:22px; display:grid; place-items:center; color:var(--faint);
+  margin-top:2px;
+}
+.go .ic{width:20px; height:20px}
+
+.guide{
+  margin:18px 0 0; padding:18px 16px; border-radius:20px; background:var(--card);
+  border:1px solid var(--line); box-shadow:var(--shadow);
+}
+.guide h2{margin:0 0 10px; font-size:16px; font-weight:800; letter-spacing:-.02em}
+.guide ol{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px}
+.guide li{font-size:13.5px; color:var(--quiet); line-height:1.55}
+.guide li b{color:var(--text); font-weight:700}
+.storage{margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); font-size:12px; color:var(--faint)}
+
+.foot{padding-top:18px; padding-bottom:calc(26px + env(safe-area-inset-bottom)); font-size:12px; color:var(--faint); text-align:center}
+.ic{width:20px; height:20px; display:inline-block; vertical-align:middle}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cache" viewBox="0 0 24 24"><path d="M4 7a8 8 0 0 1 16 0M4 12a8 8 0 0 1 16 0M12 20v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <span class="brandmark" aria-hidden="true">語</span>
+    <div>
+      <p class="eyebrow">나의 학습 홈</p>
+      <h1>언어 학습 허브</h1>
+    </div>
+  </div>
+  <p class="lead">일본어 · 중국어 · 스페인어 · 튀르키예어 학습 앱을 한 곳에서. 한 번 열어 두면 인터넷 없이도 바로 쓸 수 있어요.</p>
+</header>
+
+<main>
+  <section class="status" aria-label="연결 및 설치 상태">
+    <span class="pill"><span class="dot" id="netDot"></span><span id="netText">온라인</span></span>
+    <span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-cache"></use></svg><span id="cacheText">오프라인 캐시 확인 중…</span></span>
+    <span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-install"></use></svg><span id="installText">브라우저에서 실행 중</span></span>
+    <button type="button" class="installbtn" id="installBtn" hidden>홈 화면에 설치</button>
+  </section>
+
+  <section class="grid" aria-label="학습 앱 4개">
+      <a class="app" href="jp/" data-app="jp" style="--a1:#8E2A4B;--a2:#E36A8C">
+        <span class="tile" aria-hidden="true">あ</span>
+        <span class="appbody">
+          <span class="kicker">일본어 · JLPT N2</span>
+          <span class="title">JLPT N2 첫걸음</span>
+          <span class="desc">2027년 JLPT N2 합격 로드맵 · 오디오 3강 · 문법·한자 퀴즈 · 여행 회화</span>
+          <span class="chips"><span>오디오 3강</span><span>PDF 참고서</span><span>여행 회화 30</span></span>
+          <span class="badge" data-badge="jp" data-state="pending">오프라인 상태 확인 중…</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
+      </a>
+      <a class="app" href="zh/" data-app="zh" style="--a1:#8A4A0B;--a2:#E8A33D">
+        <span class="tile" aria-hidden="true">中</span>
+        <span class="appbody">
+          <span class="kicker">중국어 · HSK</span>
+          <span class="title">중국어 HSK 체계적 입문</span>
+          <span class="desc">2년+ 마스터리 로드맵 · 성조·병음 원리 · 오디오 2강 · HSK 단어·표현</span>
+          <span class="chips"><span>오디오 2강</span><span>PDF 참고서</span><span>로드맵 5단계</span></span>
+          <span class="badge" data-badge="zh" data-state="pending">오프라인 상태 확인 중…</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
+      </a>
+      <a class="app" href="es/" data-app="es" style="--a1:#0F5B4E;--a2:#38A38C">
+        <span class="tile" aria-hidden="true">Ñ</span>
+        <span class="appbody">
+          <span class="kicker">스페인어 · DELE A1–C1</span>
+          <span class="title">스페인어 DELE A1–C1</span>
+          <span class="desc">DELE C1 마스터리 로드맵 · 발음·동사 원리 · 오디오 2강 · 회화·시험 대비</span>
+          <span class="chips"><span>오디오 2강</span><span>PDF 가이드</span><span>A1–C1</span></span>
+          <span class="badge" data-badge="es" data-state="pending">오프라인 상태 확인 중…</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
+      </a>
+      <a class="app" href="tr/" data-app="tr" style="--a1:#8E1219;--a2:#DC2F3B">
+        <span class="tile" aria-hidden="true">Ş</span>
+        <span class="appbody">
+          <span class="kicker">튀르키예 · 여행 회화</span>
+          <span class="title">튀르키예 여행 회화</span>
+          <span class="desc">여행 두 번이면 충분한 필수 표현 30 · 단어 퀴즈 · MP3 · 치트시트 PDF</span>
+          <span class="chips"><span>회화 30</span><span>단어 퀴즈</span><span>MP3 · PDF</span></span>
+          <span class="badge" data-badge="tr" data-state="pending">오프라인 상태 확인 중…</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
+      </a>
+  </section>
+
+  <section class="guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">오프라인 · 홈 화면 설치 안내</h2>
+    <ol>
+      <li><b>오프라인 저장</b> — 앱을 한 번 열면 화면·오디오·PDF까지 이 기기에 저장돼요. 그다음부터는 비행기 모드에서도 열립니다.</li>
+      <li><b>홈 화면에 설치</b> — Chrome 오른쪽 위 <b>⋮</b> 메뉴에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 고르세요. 위의 <b>홈 화면에 설치</b> 버튼이 보이면 눌러도 됩니다.</li>
+      <li><b>앱별로 따로 설치</b> — 각 앱을 연 상태에서 같은 방법으로 설치하면 그 앱만의 이름과 아이콘으로 홈 화면에 추가돼요.</li>
+    </ol>
+    <p class="storage" id="storageText">저장 공간 확인 중…</p>
+  </section>
+</main>
+
+<footer class="foot">정적 웹 호스팅(GitHub Pages 등)에 이 폴더를 그대로 올려서 사용하세요.</footer>
+
+<script>
+(function () {
+  'use strict';
+  var PROBES = {"jp": ["jp/index.html", "jp/jlpt_lesson1.mp3", "jp/jlpt_lesson2.mp3", "jp/jlpt_lesson3.mp3"], "zh": ["zh/index.html", "zh/chinese_lesson1.mp3", "zh/chinese_lesson2.mp3"], "es": ["es/index.html", "es/spanish_lesson1.mp3", "es/spanish_lesson2.mp3"], "tr": ["tr/index.html", "tr/turkish_travel.mp3"]};
+  var KEYS = Object.keys(PROBES);
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ---------- online / offline ---------- */
+  function updateNet() {
+    var on = navigator.onLine !== false;
+    var t = $('#netText');
+    if (t) t.textContent = on ? '온라인' : '오프라인 · 저장된 내용으로 열려요';
+    var d = $('#netDot');
+    if (d) d.classList.toggle('off', !on);
+  }
+  window.addEventListener('online', updateNet);
+  window.addEventListener('offline', updateNet);
+  updateNet();
+
+  /* ---------- install state ---------- */
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+                   window.navigator.standalone === true;
+  var installText = $('#installText');
+  var installBtn = $('#installBtn');
+  var deferred = null;
+  function setInstallText(txt) { if (installText) installText.textContent = txt; }
+  if (standalone) {
+    setInstallText('앱으로 실행 중');
+  } else {
+    setInstallText('브라우저에서 실행 중 · 설치 가능');
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (installBtn && !standalone) installBtn.hidden = false;
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') {
+          installBtn.hidden = true;
+          setInstallText('홈 화면에 설치됨');
+        } else {
+          installBtn.hidden = true;
+        }
+        deferred = null;
+      }).catch(function () { deferred = null; });
+    });
+  }
+  window.addEventListener('appinstalled', function () {
+    if (installBtn) installBtn.hidden = true;
+    setInstallText('앱으로 설치됨');
+  });
+
+  /* ---------- offline cache status ---------- */
+  var cacheText = $('#cacheText');
+  var allReady = false;
+  function setBadge(key, ok) {
+    var el = document.querySelector('[data-badge="' + key + '"]');
+    if (!el) return;
+    el.dataset.state = ok ? 'ok' : 'pending';
+    el.textContent = ok ? '오프라인 준비됨' : '온라인일 때 자동 저장';
+  }
+  function probeApp(key) {
+    if (!('caches' in window)) return Promise.resolve(false);
+    var list = PROBES[key] || [];
+    return Promise.all(list.map(function (p) {
+      return caches.match(new URL(p, location.href).href).then(function (hit) { return !!hit; });
+    })).then(function (hits) { return hits.every(Boolean); });
+  }
+  function refreshCacheStatus() {
+    if (!('caches' in window)) {
+      if (cacheText) cacheText.textContent = '이 브라우저는 오프라인 캐시를 지원하지 않아요';
+      return Promise.resolve(false);
+    }
+    return Promise.all(KEYS.map(probeApp)).then(function (results) {
+      var okCount = 0;
+      results.forEach(function (ok, i) {
+        setBadge(KEYS[i], ok);
+        if (ok) okCount++;
+      });
+      allReady = okCount === KEYS.length;
+      if (cacheText) {
+        cacheText.textContent = allReady
+          ? '4개 앱 모두 오프라인 준비됨'
+          : '오프라인 저장 중… (' + okCount + '/' + KEYS.length + ')';
+      }
+      return allReady;
+    }).catch(function () { return false; });
+  }
+  var pollTimer = null, pollCount = 0;
+  function startPolling() {
+    if (pollTimer) return;
+    pollTimer = setInterval(function () {
+      pollCount++;
+      refreshCacheStatus().then(function (done) {
+        if (done || pollCount > 30) { clearInterval(pollTimer); pollTimer = null; }
+      });
+    }, 700);
+  }
+
+  /* ---------- service worker ---------- */
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
+      refreshCacheStatus();
+      startPolling();
+      if (reg.installing || reg.waiting) {
+        reg.addEventListener('updatefound', function () { startPolling(); });
+      }
+    }).catch(function () {
+      if (cacheText) cacheText.textContent = '오프라인 캐시를 사용할 수 없어요';
+    });
+    navigator.serviceWorker.ready.then(function () {
+      refreshCacheStatus();
+      startPolling();
+    }).catch(function () {});
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      refreshCacheStatus();
+      startPolling();
+    });
+  } else {
+    if (cacheText) cacheText.textContent = '이 브라우저는 오프라인 캐시를 지원하지 않아요';
+  }
+  window.addEventListener('load', function () {
+    refreshCacheStatus();
+    startPolling();
+  });
+
+  /* ---------- storage estimate ---------- */
+  var storageText = $('#storageText');
+  function fmtMB(bytes) {
+    if (!bytes && bytes !== 0) return '—';
+    var mb = bytes / (1024 * 1024);
+    if (mb >= 1024) return (mb / 1024).toFixed(1) + 'GB';
+    return (mb < 10 ? mb.toFixed(1) : Math.round(mb)) + 'MB';
+  }
+  if (navigator.storage && navigator.storage.estimate) {
+    navigator.storage.estimate().then(function (est) {
+      if (!storageText) return;
+      storageText.textContent = '오프라인 저장 사용량: 약 ' + fmtMB(est.usage) +
+        ' / 기기 허용 공간 ' + fmtMB(est.quota);
+    }).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
