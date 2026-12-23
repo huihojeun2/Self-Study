@@ -1,0 +1,58 @@
+{
+ "built_at": "2026-12-23T20:44:20+09:00",
+ "pages": [
+  {
+   "file": "index.html",
+   "key": "허브",
+   "title": "모의고사 & 공식 자료실 허브",
+   "questions": 0,
+   "size_kb": 3.7
+  },
+  {
+   "file": "official.html",
+   "key": "공식 자료실",
+   "title": "공식 기출·샘플 자료실",
+   "questions": 0,
+   "size_kb": 25.4
+  },
+  {
+   "file": "en-toeic.html",
+   "key": "en",
+   "title": "TOEIC RC 실전 풀세트 (제1회·제2회)",
+   "questions": 200,
+   "size_kb": 342.7,
+   "timer_minutes": 75
+  },
+  {
+   "file": "jp-n2.html",
+   "key": "jp",
+   "title": "JLPT N2 실전 증량 세트",
+   "questions": 60,
+   "size_kb": 145.0,
+   "timer_minutes": 70
+  },
+  {
+   "file": "zh-hsk.html",
+   "key": "zh",
+   "title": "HSK 4~6급 실전 증량 세트",
+   "questions": 60,
+   "size_kb": 124.6,
+   "timer_minutes": 65
+  },
+  {
+   "file": "es-dele.html",
+   "key": "es",
+   "title": "DELE B2~C1 실전 증량 세트",
+   "questions": 50,
+   "size_kb": 95.4,
+   "timer_minutes": 75
+  }
+ ],
+ "official_links": {
+  "total": 31,
+  "http200": 31,
+  "jlpt_maintenance_redirect": 9,
+  "checked_at": "2026-12-23T20:41:41+09:00"
+ },
+ "total_questions": 370
+}

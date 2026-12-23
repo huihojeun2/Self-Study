@@ -355,6 +355,114 @@ table.tb td:last-child, table.tb th:last-child{padding-right:0}
   .word-hz{font-size:25px}
   .ph-hz{font-size:22px}
 }
+
+/* ============ writing practice (tablet handwriting + stroke order) ============ */
+body.wr-lock{overflow:hidden}
+.wr-wrap{position:fixed; inset:0; z-index:90; display:flex; align-items:stretch; justify-content:center}
+.wr-backdrop{position:absolute; inset:0; background:rgb(0 0 0 / .5)}
+.wr-panel{position:relative; width:100%; max-width:620px; margin:0 auto; background:var(--ground); color:var(--text);
+  display:flex; flex-direction:column; gap:10px; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 18px 60px rgb(0 0 0 / .28)}
+@media (min-width:680px){
+  .wr-wrap{align-items:center; padding:18px}
+  .wr-panel{max-height:calc(100dvh - 36px); border-radius:22px; padding:18px 20px 20px}
+}
+.wr-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.wr-cat{font-size:12px; font-weight:700; color:var(--quiet)}
+.wr-titlerow{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-top:2px}
+.wr-title{font-size:36px; font-weight:700; line-height:1.1}
+.wr-sub{font-size:13px; font-weight:600; color:var(--quiet); line-height:1.45}
+.wr-tip{margin:0; font-size:12.5px; color:var(--quiet); line-height:1.5}
+.wr-close{appearance:none; border:0; width:44px; height:44px; flex:none; border-radius:50%; background:var(--fill); color:var(--text);
+  font-size:17px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center}
+.wr-close:active{transform:scale(.95)}
+.wr-nav{display:flex; align-items:center; gap:8px}
+.wr-navbtn{appearance:none; border:0; background:var(--fill); color:var(--text); font-family:inherit; font-size:13.5px; font-weight:700;
+  min-height:40px; padding:0 14px; border-radius:11px; cursor:pointer; flex:none}
+.wr-navbtn:active{transform:scale(.96)}
+.wr-navbtn:disabled{opacity:.4; cursor:default}
+.wr-pos{flex:1; text-align:center; font-size:12.5px; font-weight:700; color:var(--quiet); font-variant-numeric:tabular-nums}
+.wr-modes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; background:var(--fill); border-radius:14px; padding:4px}
+.wr-modes button{appearance:none; border:0; background:transparent; color:var(--quiet); font-family:inherit; font-size:12.5px; font-weight:700;
+  min-height:44px; padding:4px 2px; border-radius:11px; cursor:pointer; transition:background .12s ease-out, color .12s ease-out}
+.wr-modes button[aria-pressed="true"]{background:var(--card); color:var(--text); box-shadow:0 1px 4px rgb(0 0 0 / .08)}
+.wr-modes button:active{transform:scale(.97)}
+.wr-stage{display:flex; justify-content:center}
+.wr-pad{position:relative; width:100%; max-width:380px; aspect-ratio:1 / 1; background:#fff; border-radius:16px; overflow:hidden;
+  box-shadow:0 0 0 1.5px rgb(0 0 0 / .10); touch-action:none; -webkit-user-select:none; user-select:none}
+.wr-gridcv, .wr-cv{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none}
+.wr-guide{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;
+  color:#16181D; font-weight:600; line-height:1; opacity:.16; transition:opacity .15s ease-out; -webkit-user-select:none; user-select:none}
+.wr-hw{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; width:100%; max-width:380px; min-height:240px}
+.wr-hw-target{width:100%; display:flex; justify-content:center}
+.wr-hw-target svg{display:block; border-radius:16px; background:#fff; box-shadow:0 0 0 1.5px rgb(0 0 0 / .10)}
+.wr-hw-msg{font-size:13px; font-weight:600; color:var(--quiet); text-align:center; line-height:1.5; padding:14px 16px; background:var(--card); border-radius:12px}
+.wr-ctrl{display:flex; flex-direction:column; gap:8px; background:var(--card); border-radius:16px; padding:12px}
+.wr-optrow{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.wr-lab{font-size:11.5px; font-weight:700; color:var(--quiet); min-width:44px; flex:none}
+.wr-pill{display:flex; gap:2px; background:var(--fill); border-radius:11px; padding:3px; flex-wrap:wrap}
+.wr-pill button{appearance:none; border:0; background:transparent; color:var(--quiet); font-family:inherit; font-size:12.5px; font-weight:700;
+  min-height:38px; padding:0 11px; border-radius:9px; cursor:pointer; display:flex; align-items:center; gap:5px; white-space:nowrap}
+.wr-pill button[aria-pressed="true"]{background:var(--card); color:var(--text); box-shadow:0 1px 4px rgb(0 0 0 / .12)}
+.wr-pill button:disabled{opacity:.4; cursor:default}
+.wr-pill .dot{width:10px; height:10px; border-radius:50%; display:inline-block; box-shadow:inset 0 0 0 1px rgb(0 0 0 / .18)}
+.wr-pill .dot.ink{background:#16181D}
+.wr-pill .dot.navy{background:#1D3F8F}
+.wr-pill .dot.red{background:#C0281C}
+.wr-tools{display:flex; gap:8px; flex-wrap:wrap}
+.wr-tool{appearance:none; border:0; background:var(--fill); color:var(--text); font-family:inherit; font-size:13px; font-weight:700;
+  min-height:44px; padding:0 13px; border-radius:11px; cursor:pointer; flex:1 1 auto}
+.wr-tool:active{transform:scale(.97)}
+.wr-tool:disabled{opacity:.4; cursor:default}
+.wr-tool.wr-primary{background:var(--key); color:var(--on-key)}
+.wr-tool.wr-done[aria-pressed="true"]{background:var(--green-bg); color:var(--green)}
+.wr-tool.wr-mini{flex:none; min-height:40px; font-size:12.5px; padding:0 12px}
+.wr-stat{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12.5px; color:var(--quiet); font-weight:600; line-height:1.5}
+.wr-stat b{color:var(--text); font-weight:800}
+.wr-stat .wr-msg{flex-basis:100%; color:var(--text); font-weight:700}
+.wr-wordchips{display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:var(--card); border-radius:14px; padding:8px 10px}
+.wr-wordchips .wr-wlab{font-size:11.5px; font-weight:700; color:var(--quiet); margin-right:2px}
+.wr-wchip{appearance:none; border:0; background:var(--fill); color:var(--text); font-family:inherit; font-size:22px; font-weight:700;
+  min-width:44px; min-height:44px; padding:2px 8px; border-radius:11px; cursor:pointer; line-height:1.1}
+.wr-wchip[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.wr-wordinfo{font-size:12px; color:var(--quiet); font-weight:600; margin-left:2px}
+.wr-picker{display:flex; flex-direction:column; gap:8px}
+.wr-pickhead{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.wr-picklab{font-size:13px; font-weight:700}
+.wr-pickcap{font-size:11.5px; font-weight:600; color:var(--quiet)}
+.wr-groups{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px}
+.wr-groups::-webkit-scrollbar{display:none}
+.wr-gchip{flex:none; appearance:none; border:0; background:var(--fill); color:var(--text); font-family:inherit; font-size:12px; font-weight:700;
+  min-height:40px; padding:0 12px; border-radius:999px; cursor:pointer; white-space:nowrap}
+.wr-gchip[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.wr-chips{display:flex; flex-wrap:wrap; gap:5px; max-height:168px; overflow-y:auto; padding:2px; -webkit-overflow-scrolling:touch}
+.wr-chip{position:relative; appearance:none; border:0; background:var(--card); color:var(--text); font-family:inherit; font-size:21px; font-weight:600;
+  width:44px; height:44px; border-radius:10px; cursor:pointer; line-height:1; flex:none}
+.wr-chip[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.wr-chip.done::after{content:'✓'; position:absolute; top:1px; right:3px; font-size:10px; font-weight:800; color:var(--green)}
+.wr-chip[aria-pressed="true"].done::after{color:#9BE7B0}
+.wr-typebox{display:flex; align-items:center; gap:6px}
+.wr-input{flex:1; min-width:0; height:40px; border:0; border-radius:10px; background:var(--card); color:var(--text); font-family:inherit;
+  font-size:16px; font-weight:600; padding:0 12px; text-align:center}
+.wr-input::placeholder{color:var(--faint); font-size:12.5px; font-weight:600}
+
+/* entry points */
+.wr-entries{display:flex; gap:8px; flex-wrap:wrap}
+.wr-entries .btn{flex:1 1 140px; min-height:46px; font-size:13.5px; padding:0 12px}
+.kwrite{appearance:none; border:0; flex:none; width:40px; height:40px; border-radius:11px; background:var(--fill); color:var(--text);
+  font-size:16px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; margin-top:2px}
+.kwrite:active{transform:scale(.94)}
+.write-btn{appearance:none; border:0; background:var(--fill); color:var(--text); font-family:inherit; font-size:11.5px; font-weight:700;
+  min-height:34px; padding:0 12px; border-radius:999px; cursor:pointer; flex:none}
+.write-btn:active{transform:scale(.96)}
+.phrase-foot{display:flex; gap:8px; margin-top:8px}
+.wr-entry{appearance:none; border:0; width:100%; display:flex; align-items:center; gap:10px; margin-top:10px; padding:12px 15px;
+  border-radius:16px; background:var(--card); color:var(--text); font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer;
+  text-align:left; line-height:1.45}
+.wr-entry:active{transform:scale(.99)}
+.wr-entry .wr-entry-ic{font-size:20px; flex:none}
+.wr-entry small{display:block; font-size:11.5px; font-weight:600; color:var(--quiet)}
 </style>
 </head>
 <body>
@@ -430,6 +538,10 @@ table.tb td:last-child, table.tb th:last-child{padding-right:0}
     <div id="wordView">
       <div class="chips" id="lvChips" role="group" aria-label="급수 필터" style="margin-top:8px"></div>
       <p class="list-meta" id="wordMeta"></p>
+      <button type="button" class="wr-entry" id="writeAllBtn">
+        <span class="wr-entry-ic">✍️</span>
+        <span>한자 쓰기 연습장<small>태블릿 펜·손가락으로 직접 따라 쓰고, 획순 애니메이션·한 획씩 테스트로 확인해요</small></span>
+      </button>
       <div class="word-grid" id="wordGrid"></div>
     </div>
 
@@ -610,6 +722,117 @@ table.tb td:last-child, table.tb th:last-child{padding-right:0}
   </div>
 </nav>
 
+<!-- ============ 쓰기 연습 (태블릿 필기 + 획순) ============ -->
+<div class="wr-wrap" id="wrWrap" hidden>
+  <div class="wr-backdrop" id="wrBackdrop"></div>
+  <section class="wr-panel" role="dialog" aria-modal="true" aria-labelledby="wrTitle">
+    <header class="wr-head">
+      <div class="wr-head-txt">
+        <div class="wr-cat" id="wrCat"></div>
+        <div class="wr-titlerow"><span class="wr-title" id="wrTitle" lang="ja">あ</span><span class="wr-sub" id="wrSub"></span></div>
+        <p class="wr-tip" id="wrTip" hidden></p>
+      </div>
+      <button type="button" class="wr-close" id="wrClose" aria-label="쓰기 연습 닫기">✕</button>
+    </header>
+
+    <div class="wr-wordchips" id="wrWordChips" hidden></div>
+
+    <div class="wr-nav">
+      <button type="button" class="wr-navbtn" id="wrPrev">← 이전</button>
+      <span class="wr-pos" id="wrPos">1 / 1</span>
+      <button type="button" class="wr-navbtn" id="wrNext">다음 →</button>
+    </div>
+
+    <div class="wr-modes" id="wrModes" role="group" aria-label="쓰기 연습 모드">
+      <button type="button" data-wmode="draw" aria-pressed="true">🖊 자유 연습</button>
+      <button type="button" data-wmode="stroke" aria-pressed="false">▶ 획순 보기</button>
+      <button type="button" data-wmode="quiz" aria-pressed="false">✍️ 획순 테스트</button>
+    </div>
+
+    <div class="wr-stage">
+      <div class="wr-pad" id="wrPad">
+        <canvas class="wr-gridcv" id="wrGridCv" aria-hidden="true"></canvas>
+        <div class="wr-guide" id="wrGuide" lang="ja" aria-hidden="true">あ</div>
+        <canvas class="wr-cv" id="wrCv" aria-label="따라 쓰는 캔버스"></canvas>
+      </div>
+      <div class="wr-hw" id="wrHw" hidden>
+        <div class="wr-hw-target" id="wrHwTarget"></div>
+        <div class="wr-hw-msg" id="wrHwMsg" hidden></div>
+      </div>
+    </div>
+
+    <div class="wr-ctrl" id="wrDrawCtrls">
+      <div class="wr-optrow">
+        <span class="wr-lab">격자</span>
+        <div class="wr-pill" id="wrGridSel" role="group" aria-label="원고지 격자">
+          <button type="button" data-grid="tian" aria-pressed="true">田자</button>
+          <button type="button" data-grid="mi" aria-pressed="false">米자</button>
+          <button type="button" data-grid="none" aria-pressed="false">없음</button>
+        </div>
+      </div>
+      <div class="wr-optrow">
+        <span class="wr-lab">본보기</span>
+        <div class="wr-pill" id="wrGuideSel" role="group" aria-label="본보기 글자 투명도">
+          <button type="button" data-guide="strong" aria-pressed="false">진하게</button>
+          <button type="button" data-guide="soft" aria-pressed="true">연하게</button>
+          <button type="button" data-guide="off" aria-pressed="false">숨기기</button>
+        </div>
+      </div>
+      <div class="wr-optrow">
+        <span class="wr-lab">펜</span>
+        <div class="wr-pill" id="wrColorSel" role="group" aria-label="펜 색상">
+          <button type="button" data-color="ink" aria-pressed="true"><i class="dot ink"></i>검정</button>
+          <button type="button" data-color="navy" aria-pressed="false"><i class="dot navy"></i>남색</button>
+          <button type="button" data-color="red" aria-pressed="false"><i class="dot red"></i>빨강</button>
+        </div>
+        <div class="wr-pill" id="wrWidthSel" role="group" aria-label="펜 굵기">
+          <button type="button" data-width="thin" aria-pressed="false">얇게</button>
+          <button type="button" data-width="normal" aria-pressed="true">보통</button>
+          <button type="button" data-width="thick" aria-pressed="false">굵게</button>
+        </div>
+      </div>
+      <div class="wr-tools">
+        <button type="button" class="wr-tool" id="wrUndo" disabled>↶ 실행 취소</button>
+        <button type="button" class="wr-tool" id="wrClear" disabled>전체 지우기</button>
+        <button type="button" class="wr-tool wr-done" id="wrDoneBtn" aria-pressed="false">연습 완료 ✓</button>
+      </div>
+    </div>
+
+    <div class="wr-ctrl" id="wrStrokeCtrls" hidden>
+      <div class="wr-tools">
+        <button type="button" class="wr-tool wr-primary" id="wrPlay">▶ 획순 보기</button>
+        <div class="wr-pill" id="wrSpeedSel" role="group" aria-label="애니메이션 속도">
+          <button type="button" data-speed="0.5" aria-pressed="false">0.5x</button>
+          <button type="button" data-speed="1" aria-pressed="true">1x</button>
+          <button type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
+        </div>
+        <button type="button" class="wr-tool wr-primary" id="wrQuizBtn">✍️ 획순 테스트</button>
+      </div>
+      <div class="wr-stat" id="wrHwStat"></div>
+    </div>
+
+    <div class="wr-ctrl" id="wrQuizCtrls" hidden>
+      <div class="wr-stat" id="wrQuizStat"></div>
+      <div class="wr-tools">
+        <button type="button" class="wr-tool" id="wrQuizHint">💡 힌트</button>
+        <button type="button" class="wr-tool" id="wrQuizRestart">↺ 다시 풀기</button>
+        <button type="button" class="wr-tool" id="wrQuizBack">▶ 획순 보기로</button>
+      </div>
+    </div>
+
+    <div class="wr-picker">
+      <div class="wr-pickhead"><span class="wr-picklab">글자 선택</span><span class="wr-pickcap" id="wrPickCap"></span></div>
+      <div class="wr-groups" id="wrGroups" role="group" aria-label="글자 묶음"></div>
+      <div class="wr-chips" id="wrChips"></div>
+      <div class="wr-typebox">
+        <span class="wr-lab">다른 글자</span>
+        <input id="wrType" class="wr-input" type="text" maxlength="1" placeholder="한 글자 입력해 열기" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button type="button" class="wr-tool wr-mini" id="wrTypeGo">열기</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="../vendor/hanzi-writer.min.js"></script>
 <script type="application/json" id="app-data">{"meta":{"title":"중국어 HSK 체계적 입문","subtitle":"성조·병음·어순 원리부터 HSK 6급까지 — 기초 문법 11장 · 필수 어휘 · 4단계 승급 모의시험 올인원","built":"2026-12-23","wordCount":260,"quizCount":334,"phraseCount":20,"checkCount":36,"chapterCount":11,"examCount":4,"examQCount":60},"stages":[{"id":"s0","num":"0단계","when":"2~4주","title":"성조·병음 완벽 이해","goal":"소리와 표기를 “왜”까지 설명할 수 있는 상태. 단어를 외우기 전에 발음 체계를 먼저 세운다.","desc":"급수를 넘기 위한 지름길이 아니라, 평생 쓸 소리의 좌표를 잡는 단계. 여기서 대충 넘기면 뒤에서 어휘 수천 개가 기억에 붙지 않는다.","points":["성조는 절대 음높이가 아니라 **음높이의 윤곽**이다 — 5도 표기로 1성 55, 2성 35, 3성 214, 4성 51.","3성+3성은 **2성+3성**으로 변조된다(你好 ní hǎo). 3성은 뒤에 다른 성조가 오면 끝까지 올라가지 않는다(반3성).","一·不는 뒤 성조에 따라 변한다 — 不+4성 → bú(不是 bú shì), 一+4성 → yí(一个 yíge).","한어병음은 **성모+운모+성조**의 조립도다. b/p·d/t·g/k는 무기/유기 대립, j/q/x와 zh/ch/sh/r는 혀 위치가 다르다.","e(혀를 뒤로 당긴 ‘어’), ü(입술을 둥글게 ‘위’), -i(zi·zhi 계열의 특수 모음), -n/-ng 처럼 한국어에 없는 소리를 구별해 낼 수 있다."],"checks":["4성(55·35·214·51)의 높낮이 윤곽을 직접 그려 설명할 수 있다","3-3 변조 예시 5개(你好, 很好, 我很好, 买水, 很好喝)를 즉시 변조해 읽는다","모음 e(喝 hē)와 ü(绿 lǜ)를 입 모양으로 구별해 발음한다","zh·ch·sh·r(권설음)과 z·c·s(치경음)의 혀 위치를 안다","병음 성조 부호 붙이는 순서(a·o·e 우선, i·u 병렬 시 뒤 글자)를 설명할 수 있다","妈 mā·麻 má·马 mǎ·骂 mà를 듣고 성조를 구별한다"],"tip":"4성 mā·má·mǎ·mà만으로도 성조의 감각을 잡을 수 있다. 거울을 보며 입 모양이 아니라 손으로 높낮이 윤곽을 그리며 소리 낸다."},{"id":"s1","num":"1단계","when":"2~3개월","title":"HSK 1~2급 — 기본 어순·문장 뼈대","goal":"SVO 뼈대와 의문문·부정문·的·了의 기본 작동을 몸에 익힌다. 누적 어휘 300.","desc":"어순을 “영어식 뼈대(SVO) + 한국어식 꾸밈(수식어+명사)”으로 의식하며 문장을 조립한다. 단어를 외우는 시간보다 문장을 직접 조립하는 횟수가 중요하다.","points":["중국어 문장의 기본 틀은 **[주어] + [시간] + [장소] + [동사] + [목적어]**다. 我明天在学校学汉语。","Yes/No 의문문은 어순 변동 없이 문장 끝에 **吗**만 붙인다. 你是学生吗?","꾸미는 말은 명사 앞에 온다 — **红色的苹果, 我的书** (한국어·일본어와 같은 순서).","**不**(현재·미래·의지 부정)와 **没**(과거 사건의 부재, 没有)의 역할이 나뉜다.","**了**는 과거형이 아니라 변화·완료를 표시하는 상 표지다. 天冷了(날이 추워졌다).","한국어·일본어 조사는 중국어에서 **전치사(명사 앞)**나 어순으로 바뀐다 — 在学校(학교에서)."],"checks":["SVO 기본 문장 20개를 직접 조립해 말한다 (我吃米饭 등)","吗 의문문 10개와 의문사 문장(你是谁, 这是什么) 5개를 만든다","的로 꾸미는 명사구 10개 (我的书, 红色的苹果)를 말한다","不 부정문 5개와 没 부정문 5개를 구별해 쓴다","HSK 1급 단어 150개를 병음·성조와 함께 인출한다","HSK 2급 단어 150개를 인출한다 (누적 300)","듣기 문장을 받아쓰고 성조를 표기한다 (하루 5문장)"],"tip":"처음부터 문장을 통째로 소리 내어 읽는다. 단어만 외우면 성조가 단어 안에 갇히지만, 문장으로 읽으면 변조와 리듬이 함께 몸에 붙는다."},{"id":"s2","num":"2단계","when":"4~6개월","title":"HSK 3급 — 실전 문장·보어","goal":"동사 뒤에 붙는 보어와 把·被 구문을 이해한다. 누적 어휘 600.","desc":"중국어 문장이 길어지는 첫 관문. “동사 뒤에 오는 것들은 보어”라는 한 줄로 결과·방향·가능·정도 보어를 하나의 체계로 묶는다.","points":["**결과보어**: 동사 뒤에 결과를 붙인다 — 吃完(다 먹다), 看懂(읽고 이해하다), 找到(찾아내다), 听见(들리다).","**방향보어**: 来/去·上/下·进/出 — 进来(들어오다), 出去(나가다), 站起来(일어서다).","**가능보어**: 得/不로 가능·불가능 — 看得见(보인다), 听不懂(알아듣지 못하다).","**정도보어**: 동사+得+형용사 — 他说得很好(그는 말을 잘한다). 的·地·得의 쓰임 구분.","**能愿동사**: 能(능력·가능) / 会(학습된 기능) / 可以(허락) 차이.","**把자문**: 목적어를 동사 앞으로 끌어와 “처치”를 강조 — 我把书放在桌子上了(책을 책상 위에 놓았다).","**了·着·过**: 완료 了 / 지속·동반 着 / 경험 过 — 세 상 표지의 분업."],"checks":["결과보어 10개(完·好·到·见·懂·错·饱·干净…)를 동사와 조합해 말한다","방향보어 来·去가 붙은 동사 8개를 방향과 함께 쓴다","가능보어 得·不 8개(看得见/看不见…)를 만든다","정도보어 得 문장 5개 (他跑得很快 등)를 말한다","把자문 10문장을 평서문과 바꿔 쓴다","了·着·过 예문을 각각 5개씩 만든다","HSK 3급 단어 300개 인출 + 3급 독해 지문 매일 1개"],"tip":"보어는 따로 외우지 말고 “동사 + 결과”의 결합으로 통째로 외운다. 看+到·看+见·看+懂처럼 한 동사에서 갈라지게 묶으면 기억이 오래간다."},{"id":"s3","num":"3단계","when":"6~12개월","title":"HSK 4급 — 중급 독해·회화","goal":"복문과 접속사 틀, 是…的 강조 구문을 다루고 독해 속도와 작문을 만든다. 누적 어휘 1,200.","desc":"단문에서 복문으로 넘어가는 단계. 접속사 문형을 “앞 절 + 뒤 절”의 틀로 통째로 익히면 긴 문장이 저절로 나뉘어 읽힌다.","points":["**접속사 틀**: 因为…所以 / 虽然…但是 / 不但…而且 / 只要…就 / 只有…才 / 无论…都 — 부사(就·才·都)의 위치가 핵심.","**是…的** 강조 구문: 이미 일어난 일의 시간·장소·방식 강조 — 我是昨天来的(어제 온 거야).","**连动문·겸어문**: 我去商店买东西(가서 산다) / 他让我来(그가 나에게 오라고 했다).","**趋向보어 확장**: 起来·下来·出来·过去 등 비유적 의미 (想起来, 看上去).","**对比·비교**: 比字문(他比我高), 跟…一样, 不如.","**书面어와 구어** 차이, 4자성어·고정 표현 입문."],"checks":["접속사 문형 12개를 각각 2문장씩 직접 만든다","是…的 강조 구문 5문장을 말한다","비교 표현(比·跟…一样·不如) 5문장을 만든다","HSK 4급 단어 600개 인출 (누적 1,200)","4급 독해 세트 1개를 30분 안에 푼다","80자 작문을 주 2편 쓴다 (일기·의견문)","2분 자기소개·주제 말하기를 녹음해 점검한다","중국어 영상(뉴스·드라마) 5분을 자막 없이 듣는다"],"tip":"독해가 느린 이유는 대개 단어가 아니라 “문장을 끊는 위치”를 모르기 때문이다. 접속사 앞에서 끊고 주어·동사를 표시하며 읽는 연습을 한다."},{"id":"s4","num":"4단계","when":"1년 이상","title":"HSK 5~6급 — 고급·기사·논설","goal":"신문 기사·논설을 논리 구조로 읽고 요약·논평을 쓴다. 누적 어휘 5,000+.","desc":"어휘량이 아니라 문체(书面语)와 담화 구조가 승부를 가른다. 글의 논지·근거·반론을 표시하며 읽고, 요약과 논평으로 옮겨 쓴다.","points":["**문어 어휘**: 其·该·此·之·于·以·为…所 등 고급 문장 성분과 4자성어.","**담화 표지**: 首先·其次·然而·因此·总之·换言之 — 글의 논리 전개를 읽는 신호.","**기사·논설 구조**: 현상 제시 → 원인 분석 → 양측 견해 → 필자 주장 → 전망.","**어휘 층위**: 구어 / 문어 / 전문어(정치·경제·과학) 구별.","**요약·논평**: 원문의 주장과 근거를 200자로 재구성하고 자신의 입장을 덧붙인다.","**통번역 감각**: 한국어의 긴 수식 구조를 중국어 SVO 복문으로 분해한다."],"checks":["HSK 5급 단어 1,300개 인출 (누적 2,500)","HSK 6급 단어 2,500개 이상 인출 (누적 5,000+)","신문 사설·칼럼 주 1편을 정독하고 구조를 표시한다","200자 요약문을 주 1편, 400자 논평을 격주 1편 쓴다","중국 뉴스·팟캐스트를 하루 15분 듣는다","HSK 5급 모의고사 1회를 시간 엄수로 푼다","HSK 6급 모의고사 1회를 시간 엄수로 푼다","4자성어 200개를 뜻과 함께 인출한다"],"tip":"고급 어휘는 “문장 속에서” 외운다. 기사에서 만난 문장을 통째로 노트에 옮기고, 그 안에서 어휘를 바꿔 새 문장을 만든다."}],"tones":[{"name":"1성","pitch":"55","contour":"高平 — 높고 평평하게","path":"M6 12 L74 12","desc":"높은 음에서 시작해 끝까지 같은 높이로 유지한다. 영어 알파벳 ‘a’를 길게 부르는 높이.","ex":{"hz":"妈","py":"mā","ko":"엄마"}},{"name":"2성","pitch":"35","contour":"中升 — 낮은 데서 높이","path":"M6 34 Q30 28 74 9","desc":"중간 높이에서 시작해 위로 올라간다. 영어 의문문 “what?”의 끝부분처럼.","ex":{"hz":"麻","py":"má","ko":"삼(베)"}},{"name":"3성","pitch":"214","contour":"降升 — 내려갔다 올라옴","path":"M6 22 Q24 40 44 38 Q60 36 74 22","desc":"중간에서 낮게 내려갔다가 다시 중간으로 올라온다. 단, 문장 안에서는 보통 앞부분만(21) 낮게 발음된다.","ex":{"hz":"马","py":"mǎ","ko":"말"}},{"name":"4성","pitch":"51","contour":"全降 — 높은 데서 뚝","path":"M6 9 L74 38","desc":"높은 음에서 시작해 짧고 단호하게 떨어진다. 명령하는 느낌이 나므로 세게 끊어 낸다.","ex":{"hz":"骂","py":"mà","ko":"꾸짖다"}},{"name":"경성","pitch":"·","contour":"短弱 — 짧고 약하게","path":"M30 26 L50 26","dashed":true,"desc":"성조가 아니라 짧고 약하게 붙는 소리. 높이는 앞 음절이 결정한다(앞이 1·2·3성 → 높게, 4성 → 낮게).","ex":{"hz":"吗","py":"ma","ko":"(의문 표지)"}}],"basics":[{"id":"ch-tone","title":"① 성조 — 높낮이의 윤곽이 뜻을 가른다","lead":"성조는 문장에 붙는 억양(intonation)이 아니라, **한 음절 안에서** 높낮이가 움직이는 모양이다. 이 구분이 첫 번째 관문이다.","blocks":[{"t":"p","html":"중국어에서 성조를 뺀 음절은 약 400개뿐이고, 성조를 붙이면 약 1,300개가 된다. 소리의 종류가 적으니 같은 음절이라도 높낮이 윤곽을 달리해 뜻을 구별한다. 그래서 성조는 장식이 아니라 **어휘의 일부**다."},{"t":"p","html":"성조는 절대 높이가 아니라 **상대적인 윤곽**이다. 남성 화자의 1성과 여성 화자의 1성은 절대 높이가 다르지만 둘 다 “높고 평평함(55)”으로 지각된다. 赵元任의 5도 표기법은 음역을 1(가장 낮음)~5(가장 높음)로 나눠 윤곽을 적는다."},{"t":"tones"},{"t":"h","text":"꼭 알아야 할 세 가지 변조 규칙"},{"t":"bullets","items":["**3성 + 3성 → 2성 + 3성**: 你好 nǐ hǎo → ní hǎo, 很好 hěn hǎo → hén hǎo, 我很好 wǒ hěn hǎo → wó hén hǎo. 3음절 이상은 의미 단위(음보)로 묶어 변조한다 — 我 / 很好 → wǒ hén hǎo.","**반3성(半三声)**: 3성 뒤에 1·2·4성이나 경성이 오면 끝까지 올라가지 않고 낮게만(21) 발음한다. 老师 lǎoshī, 我的 wǒ de, 起来 qǐlai. 어절 끝이나 단독일 때만 214로 올라간다.","**一·不 변조**: 一(yī)은 4성 앞에서 yí(一个 yíge, 一共 yígòng), 1·2·3성 앞에서 yì(一天 yìtiān, 一起 yìqǐ). 不(bù)는 4성 앞에서 bú(不是 bú shì, 不在 bú zài), 나머지는 bù다."]},{"t":"p","html":"**성조 부호 다는 순서**: a·o·e가 있으면 그 위에, i·u가 나란히 있으면 뒤 글자 위에, ü는 점을 유지한 채 위에 붙인다(例: 流 liú, 对 duì, 女 nǚ). j·q·x 뒤의 u는 실제 발음이 ü이므로 점을 생략한다(去 qù, 学 xué, 绿 lǜ는 lü로 발음)."},{"t":"key","html":"성조는 “외우는 부호”가 아니라 음절마다 붙는 뜻 변별의 일부다. 단어를 외울 때 병음의 높낮이를 함께 몸에 새겨야 듣기와 말하기가 나중에 무너지지 않는다."}],"check":"3성 변조(3+3→2+3)와 一·不 변조를 예문에서 즉시 적용해 읽을 수 있다."},{"id":"ch-pinyin","title":"② 한어병음 — 성모·운모·성조의 조립도","lead":"병음은 영어 철자가 아니라 발음 기호다. 음절은 **(성모) + 운모 + 성조**로 조립되고, 운모는 통째로 하나의 덩어리로 움직인다.","blocks":[{"t":"p","html":"성모는 21개 자음, 운모는 39개(단운모 10 · 복운모 13 · 비운모 16), 그리고 성조가 붙는다. 한국어처럼 초성·중성·종성으로 쪼개지 않는다. 예를 들어 天 tiān은 “티안” 두 음절이 아니라 **성모 t + 운모 iān**의 한 음절이다."},{"t":"table","head":["성모 계열","병음","한국어와의 차이","발음 위치"],"widths":[22,14,30,34],"rows":[["무기음","b d g","한국어 ‘ㅂ·ㄷ·ㄱ’처럼 들리지만 실제로는 숨이 없는 무성음 [p t k]","입술·혀끝·연구개에서 막았다가 숨 없이 터뜨린다"],["유기음","p t k","한국어 ‘ㅍ·ㅌ·ㅋ’에 가깝게 숨을 세게 내보낸다","같은 자리에서 기식만 강하게"],["설면음","j q x","‘ㅈ·ㅊ·ㅅ’보다 혀가 앞쪽(입천장 앞)에 온다","입술을 펴고 혀 앞쪽에서 마찰해 낸다. j/q/x 뒤 u는 실제로 ü"],["권설음","zh ch sh r","‘ㅈ·ㅊ·ㅅ·ㄹ’과 다르다. 혀끝을 뒤로 말아 올린다","혀끝을 말아 올려 막았다가 터뜨린다. r은 혀를 말아 진동"],["치경음","z c s","‘ㅉ·ㅊ·ㅆ’처럼 혀끝이 윗니 뒤에 붙는다","혀끝을 윗니 뒤에 붙였다 떼며 낸다. zh 계열과 혀 위치로 구별"],["비음 받침","n ng","ㄴ 받침과 ㅇ 받침의 차이와 비슷","-n은 혀끝, -ng는 연구개. an/ang, en/eng 구별"]]},{"t":"h","text":"한국어 화자가 자주 틀리는 운모"},{"t":"bullets","items":["**e**: 한국어 ‘어’보다 혀를 뒤로 당긴 소리(국제음성기호로도 ‘어’와 다르다). 喝 hē(마시다), 哥哥 gēge(형), 什么 shénme.","**ü**: 입술을 둥글게 ‘위’처럼 발음한다. 女 nǚ(여자), 绿 lǜ(초록). j·q·x 뒤에는 점을 생략해 u로 쓴다 — 去 qù, 学 xué, 需要 xūyào.","**-i**: zi·ci·si의 -i와 zhi·chi·shi·ri의 -i는 ‘이’가 아니다. 성모가 길게 이어지는 소리다. 知道 zhīdao, 一次 yí cì.","**축약 표기**: uei→ui(对 duì), iou→iu(六 liù), uen→un(问 wèn). 표기는 줄었지만 소리는 활음을 짧게 스친다.","**활음(介音)**: i·u·ü가 앞에 오면 아주 짧게 스친다. 天 tiān을 “티안”, 见 jiàn을 “지안”처럼 두 음절로 읽지 않는다.","**y·w**: i·u·ü로 시작하는 음절의 표기일 뿐, 별도의 자음이 아니다 — 也 yě, 我 wǒ, 有 yǒu."]},{"t":"key","html":"병음은 “한글 자모를 하나씩 대입”해서 읽으면 안 된다. 성모 덩어리 + 운모 덩어리 + 성조로 나눠 읽는 습관을 들이면, 처음 보는 병음도 정확히 읽을 수 있다."}],"check":"e·ü·-i·-n/-ng와 j/q/x·zh/ch/sh/r의 발음 위치를 말로 설명하고 구별해 낼 수 있다."},{"id":"ch-order","title":"③ 어순 — SOV를 SVO로 바꾸는 2단계 변환","lead":"한국어·일본어는 [주어]+[목적어]+[동사](SOV)이고 조사가 명사 **뒤**에 붙는다. 중국어는 [주어]+[동사]+[목적어](SVO)이고 전치사가 명사 **앞**에 온다.","blocks":[{"t":"table","head":["뜻","한국어 (SOV)","일본어 (SOV)","중국어 (SVO)"],"widths":[17,27,27,29],"rows":[["나는 밥을 먹는다","나는(주어) 밥을(목적어) 먹는다(동사)","私は ごはんを 食べる","我 吃 米饭。 Wǒ chī mǐfàn."],["나는 내일 학교에서 공부한다","나는 내일 학교에서(장소) 공부한다","私は 明日 学校で 勉強する","我 明天 在学校 学习。 Wǒ míngtiān zài xuéxiào xuéxí."],["나는 빨간 사과를 산다","나는 빨간(수식) 사과를 산다","私は 赤い りんごを 買う","我 买 红色的 苹果。 Wǒ mǎi hóngsè de píngguǒ."],["그는 나보다 크다","그는 나보다 크다","彼は 私より 大きい","他 比 我 高。 Tā bǐ wǒ gāo."]]},{"t":"h","text":"2단계 변환법"},{"t":"bullets","items":["**① 뜻 덩어리로 쪼갠다**: 한국어·일본어 문장에서 조사를 떼고 ‘누가 / 언제 / 어디서 / 무엇을 / 어떻게 하다’를 표시한다.","**② 목적어를 동사 뒤로 보낸다**: “나는 밥을 먹는다” → “나 먹는다 밥” → 我吃米饭. 조사는 전치사(在·从·对·跟)로 바꾸고 명사 앞에 둔다 — 在学校(학교에서), 跟他(그와 함께)."]},{"t":"bullets","items":["**시간·장소는 동사 앞, 주어 뒤**: 我明天在学校学习。 주어 → 시간 → 장소 → 동사 → 목적어 순서가 기본이다.","**부사는 동사·형용사 앞**: 我也喜欢(나도 좋아한다), 他不来(그는 안 온다), 天气很好(날씨가 좋다). 很은 형용사 술어를 문장으로 만들어 주는 표지다(我是很好 × → 我很好 ✓).","**명사구는 한국어·일본어와 같은 방향**: 꾸미는 말이 명사 앞에 온다 — 红色的苹果, 我买的书(내가 산 책). 영어처럼 관계절이 명사 뒤로 가지 않는다.","**전치사구도 동사 앞**: 我对他很好(나는 그에게 잘한다), 我在家吃饭(나는 집에서 밥을 먹는다). 한국어·일본어식 후치사는 없다.","**동사는 변하지 않는다**: 인칭·수·시제로 형태가 바뀌지 않는다. 我去(나 가), 他去(그 가), 昨天我去(어제 나 갔) — 시제는 시간어와 了·过 같은 표지로 나타낸다."]},{"t":"key","html":"영어식 뼈대(SVO) + 한국어식 꾸밈(수식어+명사) + 명사 앞 전치사. 이 세 가지가 중국어 어순의 전부다. 긴 문장이 안 풀리면 주어와 동사를 먼저 찾는다."}],"check":"한국어 SOV 문장을 목적어를 뒤로 옮기는 2단계로 중국어 SVO 문장으로 바꿀 수 있다."},{"id":"ch-isolate","title":"④ 고립어 — 형태가 없으니 기능어가 문법을 맡는다","lead":"중국어는 **고립어(孤立語)**다. 동사·형용사·명사가 형태로 변하지 않고, 시제·인칭·수·격·존댓말을 어미로 붙이지 않는다. 대신 **어순**과 **기능어(虚词)**가 그 자리를 채운다.","blocks":[{"t":"p","html":"그래서 “문법 = 형태 변화 암기”라는 한국어·일본어·영어식 습관을 내려놓아야 한다. 중국어에서는 기능어 하나가 무슨 일을 맡는지 알면 문장이 저절로 풀린다. 핵심 다섯 개만 확실히 잡아도 문장의 뼈대가 보인다."},{"t":"table","head":["기능어","작동 원리 한 줄","예문"],"widths":[13,39,48],"rows":[["的 de","명사 앞에서 “A의 B”로 꾸며 주는 접속 표지","我的书 내 책 · 红色的苹果 빨간 사과 · 我买的书 내가 산 책"],["了 le","“변화·완료”를 표시하는 상(aspect) 표지 — 과거형 -ed가 아니다","我吃了饭 밥을 먹었다 · 天冷了 날이 추워졌다 · 他去北京了 그는 베이징에 갔다"],["吗 ma","평서문 끝에 붙여 어순 그대로 Yes/No 의문문을 만든다","你好吗? 잘 지내요? · 你是学生吗? 학생이에요?"],["不 bù / 没 méi","不 = 현재·미래·의지의 부정 / 没 = 과거 사건의 발생 부재","我不去 안 갈 거야 · 我没去 안 갔어 · 没有 없어"],["在 zài","① 전치사 “~에서”(동사 앞) ② 진행 “~중이다” ③ 동사 “있다”","我在家吃饭 집에서 밥 먹는다 · 我在吃饭 밥 먹는 중이다 · 他在家 그는 집에 있다"]]},{"t":"h","text":"기능어의 작동 원리, 조금 더"},{"t":"bullets","items":["**的**: ① 소유·수식 我的书 ② 명사구 명사화 红的好吃(빨간 게 맛있다) ③ 是…的 강조 我是昨天来的(어제 온 거야). 형용사가 단독 술어일 때는 的를 쓰지 않는다(我是很忙 × → 我很忙 ✓).","**了**: ① 동사 뒤의 了(완료상) 我吃了饭 ② 문장 끝의 了(상태 변화·새 정보) 他去中国了. “어제”가 있으면 과거라도 了가 꼭 있지는 않다 — 昨天我很忙. 了는 영어 과거형 -ed가 아니다.","**吗**: 어순을 바꾸지 않고 끝에 吗만 붙인다. 의문사(谁·什么·哪·怎么)가 이미 있으면 吗를 쓰지 않는다 — 你是谁? (你是谁吗? ×).","**不/没**: 不은 4성 앞에서 bú로 변조(不是 bú shì). 没는 有와 함께 没有(없다)로 굳어졌고, 了·过와 함께 쓰지 않는다(没去了 ×). “안 먹었어”는 没吃, “안 먹을 거야”는 不吃.","**在**: ① 개사 我在家吃饭(집에서 밥을 먹는다) — 동사 앞! ② 부사 我在吃饭(밥 먹는 중) — 正在 = 지금 ~중 ③ 동사 他在家(그는 집에 있다). 위치가 역할을 정한다.","**着·过**: 着 = 동작의 지속·상태 开着门(문이 열려 있다), 过 = 경험 我去过中国(중국에 가 본 적 있다). 了·着·过를 “상 표지 3형제”로 묶어 두면 편하다."]},{"t":"key","html":"형태 변화가 없으니 위치(어순)와 기능어가 역할을 나눠 맡는다. 문장이 안 풀리면 “어느 기능어가 무슨 역할을 맡았나”, “주어와 동사가 어디 있나”부터 찾는다."}],"check":"的·了·吗·不/没·在 다섯 기능어의 역할을 한 줄씩 설명하고, 예문에서 위치로 구별할 수 있다."},{"id":"ch-comp-result","title":"⑤ 보어 ① — 결과보어와 정도보어: 동사 뒤에 결과·정도를 붙인다","lead":"중국어 문장이 길어지는 첫 관문은 **보어(补语)**다. 보어는 동사·형용사 **뒤**에 와서 결과·방향·가능·정도를 보충한다. 먼저 동사 바로 뒤에 붙는 결과보어와, 得로 이어 붙이는 정도보어를 잡는다.","blocks":[{"t":"p","html":"중국어는 “동사 + 보어”로 동작의 **결과**를 표현한다. 한국어는 “다 먹었다”, “찾아냈다”처럼 동사 앞에 완성의 뜻이 붙지만, 중국어는 吃完, 找到처럼 동사 **뒤**에 붙인다. 이 어순 하나가 한국어와 달라서 처음에 자주 틀린다."},{"t":"table","head":["보어 종류","형태","뜻","예문"],"widths":[15,27,17,41],"rows":[["결과보어","동사 + 完/好/到/见/懂/错…","동작의 결과","吃完 다 먹다 · 看懂 읽고 이해하다 · 找到 찾아내다"],["방향보어","동사 + 来/去/上/下/进/出/回…","동작의 방향","进来 들어오다 · 出去 나가다 · 站起来 일어서다"],["가능보어","동사 + 得/不 + 결과·방향보어","가능·불가능","看得见 보인다 · 听不懂 알아듣지 못하다"],["정도보어","동사/형용사 + 得 + 형용사","정도의 평가","他说得很好 · 跑得很快"]]},{"t":"h","text":"결과보어 — 동사 + 결과"},{"t":"bullets","items":["**完**: 다 ~하다 — 吃完 다 먹다, 写完 다 쓰다, 看完 다 보다. 完의 “끝나다”가 함께 붙는다.","**好**: 잘 ~하다, ~해 놓다 — 做好 잘 만들다·다 해 놓다, 写好 써 놓다, 准备好 준비를 마치다.","**到**: ~에 이르다·해내다 — 找到 찾아내다, 看到 보게 되다, 收到 받다, 学到 배우게 되다.","**见**: 감각에 들어오다 — 看见 보이다, 听见 들리다, 遇见 마주치다.","**懂**: 이해하다 — 看懂 읽고 이해하다, 听懂 듣고 이해하다.","**错**: 잘못 ~하다 — 写错 잘못 쓰다, 说错 잘못 말하다, 走错 길을 잘못 들다.","**干净·饱·上·开·住**: 打扫干净 깨끗이 청소하다, 吃饱 배부르게 먹다, 关上门 문을 닫다, 打开 열다, 记住 기억해 두다."]},{"t":"p","html":"**목적어가 있으면 보어 뒤에 온다** — 我吃完了饭(나는 밥을 다 먹었다) / 他看懂了这篇文章(그는 이 글을 읽고 이해했다). 문장 끝의 了(我吃完饭了)는 변화·완료를 더 분명히 표시한다."},{"t":"h","text":"정도보어 — 동사 + 得 + 형용사"},{"t":"bullets","items":["동사(또는 형용사) 뒤에 **得 de**를 두고 “얼마나 그런지” 평가한다 — 他说得很好(그는 말을 잘한다), 她跑得很快(그녀는 달리기가 빠르다), 昨天热得不得了(어제는 엄청 더웠다).","부정형은 得를 바꾸지 않고 형용사 앞에 **不**를 둔다 — 他说得不好(말을 못한다) / 跑得不快(빠르지 않다).","의문형은 得 + 怎么样 — 他汉语说得怎么样?(그는 중국어를 어떻게 말해?)","동사가 목적어를 가지면 **동사를 한 번 더** 쓰거나 목적어를 앞에 둔다 — 他唱歌唱得很好 = 他歌儿唱得很好(그는 노래를 잘 부른다).","**得(de) · 的(de) · 地(de) 구분** — 的는 명사 앞(红色的苹果), 地는 동사 앞 부사 표지(慢慢地走), 得는 동사 뒤 정도보어 표지(跑得很快)."]},{"t":"table","head":["구조","표지 위치","예","직관"],"widths":[16,17,42,25],"rows":[["的 de","명사 앞","我的书 내 책 · 红色的苹果 빨간 사과","“~의”로 꾸밈"],["地 de","동사 앞","慢慢地走 천천히 걷다 · 高兴地说 기쁘게 말하다","“~하게”로 꾸밈"],["得 de","동사 뒤","跑得很快 빠르게 달리다 · 说得好 잘 말하다","결과·정도를 보충"]]},{"t":"key","html":"보어는 “동사 뒤에 오는 것들”이라는 한 줄로 묶는다. 결과보어는 동사 + 결과(吃完), 정도보어는 동사 + 得 + 평가(吃得很快). 목적어보다 보어가 먼저다 — 吃完了饭 ✓ / 吃饭完了 ×."}],"check":"결과보어 10개(完·好·到·见·懂·错·饱·干净…)를 동사와 묶어 쓰고, 得 정도보어로 5문장을 말한다. 的·地·得의 위치를 구별할 수 있다."},{"id":"ch-comp-dir","title":"⑥ 보어 ② — 방향보어와 가능보어: 来·去의 시점과 得·不의 가능","lead":"방향보어는 동작의 방향을, 가능보어는 그 결과의 가능·불가능을 나타낸다. **来(화자 쪽)**와 **去(화자 반대쪽)**가 시점을 표시하는 점, 가능보어가 동사와 보어 사이에 得·不를 끼우는 점이 핵심이다.","blocks":[{"t":"h","text":"단순 방향보어 — 동사 + 방향"},{"t":"table","head":["방향","뜻","동사와 결합한 예"],"widths":[14,30,56],"rows":[["来 / 去","화자 쪽으로 / 화자 반대쪽으로","进来 들어오다 · 出去 나가다 · 拿来 가져오다 · 带去 가져가다"],["上 / 下","위로 / 아래로","上来 올라오다 · 下去 내려가다 · 坐下 앉다"],["进 / 出","안으로 / 밖으로","走进来 걸어 들어오다 · 跑出去 뛰어 나가다"],["回 / 过 / 起","돌아서 / 지나서 / 위로","回来 돌아오다 · 过去 건너가다 · 站起来 일어서다"]]},{"t":"p","html":"**목적어의 위치**: 사물 목적어는 来·去 앞뒤 어디에나 올 수 있다 — 拿来一本书 = 拿一本书来(책 한 권을 가져오다). 장소 목적어는 来·去 **앞**에 온다 — 进教室来(교실로 들어오다), 回家去(집으로 돌아가다)."},{"t":"bullets","items":["**비유적 의미**도 많다 — 想起来 생각나다, 看上去 ~해 보이다, 说下去 계속 말하다, 好起来 좋아지다, 冷静下来 냉정해지다, 坚持下去 계속 견지하다.","방향보어 앞에 了를 두면 완료 — 他站了起来(그는 일어섰다), 我拿来了书(책을 가져왔다)."]},{"t":"h","text":"가능보어 — 동사 + 得/不 + 결과·방향보어"},{"t":"bullets","items":["동사와 보어 사이에 **得(가능)** 또는 **不(불가능)**를 끼운다 — 看得见 / 看不见, 听得懂 / 听不懂, 吃得完 / 吃不完, 拿得动 / 拿不动, 进得去 / 进不去, 走得动 / 走不动.","의문형 — 你听得懂吗?(알아들을 수 있어?) / 这么多菜，你吃得完吗?","**가능보어와 能愿동사 能의 차이** — 能은 조건·능력의 일반적 가능(我能说汉语 나는 중국어를 할 수 있다), 가능보어는 구체적 결과의 가능(我听得懂汉语 나는 중국어가 알아들어진다). 부정은 听不懂처럼 가능보어가 더 자연스럽다.","가능보어는 把자문·被자문에 쓸 수 없다 — 我把作业做得完 × → 我能把作业做完 ✓."]},{"t":"key","html":"방향보어는 “동작 + 방향(+시점 来/去)”, 가능보어는 “동작 + 得/不 + 결과·방향”. 听不懂은 “듣고 이해하지 못하다” — 동사 听 뒤에 得/不가 들어가면 결과의 가능 여부를 묻는 도구가 된다."}],"check":"방향보어 来·去가 붙은 동사 8개를 방향과 함께 쓰고, 가능보어 得·不 8개(看得见/看不见…)를 만들며, 能愿동사 能과의 차이를 설명할 수 있다."},{"id":"ch-ba-bei","title":"⑦ 把자문·被자문·是…的 — 목적어를 앞으로, 피동, 강조","lead":"把자문은 목적어를 동사 앞으로 끌어와 “그것을 어떻게 처리했는가”를 말하고, 被자문은 행위자를 앞세워 피동을 말한다. 是…的는 이미 일어난 일의 시간·장소·방식을 강조한다.","blocks":[{"t":"h","text":"把자문 — [주어] + 把 + 목적어 + 동사 + 처리 결과"},{"t":"table","head":["문장","구조","뜻"],"widths":[40,28,32],"rows":[["我把书放在桌子上了。","把 + 책 + 放 + 在桌子上 + 了","나는 책을 책상 위에 놓았다."],["他把礼物送给了朋友。","把 + 선물 + 送给 + 朋友 + 了","그는 선물을 친구에게 주었다."],["请把门打开。","请 + 把 + 문 + 打开","문 좀 열어 주세요."],["我把房间打扫干净了。","把 + 방 + 打扫干净 + 了","나는 방을 깨끗이 청소했다."]]},{"t":"bullets","items":["동사 뒤에 반드시 “처리 결과” 성분(보어·了·在…·给…·成…)이 온다 — 我把书放 × → 我把书放在桌子上了 ✓ / 我把书放了 ✓.","부정사(不·没)와 능원동사(想·要·能·会)는 把 **앞**에 둔다 — 我没把作业写完(숙제를 다 못 썼다), 我想把这本书看完(이 책을 다 보고 싶다).","把의 목적어는 이미 정해진 대상이어야 한다 — 我吃了一个苹果(어떤 사과를 먹었다) → 我把那个苹果吃了 ✓.","“처치·영향”의 뜻이 있어야 자연스럽다 — 认识·喜欢·有처럼 처치가 아닌 동사는 把자문에 잘 안 쓴다(我把书看了는 “책을 끝까지 봤다”로는 가능)."]},{"t":"h","text":"被자문 — [목적어] + 被 + [행위자] + 동사 + 성분"},{"t":"bullets","items":["杯子被弟弟打破了(컵이 동생에게 깨졌다), 我被他的故事感动了(나는 그의 이야기에 감동했다), 我的自行车被偷了(내 자전거가 도둑맞았다 — 행위자를 말하지 않을 때는 被만).","구어에서는 叫·让 + 행위자 + 동사도 쓴다 — 我的书让他拿走了(내 책을 그가 가져갔다).","被구문의 동사도 결과·완료 성분이 필요하다. 부정·능원동사는 被 앞에 — 没被…(당하지 않았다), 会被…(당할 것이다).","피동은 원래 “불행·어쩔 수 없는 일”의 느낌이 강하지만, 현대 중국어에서는 중립적으로도 넓게 쓴다."]},{"t":"h","text":"是…的 강조 구문 — 이미 일어난 일의 시간·장소·방식"},{"t":"bullets","items":["我是昨天来的。(어제 온 거야 — “어제”를 강조), 他是在北京学的汉语。(베이징에서 배운 거야), 你是怎么来的?(어떻게 온 거야?)","**是**는 강조할 성분 앞에, **的**는 문장 끝에 둔다. 강조 대상이 목적어면 的가 목적어 앞에 오기도 한다 — 我是昨天买的书.","의문사가 강조 대상이면 怎么·哪儿·谁를 是…的 틀 안에 넣는다 — 你是在哪儿买的?"]},{"t":"key","html":"把자문은 “목적어를 동사 앞으로 + 처리 결과”, 被자문은 “행위자 앞세워 피동 + 결과 성분”, 是…的는 “이미 일어난 일의 시간·장소·방식 강조”. 세 구문 모두 부정·능원동사는 표지(把·被·是) **앞**에 온다."}],"check":"把자문 10문장을 평서문과 바꿔 쓰고, 被자문 5문장과 是…的 강조 5문장을 말한다. 부정·능원동사의 위치를 안다."},{"id":"ch-compare","title":"⑧ 비교문 — 比·没有·跟…一样·不如·越来越","lead":"비교는 “무엇을 기준으로 누가 더 ~한가”를 말하는 틀이다. 比문에는 정도부사 很·非常가 들어가지 않는다는 점, 정도 차이는 형용사 뒤에 붙인다는 점이 핵심이다.","blocks":[{"t":"table","head":["틀","구조","예문","주의"],"widths":[16,26,32,26],"rows":[["比","A + 比 + B + 형용사","他比我高。 그는 나보다 크다.","比문에 很·非常·太는 못 쓴다"],["没有","A + 没有 + B + 형용사","我没有他高。 나는 그만큼 크지 않다.","“~만큼 ~하지 않다”"],["跟…一样","A + 跟 + B + 一样 + 형용사","我跟弟弟一样高。 나는 동생과 키가 같다.","一样은 형용사 앞"],["不如","A + 不如 + B (+ 형용사)","我不如他努力。 나는 그만큼 노력하지 못하다.","“~만 못하다”, 주관적"],["정도 차이","比 + B + 형용사 + 得多/多了/一点儿","这个比那个贵一点儿。","형용사 뒤에 붙인다"],["수량 차이","比 + B + 형용사 + 수량","他比我大三岁。","“세 살 더 많다”"],["越来越","越来越 + 형용사","天气越来越冷了。","점점 더 ~해진다"],["越…越…","越 + 동사/형용사, 越 + 형용사","越学越有意思。","~할수록 더 ~하다"]]},{"t":"bullets","items":["**更·最** — 更은 비교를 한 번 더 밀어붙일 때(他更高), 最은 여럿 중 최고(他最高). 比 없이도 쓰인다.","**不比** — 我不比他高는 “그보다 크지 않다”로, 没有보다 비교적 중립적인 부정 — 상대의 주장을 반박할 때 쓴다.","**没有 vs 不如** — 没有는 객관적 “~만 못하다”(我没有他高), 不如는 “A가 B보다 낫지 않다/못하다”는 주관적 평가(我不如他努力).","**一样**은 반드시 형용사 앞 — 跟我一样高 ✓ / 跟我高一样 ×."]},{"t":"key","html":"比문은 “A 比 B + 형용사”가 뼈대이고, 很·非常는 넣지 않는다. 정도 차이는 형용사 뒤 得多·一点儿·多了로, 수량 차이는 형용사 뒤 수량보어로 말한다."}],"check":"比·没有·跟…一样·不如·越来越·越…越…로 각 1문장씩 만들고, “他比我很高”가 왜 틀린지 설명할 수 있다."},{"id":"ch-verbs","title":"⑨ 能愿동사·겸어문·이중목적어·연동문 — 동사의 확장 틀","lead":"문장이 길어지는 또 다른 길은 동사를 하나 더하거나, 사람을 하나 더 끼워 넣는 것이다. 能愿동사 → 겸어문 → 이중목적어 → 연동문 순으로 틀을 익히면 HSK 3~4급 문장이 저절로 조립된다.","blocks":[{"t":"h","text":"能愿동사 — [주어] + 能愿동사 + 동사"},{"t":"table","head":["동사","뜻","예문","구별점"],"widths":[12,18,38,32],"rows":[["能","~할 수 있다, ~해도 된다","我能说汉语。 我能进来吗?","능력·조건·허락"],["会","~할 줄 알다, ~할 것이다","他会开车。 明天会下雨。","학습된 기능·추측"],["可以","~해도 된다, ~할 수 있다","我可以坐这儿吗?","허락, 能보다 부드럽다"],["要","원하다, ~할 것이다, ~해야 한다","我要去北京。 不要说话。","의지·필요·명령"],["想","~하고 싶다","我想喝茶。","바람"],["应该","마땅히 ~해야 한다","你应该多休息。","조언"],["必须","반드시 ~해야 한다","你必须带护照。","강한 의무"],["敢","감히 ~하다","我不敢说。","용기"]]},{"t":"p","html":"**能 vs 会** — 会는 배워서 익힌 기능(会开车, 会游泳), 能은 조건·능력·허락(今天能来, 能看见). 부정 不能은 조건 불가, 不会는 기능 없음이나 미래 추측 불가."},{"t":"h","text":"겸어문 — [주어] + 让/叫/请/使/派 + 사람 + 동사"},{"t":"bullets","items":["他让我明天去。(그가 나에게 내일 오라고 했다), 老师让我们复习。(선생님이 우리에게 복습하라고 하셨다), 我请他喝茶。(나는 그를 차에 초대했다)","使는 “~하게 만들다”는 문어적 느낌 — 这个消息使大家很高兴.(이 소식은 모두를 기쁘게 했다)","겸어문의 두 번째 동사 subject는 앞의 사람 — 부정은 두 번째 동사 앞에 온다(他让我别去. 가지 말라고 했다)."]},{"t":"h","text":"이중목적어 — [주어] + 给/送/告诉/教/借/问 + 사람 + 사물"},{"t":"bullets","items":["他给了我一本书。(그는 나에게 책 한 권을 주었다), 请告诉我你的名字。(이름을 알려 주세요), 老师教我们汉语。(선생님이 우리에게 중국어를 가르친다)","사물을 강조하면 把로 도치할 수 있다 — 他把书给了我.(그는 책을 나에게 주었다)","사람 목적어가 먼저, 사물 목적어가 뒤 — 给我书 ✓ / 给书我 ×."]},{"t":"h","text":"연동문 — 한 주어가 동작 두 개를 연달아 한다"},{"t":"bullets","items":["我去商店买东西。(가게에 가서 물건을 산다), 他坐飞机去上海。(비행기를 타고 상하이에 간다), 我请你吃饭。(밥 한 끼 사고 싶다 — 청유 표현)","동작 순서대로 붙인다 — 먼저 하는 일이 앞, 뒤에 하는 일이 뒤. 전치사구(在·从·到·跟)가 들어가면 동사 앞에 온다."]},{"t":"key","html":"能愿동사는 동사 앞, 겸어문은 “사람 + 동사”, 이중목적어는 “사람 먼저 사물 뒤”, 연동문은 “동작1 + 동작2”. 이 네 틀이면 HSK 3~4급 문장 대부분이 조립된다."}],"check":"能愿동사 8개의 차이를 말하고, 겸어문·이중목적어·연동문을 각 3문장씩 만든다."},{"id":"ch-complex","title":"⑩ 복문 연결어 — 인과·역접·조건·진행의 짝","lead":"단문에서 복문으로 넘어가는 단계다. 접속사 문형을 “앞 절 + 연결어, 뒤 절 + 연결어”의 **짝**으로 통째로 익히면 긴 문장이 저절로 나뉘어 읽힌다.","blocks":[{"t":"table","head":["관계","연결어 짝","뜻","예문"],"widths":[11,27,20,42],"rows":[["인과","因为…所以…","왜냐하면 ~이기 때문에","因为下雨了，所以我们没去。"],["인과(문어)","由于…因此/所以…","~로 인해 따라서","由于工作忙，因此没时间休息。"],["역접","虽然…但是/可是…","비록 ~이지만","虽然很难，但是他没放弃。"],["진행","不但…而且/还…","~뿐만 아니라 ~도","他不但会说英语，而且会说法语。"],["역접 강조","不但不…反而…","~하지 않을 뿐만 아니라 오히려","他不但不生气，反而笑了。"],["충분조건","只要…就…","~하기만 하면 ~한다","只要努力，就能成功。"],["유일조건","只有…才…","~해야만 비로소 ~한다","只有多练习，才能说好汉语。"],["양보조건","无论/不管…都/也…","어떤 ~라도 ~하다","无论多忙，他每天都锻炼。"],["가정","如果/要是…就…","만약 ~라면 ~한다","如果明天不下雨，我们就去公园。"],["양보가정","即使…也…","설령 ~라도","即使很累，我也要坚持。"],["기정사실","既然…就…","이왕 ~한 이상","既然来了，就好好玩吧。"],["즉시","一…就…","~하자마자 ~한다","他一回家就做作业。"],["점층","既…又…","~이기도 하고 ~이기도 하다","这个房间既干净又安静。"]]},{"t":"h","text":"연결어의 위치"},{"t":"bullets","items":["**앞 절 연결어**(因为·虽然·如果·只要·只有·无论)는 주어 앞에 오는 것이 기본, 주어 뒤에도 올 수 있다 — 因为天气冷，所以… / 天气因为冷…(덜 자연스러움).","**뒤 절 부사**(就·才·都·也)는 주어 **뒤**, 동사 **앞**에 온다 — 只要努力，你就能成功. / 只有多练，你才能说好.","**不但·不仅**은 주어 뒤에 온다 — 他不但聪明，而且很努力. 뒤 절에는 而且·还·也가 호응한다.","짝 연결어는 둘 다 쓰는 것이 정상이다 — 因为…所以…, 虽然…但是… (영어 like although…but은 금지지만 중국어는 둘 다 쓴다).","**但是·可是·不过** — 但是 가장 일반적, 可是 구어적, 不过는 부드러운 역접(그렇지만)."]},{"t":"key","html":"복문은 “관계 → 연결어 짝 → 부사 위치(주어 뒤·동사 앞)” 순으로 조립한다. 긴 문장이 안 풀리면 연결어 앞에서 끊고, 주어와 동사를 먼저 찾는다."}],"check":"연결어 문형 12개를 각 2문장씩 만들고, 就·才·都·也의 위치와 因为…所以·虽然…但是 둘 다 쓰는 이유를 설명할 수 있다."},{"id":"ch-formal","title":"⑪ HSK 5~6급 문어 문법 — 所·以·于·为…所…와 담화 표지","lead":"HSK 5~6급은 어휘량보다 **문체(书面语)**와 **담화 구조**가 승부를 가른다. 문어 표지와 논리 전개 신호를 익히면 긴 지문이 “주장 → 근거 → 반론 → 결론”으로 저절로 갈래가 잡힌다.","blocks":[{"t":"table","head":["문어 표지","뜻","예"],"widths":[15,27,58],"rows":[["其 qí","그, 그것(의)","其原因 그 원인 · 尤其 특히"],["该 gāi","해당 ~, 그","该公司 해당 회사 · 该政策 그 정책"],["此 cǐ","이, 이것","此时 이때 · 因此 따라서 · 由此可见 이로써 알 수 있다"],["之 zhī","의, ~를/을","原因之一 원인 중 하나 · 总之 요컨대"],["于 yú","~에/에서/보다","由于 ~로 인해 · 对于 ~에 대하여 · 位于 ~에 위치하다 · 高于 ~보다 높다"],["以 yǐ","~로, ~하여","以便 ~할 수 있도록 · 从而 그리하여 · 以此 이로써"],["所 suǒ","~하는 것","所说 한 말 · 所需要 필요한 것 · 为…所…"],["为…所…","~에 의해 (문어 피동)","为大家所欢迎 모두에게 환영받다 · 被…所…와 호응"],["而 ér · 则 zé","그리고·그러나 / ~하면 곧","而而且 · 否则 그렇지 않으면"],["尚 shàng · 皆 jiē","아직 / 모두","尚未 아직 ~못하다 · 皆大欢喜 모두가 기뻐하다"],["颇 pō · 亦 yì","꽤 / 또한","颇为有趣 꽤 흥미롭다 · 亦如此 또한 마찬가지"]]},{"t":"h","text":"담화 표지 — 글의 논리 전개를 읽는 신호"},{"t":"bullets","items":["**열거**: 首先 첫째 · 其次 둘째 · 再次 다시/셋째 · 最后 마지막으로 · 一方面…另一方面… 한편으로는…다른 한편으로는…","**전환·역접**: 然而 그러나 · 但是 · 不过 · 尽管如此 그럼에도 불구하고 · 相反 반대로","**인과·결론**: 因此 따라서 · 所以 · 总之 요컨대 · 总而言之 · 由此可见 이로써 알 수 있다 · 换言之 바꿔 말하면 · 换句话说","**첨가**: 此外 게다가 · 与此同时 동시에 · 不仅…而且… · 进而 나아가","**문어 연결어**: 鉴于 ~에 비추어 · 至于 ~에 관해서는 · 即便 설령 · 从而 그리하여 · 以免 ~하지 않도록 · 以便 ~할 수 있도록 · 何况 하물며 · 况且 뿐만 아니라 · 乃至 ~에 이르기까지 · 未免 ~을 면치 못하다 · 不免 ~을 면하기 어렵다 · 足以 ~하기에 충분하다 · 取决于 ~에 달려 있다 · 有助于 ~에 도움이 되다"]},{"t":"h","text":"강조·부정 문형"},{"t":"bullets","items":["**이중 부정**: 不能不 = 必须(반드시 ~해야 한다), 没有不 = 모두 ~하다(没有一个人不知道 모두 다 안다), 不得不 = 어쩔 수 없이 ~해야 한다.","**连…都/也…**: 他连名字都不会写.(그는 이름조차 못 쓴다), 连下雨天也来.(비 오는 날도 온다)","**一…都/也…(부정)**: 他一句话也没说.(그는 한 마디도 하지 않았다), 一点儿也不累.(조금도 피곤하지 않다)","**所 + 동사**: 所 + 2음절 동사 = 명사화 — 所说的话 한 말, 所做的一切 한 모든 것.","**4자성어 예**: 一举两得 일거양득 · 众所周知 주지하는 바 · 必不可少 필수불가결 · 因地制宜 지역에 맞추다 · 循序渐进 단계적으로 나아가다."]},{"t":"key","html":"고급 어휘는 “문장 속에서” 외운다. 문어 표지(其·该·此·之·于·以·所·为…所…)와 담화 표지(首先·然而·因此·总之·换言之)는 지문의 뼈대를 드러내는 신호등이다. 긴 글은 “현상 → 원인 → 양측 견해 → 필자 주장 → 전망”의 틀로 읽는다."}],"check":"문어 표지 10개를 현대어로 풀고, 담화 표지가 들어간 지문 1편의 논리 구조(주장·근거·반론)를 표시할 수 있다."}],"jpTips":{"separation":["**한 세션에 한 언어만**: 15분씩 번갈아 읽으면 중국어 성조와 일본어 피치 악센트가 서로 끌려온다. 요일(예: 월·수·금 중국어 / 화·목·토 일본어)이나 시간대를 나눠서 한다.","**높낮이 표기를 분리**: 일본어는 단어별 악센트(どこが 높은가), 중국어는 음절별 성조(55·35·214·51). 두 표기를 한 노트에 섞지 않는다.","**어순은 문장 단위로 새로 조립**: 일본어 SOV 문장에 중국어 단어만 끼워 넣으면 목적어가 동사 앞에 남는다. 중국어 연습은 항상 SVO 틀로 다시 만든다.","**한자는 뜻으로 연결, 읽기는 분리**: 같은 한자라도 일본어 음독(音読み)과 중국어 병음은 따로 저장한다. 소리 내어 읽을 때는 한 언어만 읽는다.","**함정 단어는 “금지 목록”으로**: 일본어 지식으로 뜻을 추측하면 틀리는 同形異義語를 따로 모아 외운다(아래 목록).","**시험일은 떨어뜨려**: JLPT와 HSK 목표 시기를 최소 한 달 이상 떨어뜨려, 한 번에 한 시험의 어휘·듣기에 집중한다."],"synergy":["**같은 모양 신자체는 공짜 한자**: 國→国(JP 国), 學→学(JP 学), 醫→医(JP 医), 體→体(JP 体), 會→会(JP 会), 區→区(JP 区). 일본어 신자체와 모양이 같은 간체자는 새로 쓰는 법을 배울 필요가 없다.","**비슷하지만 다른 모양만 표시**: 氣→气(JP 気), 廣→广(JP 広), 圖→图(JP 図), 鐵→铁(JP 鉄), 賣→卖(JP 売), 發→发(JP 発), 樂→乐(JP 楽), 讀→读(JP 読), 說→说(JP 説), 買→买(JP 買), 錢→钱(JP 銭).","**한국어 한자음이 중국어 어휘의 발판**: 学生 xuéshēng ↔ 학(學)생, 学校 xuéxiào ↔ 학(學)교(校), 世界 shìjiè ↔ 세(世)계(界), 时间 shíjiān ↔ 시(時)간(間), 银行 yínháng ↔ 은(銀)행(行). 뜻이 투명한 2음절 한자어는 소리만 바꾸면 된다.","**같은 형태의 2음절 한자어가 많다**: 中国=中国(ちゅうごく), 学生=学生(がくせい), 世界=世界(せかい), 学校=学校(がっこう), 新闻은 다르다(JP 新聞=신문 / ZH 新闻=뉴스). 겹치는 것은 그대로 쓰고 다른 것만 표시한다.","**주 1회 역번역 산책**: 일본어 N2 독해 지문의 한 문장을 중국어 SVO 문장으로 바꿔 보며, 조사(일본어)와 어순(중국어)이 어떻게 같은 내용을 다르게 뼈대 짓는지 확인한다."],"traps":[{"w":"手紙","zh":"shǒuzhǐ","ko":"화장지, 휴지","jp":"手紙(しょし) = 편지"},{"w":"娘","zh":"niáng","ko":"어머니, 아가씨","jp":"娘(むすめ) = 딸"},{"w":"湯","zh":"tāng","ko":"국물, 수프","jp":"湯(ゆ) = 목욕물, 온천수"},{"w":"勉強","zh":"miǎnqiǎng","ko":"억지로 하다, 억지스럽다","jp":"勉強(べんきょう) = 공부"},{"w":"汽車","zh":"qìchē","ko":"자동차 (기차는 火车)","jp":"汽車(きしゃ) = 기차"},{"w":"丈夫","zh":"zhàngfu","ko":"남편","jp":"丈夫(じょうぶ) = 튼튼함, 건강함"},{"w":"新聞","zh":"xīnwén","ko":"뉴스 (신문은 报纸)","jp":"新聞(しんぶん) = 신문"},{"w":"工作","zh":"gōngzuò","ko":"일, 직업","jp":"工作(こうさく) = 세공, 공작"},{"w":"西瓜","zh":"xīguā","ko":"수박","jp":"西瓜(すいか) = 수박 (같음! 水果와 혼동 주의)"},{"w":"先生","zh":"xiānsheng","ko":"~씨, 남편 (선생님은 老师)","jp":"先生(せんせい) = 선생님"}]},"words":[{"id":"w001","hz":"我","py":"wǒ","ko":"나, 저","note":"정자·일본어 我와 같은 글자. 중국어 1인칭은 성별·격 구분 없이 我 하나.","lv":"HSK1"},{"id":"w002","hz":"你","py":"nǐ","ko":"너, 당신","note":"亻(사람)+尔. 존칭은 您 nín. 일본어 あなた와 다른 글자.","lv":"HSK1"},{"id":"w003","hz":"好","py":"hǎo","ko":"좋다","note":"女+子. 일본어 好(よい·すく)와 같은 글자. 인사 你好의 바탕.","lv":"HSK1"},{"id":"w004","hz":"是","py":"shì","ko":"~이다","note":"일본어 是(ただし·これ)로는 거의 안 쓰지만, 중국어에서는 가장 흔한 동사.","lv":"HSK1"},{"id":"w005","hz":"不","py":"bù","ko":"아니다","note":"부정 부사. 4성 앞에서 bú로 변조 — 不是 bú shì.","lv":"HSK1"},{"id":"w006","hz":"人","py":"rén","ko":"사람","note":"일본어 人(ひと·じん)과 같은 글자. 中国人 중국 사람.","lv":"HSK1"},{"id":"w007","hz":"大","py":"dà","ko":"크다","note":"일본어 大(おおきい)와 같은 글자. 大学 대학.","lv":"HSK1"},{"id":"w008","hz":"中","py":"zhōng","ko":"가운데, 중(中)","note":"일본어 中(なか·ちゅう)과 같은 글자. 中国 중국.","lv":"HSK1"},{"id":"w009","hz":"国","py":"guó","ko":"나라","note":"번체 國 → 간체 国. 일본 신자체 国과 같은 모양.","lv":"HSK1"},{"id":"w010","hz":"学","py":"xué","ko":"배우다","note":"번체 學 → 간체 学. 일본 신자체 学과 같은 모양.","lv":"HSK1"},{"id":"w011","hz":"学生","py":"xuésheng","ko":"학생","note":"일본어 学生(がくせい)과 같은 단어·같은 글자.","lv":"HSK1"},{"id":"w012","hz":"老师","py":"lǎoshī","ko":"선생님","note":"師→师. 일본어 先生(せんせい)과 달리 중국어 先生은 “~씨·남편”.","lv":"HSK1"},{"id":"w013","hz":"中国","py":"Zhōngguó","ko":"중국","note":"일본어 中国(ちゅうごく)과 같은 글자·단어.","lv":"HSK1"},{"id":"w014","hz":"水","py":"shuǐ","ko":"물","note":"일본어 水(みず)와 같은 글자. 喝水 물을 마시다.","lv":"HSK1"},{"id":"w015","hz":"茶","py":"chá","ko":"차","note":"일본어 茶(ちゃ)와 같은 글자.","lv":"HSK1"},{"id":"w016","hz":"书","py":"shū","ko":"책","note":"書→书. 일본어는 책을 本(ほん)이라고 더 많이 쓴다.","lv":"HSK1"},{"id":"w017","hz":"看","py":"kàn","ko":"보다, 읽다","note":"일본어 看(かん)과 같은 글자. 看书 책을 읽다.","lv":"HSK1"},{"id":"w018","hz":"买","py":"mǎi","ko":"사다","note":"買→买. 卖 mài(팔다)와 한 획 차이 — 买에는 十이 없다.","lv":"HSK1"},{"id":"w019","hz":"东西","py":"dōngxi","ko":"물건","note":"東→东. “동서”가 아니라 물건 뜻일 때 西를 경성으로 읽는다.","lv":"HSK1"},{"id":"w020","hz":"多少","py":"duōshao","ko":"얼마","note":"일본어 多少(たしょう)는 “약간”, 중국어 多少는 의문사 “얼마”.","lv":"HSK1"},{"id":"w021","hz":"个","py":"gè","ko":"양사 (개)","note":"個→个. 중국어 명사는 거의 모두 양사와 짝을 이룬다 — 一个, 这个.","lv":"HSK1"},{"id":"w022","hz":"这","py":"zhè","ko":"이, 이것","note":"這→这. 这个 zhège 이것.","lv":"HSK1"},{"id":"w023","hz":"那","py":"nà","ko":"그, 저것","note":"일본어 那(な)와 같은 글자. 那个 nàge 그것.","lv":"HSK1"},{"id":"w024","hz":"哪","py":"nǎ","ko":"어느, 어디","note":"口+那. 哪儿 nǎr 어디. 那(그)와 성조로 구별된다.","lv":"HSK1"},{"id":"w025","hz":"谁","py":"shéi","ko":"누구","note":"誰→谁. shuí/shéi 둘 다 표준 발음.","lv":"HSK1"},{"id":"w026","hz":"什么","py":"shénme","ko":"무엇","note":"什麼→什么. 甚→什, 麼→么.","lv":"HSK1"},{"id":"w027","hz":"怎么","py":"zěnme","ko":"어떻게","note":"怎麽→怎么. 怎么样 zěnmeyàng 어떠세요.","lv":"HSK1"},{"id":"w028","hz":"现在","py":"xiànzài","ko":"지금","note":"現→现. “현재”.","lv":"HSK1"},{"id":"w029","hz":"今天","py":"jīntiān","ko":"오늘","note":"今+天. 明天 내일, 昨天 어제.","lv":"HSK1"},{"id":"w030","hz":"明天","py":"míngtiān","ko":"내일","note":"일본어 明天(みょうにち)는 문어, 중국어는 일상어.","lv":"HSK1"},{"id":"w031","hz":"昨天","py":"zuótiān","ko":"어제","note":"昨+天. 昨天과 明天은 天을 같은 글자로 쓴다.","lv":"HSK1"},{"id":"w032","hz":"星期","py":"xīngqī","ko":"요일, 주","note":"星期一 월요일 — 숫자로 요일을 만든다. 일본어 曜日 체계와 다르다.","lv":"HSK1"},{"id":"w033","hz":"朋友","py":"péngyou","ko":"친구","note":"일본어 朋友(ほうゆう)는 문어, 중국어는 일상어.","lv":"HSK1"},{"id":"w034","hz":"家","py":"jiā","ko":"집, 가족","note":"일본어 家(いえ)와 같은 글자. 回家 집에 가다.","lv":"HSK1"},{"id":"w035","hz":"学校","py":"xuéxiào","ko":"학교","note":"일본어 学校(がっこう)과 같은 단어·같은 글자.","lv":"HSK1"},{"id":"w036","hz":"医院","py":"yīyuàn","ko":"병원","note":"醫→医. 일본어 医院(いいん)과 같은 단어.","lv":"HSK1"},{"id":"w037","hz":"工作","py":"gōngzuò","ko":"일, 일하다","note":"일본어 工作(こうさく)은 “세공”, 중국어는 “일·직업”.","lv":"HSK1"},{"id":"w038","hz":"喜欢","py":"xǐhuan","ko":"좋아하다","note":"歡→欢. 喜欢 + 목적어 (我喜欢茶).","lv":"HSK1"},{"id":"w039","hz":"苹果","py":"píngguǒ","ko":"사과","note":"蘋→苹. 일본어 りんご는 林檎(문어).","lv":"HSK1"},{"id":"w040","hz":"水果","py":"shuǐguǒ","ko":"과일","note":"일본어 水果(すいか)는 “수박”! 중국어 수박은 西瓜 xīguā.","lv":"HSK1"},{"id":"w041","hz":"米饭","py":"mǐfàn","ko":"밥","note":"米+飯→饭. 쌀로 지은 밥.","lv":"HSK1"},{"id":"w042","hz":"漂亮","py":"piàoliang","ko":"예쁘다","note":"漂+亮. 형용사 술어로 她很漂亮.","lv":"HSK1"},{"id":"w043","hz":"小","py":"xiǎo","ko":"작다","note":"일본어 小(ちいさい)와 같은 글자.","lv":"HSK1"},{"id":"w044","hz":"多","py":"duō","ko":"많다","note":"일본어 多(おおい)와 같은 글자.","lv":"HSK1"},{"id":"w045","hz":"少","py":"shǎo","ko":"적다","note":"일본어 少(すくない)와 같은 글자.","lv":"HSK1"},{"id":"w046","hz":"冷","py":"lěng","ko":"춥다","note":"일본어 冷(つめたい)과 같은 글자.","lv":"HSK1"},{"id":"w047","hz":"热","py":"rè","ko":"덥다","note":"熱→热. 일본어 熱(あつい)과 같은 뜻.","lv":"HSK1"},{"id":"w048","hz":"开","py":"kāi","ko":"열다, 켜다","note":"開→开. 开车 운전하다, 开门 문을 열다.","lv":"HSK1"},{"id":"w049","hz":"坐","py":"zuò","ko":"앉다, (차를) 타다","note":"일본어 坐(ざ)와 같은 글자. 坐车 차를 타다.","lv":"HSK1"},{"id":"w050","hz":"来","py":"lái","ko":"오다","note":"來→来. 回来 돌아오다.","lv":"HSK1"},{"id":"w051","hz":"去","py":"qù","ko":"가다","note":"일본어 去(きょ)와 같은 글자. qù의 u는 ü 발음.","lv":"HSK1"},{"id":"w052","hz":"回","py":"huí","ko":"돌아가다","note":"일본어 回(かい)와 같은 글자. 回家 집에 돌아가다.","lv":"HSK1"},{"id":"w053","hz":"吃","py":"chī","ko":"먹다","note":"일본어 吃(きつ)와 같은 글자.","lv":"HSK1"},{"id":"w054","hz":"喝","py":"hē","ko":"마시다","note":"일본어 喝(かつ)과 뜻이 다르다. e는 혀를 뒤로 당긴 ‘어’ 소리.","lv":"HSK1"},{"id":"w055","hz":"写","py":"xiě","ko":"쓰다","note":"寫→写. 写字 글씨를 쓰다.","lv":"HSK1"},{"id":"w056","hz":"读","py":"dú","ko":"읽다","note":"讀→读. 일본 신자체 読과 비슷하지만 讠+卖 모양.","lv":"HSK1"},{"id":"w057","hz":"说","py":"shuō","ko":"말하다","note":"說→说. 일본 신자체 説과 비슷하지만 讠+兑 모양.","lv":"HSK1"},{"id":"w058","hz":"听","py":"tīng","ko":"듣다","note":"聽→听. 听音乐 음악을 듣다.","lv":"HSK1"},{"id":"w059","hz":"钱","py":"qián","ko":"돈","note":"錢→钱. 일본 신자체 銭과 모양이 비슷하다.","lv":"HSK1"},{"id":"w060","hz":"商店","py":"shāngdiàn","ko":"가게","note":"일본어 商店(しょうてん)과 같은 글자·단어.","lv":"HSK1"},{"id":"w061","hz":"卖","py":"mài","ko":"팔다","note":"賣→卖. 买 mǎi(사다)와 한 획 차이.","lv":"HSK2"},{"id":"w062","hz":"等","py":"děng","ko":"기다리다","note":"일본어 等(とう)과 같은 글자. 等一下 잠깐만.","lv":"HSK2"},{"id":"w063","hz":"高","py":"gāo","ko":"높다, 키가 크다","note":"일본어 高(たかい)와 같은 글자.","lv":"HSK2"},{"id":"w064","hz":"快","py":"kuài","ko":"빠르다","note":"일본어 快(こころよい)와 뜻이 다르다.","lv":"HSK2"},{"id":"w065","hz":"慢","py":"màn","ko":"느리다","note":"일본어 慢(おそい)와 같은 뜻.","lv":"HSK2"},{"id":"w066","hz":"新","py":"xīn","ko":"새롭다","note":"일본어 新(あたらしい)와 같은 글자.","lv":"HSK2"},{"id":"w067","hz":"走","py":"zǒu","ko":"걷다, 가다","note":"일본어 走る(달리다)와 달리 중국어 走는 “걷다”. 走路 길을 걷다.","lv":"HSK2"},{"id":"w068","hz":"快乐","py":"kuàilè","ko":"즐겁다, 행복하다","note":"樂→乐. 일본어 快乐(쾌락)과 달리 형용사로 “즐겁다”.","lv":"HSK2"},{"id":"w069","hz":"觉得","py":"juéde","ko":"~라고 느끼다","note":"覺→觉. 我觉得很好 나는 좋다고 느낀다.","lv":"HSK2"},{"id":"w070","hz":"知道","py":"zhīdao","ko":"알다","note":"일본어 知道(ちどう)는 문어로만 쓰인다.","lv":"HSK2"},{"id":"w071","hz":"时间","py":"shíjiān","ko":"시간","note":"時→时, 間→间. 일본어 時間(じかん)과 같은 단어.","lv":"HSK2"},{"id":"w072","hz":"为什么","py":"wèishénme","ko":"왜","note":"為→为. 为什么(왜) + 吗 × — 의문사가 있으면 吗는 안 쓴다.","lv":"HSK2"},{"id":"w073","hz":"银行","py":"yínháng","ko":"은행","note":"銀→银, 行을 háng로 읽는다! 일본어 銀行(ぎんこう)과 글자는 같다.","lv":"HSK3"},{"id":"w074","hz":"旧","py":"jiù","ko":"낡다, 오래되다","note":"舊→旧. 新(새것)의 반대.","lv":"HSK3"},{"id":"w075","hz":"地铁","py":"dìtiě","ko":"지하철","note":"鐵→铁. 일본어 地下鉄(ちかてつ)과 비슷한 조어.","lv":"HSK3"},{"id":"w076","hz":"地图","py":"dìtú","ko":"지도","note":"圖→图. 일본어 地図(ちず)와 비슷한 조어.","lv":"HSK3"},{"id":"w077","hz":"洗手间","py":"xǐshǒujiān","ko":"화장실","note":"間→间. 글자 그대로 “손 씻는 곳”.","lv":"HSK3"},{"id":"w078","hz":"菜单","py":"càidān","ko":"메뉴판","note":"單→单. 菜는 “요리·채소”.","lv":"HSK3"},{"id":"w079","hz":"准备","py":"zhǔnbèi","ko":"준비하다","note":"準→准, 備→备.","lv":"HSK3"},{"id":"w080","hz":"简单","py":"jiǎndān","ko":"간단하다","note":"簡→简, 單→单.","lv":"HSK3"},{"id":"w081","hz":"努力","py":"nǔlì","ko":"노력하다","note":"일본어 努力(どりょく)과 같은 단어.","lv":"HSK3"},{"id":"w082","hz":"世界","py":"shìjiè","ko":"세계","note":"일본어 世界(せかい)와 같은 단어. 世의 발음은 shì.","lv":"HSK3"},{"id":"w083","hz":"新闻","py":"xīnwén","ko":"뉴스","note":"聞→闻. 일본어 新聞(しんぶん)은 “신문” — 중국어 신문은 报纸.","lv":"HSK3"},{"id":"w084","hz":"小心","py":"xiǎoxīn","ko":"조심하다","note":"일본어 小心(しょうしん)은 “소심”, 중국어는 “조심”.","lv":"HSK3"},{"id":"w085","hz":"迟到","py":"chídào","ko":"지각하다","note":"遲→迟. 일본어 遅刻(ちこく)과 다른 조어.","lv":"HSK3"},{"id":"w086","hz":"礼物","py":"lǐwù","ko":"선물","note":"禮→礼. 일본어에 없는 말(贈り物).","lv":"HSK3"},{"id":"w087","hz":"护照","py":"hùzhào","ko":"여권","note":"護→护. 일본어 旅券(りょけん).","lv":"HSK3"},{"id":"w088","hz":"行李箱","py":"xínglixiāng","ko":"여행 가방","note":"行이 “다닐 행” — 旅行의 行.","lv":"HSK3"},{"id":"w089","hz":"照相机","py":"zhàoxiàngjī","ko":"카메라","note":"機→机. 일본어 写真機(しゃしんき).","lv":"HSK3"},{"id":"w090","hz":"害怕","py":"hàipà","ko":"무서워하다, 두려워하다","note":"怕가 “두려워하다”. 我很害怕.","lv":"HSK3"},{"id":"w091","hz":"环境","py":"huánjìng","ko":"환경","note":"環→环. 일본어 環境(かんきょう)과 같은 단어.","lv":"HSK3"},{"id":"w092","hz":"习惯","py":"xíguàn","ko":"습관, 익숙하다","note":"習→习, 慣→惯. 일본어 習慣(しゅうかん)과 같은 단어. 习惯了 익숙해졌다.","lv":"HSK3"},{"id":"w093","hz":"中间","py":"zhōngjiān","ko":"중간, 사이","note":"間→间. 中間(ちゅうかん)과 같은 글자.","lv":"HSK3"},{"id":"w094","hz":"关系","py":"guānxi","ko":"관계","note":"關→关, 係→系. 没关系 괜찮아요.","lv":"HSK3"},{"id":"w095","hz":"结束","py":"jiéshù","ko":"끝나다, 끝내다","note":"結→结. 일본어 結束(けっそく)은 “결속” — 뜻이 다르다.","lv":"HSK3"},{"id":"w096","hz":"解决","py":"jiějué","ko":"해결하다","note":"決→决. 問題를 解决.","lv":"HSK3"},{"id":"w097","hz":"关心","py":"guānxīn","ko":"관심을 갖다, 걱정해 주다","note":"關→关. 关心别人 남을 배려하다.","lv":"HSK3"},{"id":"w098","hz":"放心","py":"fàngxīn","ko":"안심하다","note":"放+心 “마음을 놓다”. 请放心 안심하세요.","lv":"HSK3"},{"id":"w099","hz":"很","py":"hěn","ko":"매우","note":"형용사 술어 앞에 붙는 정도부사. 我很好는 “나는 좋다” — 很은 “매우”보다 문장을 완성하는 역할이 크다.","lv":"HSK1"},{"id":"w100","hz":"有","py":"yǒu","ko":"있다, 가지다","note":"반대는 没有(없다). 我有一个问题 나에게 문제가 하나 있다.","lv":"HSK1"},{"id":"w101","hz":"没有","py":"méiyǒu","ko":"없다","note":"有의 부정. “안 먹었다”도 没吃 — 没는 과거 사건의 부정에도 쓴다.","lv":"HSK1"},{"id":"w102","hz":"一","py":"yī","ko":"하나, 1","note":"4성 앞에서 yí(一个 yíge), 1·2·3성 앞에서 yì(一天 yìtiān)로 변조.","lv":"HSK1"},{"id":"w103","hz":"二","py":"èr","ko":"둘, 2","note":"수를 셀 때는 二, 양사 앞에서는 两 liǎng(两个人 두 사람).","lv":"HSK1"},{"id":"w104","hz":"三","py":"sān","ko":"셋, 3","note":"삼(三) — 한국 한자음과 비슷하다. 星期三 수요일.","lv":"HSK1"},{"id":"w105","hz":"会","py":"huì","ko":"~할 줄 알다, ~할 것이다","note":"학습된 기능(会开车)이나 미래 추측(明天会下雨)에 쓴다. 能은 능력·가능.","lv":"HSK1"},{"id":"w106","hz":"请","py":"qǐng","ko":"청하다, ~해 주세요","note":"请 + 동사 = “~해 주세요”. 请问(실례지만)도 이 글자.","lv":"HSK1"},{"id":"w107","hz":"对不起","py":"duìbuqǐ","ko":"미안합니다","note":"사과 표현. 대답은 没关系 méi guānxi(괜찮아요).","lv":"HSK1"},{"id":"w108","hz":"谢谢","py":"xièxie","ko":"감사합니다","note":"고마움 표현. 두 번째 谢는 경성. 대답은 不客气 bú kèqi.","lv":"HSK1"},{"id":"w109","hz":"年","py":"nián","ko":"해, 년(年)","note":"今年 올해, 明年 내년, 去年 작년. 年은 “해”, 月은 “달”.","lv":"HSK1"},{"id":"w110","hz":"时候","py":"shíhou","ko":"때","note":"…的时候 = ~할 때. 什么时候? 언제? 로 굳어졌다.","lv":"HSK1"},{"id":"w111","hz":"要","py":"yào","ko":"원하다, ~해야 한다","note":"要 + 동사 = “~하고 싶다/~할 것이다”. 不要 = ~하지 마라.","lv":"HSK2"},{"id":"w112","hz":"能","py":"néng","ko":"~할 수 있다","note":"능력·조건·허락. 不能进来 들어올 수 없다 (조건·허락 불가).","lv":"HSK2"},{"id":"w113","hz":"可以","py":"kěyǐ","ko":"~해도 된다, ~할 수 있다","note":"허락·가능. 可以进来吗? 들어와도 돼요? 덜 단정적인 能.","lv":"HSK2"},{"id":"w114","hz":"吧","py":"ba","ko":"제안·권유·확인 종조사","note":"문장 끝에 붙여 부드럽게 제안한다 — 我们走吧 갑시다.","lv":"HSK2"},{"id":"w115","hz":"从","py":"cóng","ko":"~에서, ~부터","note":"전치사로 명사 앞에 온다 — 从北京到上海 베이징에서 상하이까지.","lv":"HSK2"},{"id":"w116","hz":"但是","py":"dànshì","ko":"그러나","note":"역접 연결어. 虽然…但是… 쌍으로 자주 쓴다.","lv":"HSK2"},{"id":"w117","hz":"给","py":"gěi","ko":"주다, ~에게","note":"이중목적어: 给我一本书 나에게 책 한 권을 주다. 개사 “~에게”.","lv":"HSK2"},{"id":"w118","hz":"过","py":"guo","ko":"~한 적이 있다 (경험상)","note":"동사 뒤에 붙인다 — 我去过中国 중국에 가 본 적 있다.","lv":"HSK2"},{"id":"w119","hz":"还","py":"hái","ko":"아직, 또","note":"还有 아직 있다, 还是 아니면·역시. 부사는 동사 앞.","lv":"HSK2"},{"id":"w120","hz":"就","py":"jiù","ko":"바로, 곧 (~강조)","note":"어조 부사 — 我就来 곧 갈게. 才와 짝을 이뤄 조건문에 자주 쓴다.","lv":"HSK2"},{"id":"w121","hz":"开始","py":"kāishǐ","ko":"시작하다","note":"开始学习 공부를 시작하다. 반대는 结束.","lv":"HSK2"},{"id":"w122","hz":"考试","py":"kǎoshì","ko":"시험(을 보다)","note":"参加考试 시험에 참가하다. 考는 “시험보다”.","lv":"HSK2"},{"id":"w123","hz":"可能","py":"kěnéng","ko":"~일 수 있다, 아마","note":"他可能不来了 그는 아마 안 올지도. 不可能 불가능.","lv":"HSK2"},{"id":"w124","hz":"两","py":"liǎng","ko":"둘, 2","note":"양사 앞의 “2” — 两个人 두 사람, 两点 두 시. 수를 셀 때는 二.","lv":"HSK2"},{"id":"w125","hz":"旅游","py":"lǚyóu","ko":"여행하다","note":"旅遊→旅游. 旅行社 여행사.","lv":"HSK2"},{"id":"w126","hz":"忙","py":"máng","ko":"바쁘다","note":"형용사 술어 — 我很忙 나는 바쁘다. 반대는 有空 한가하다.","lv":"HSK2"},{"id":"w127","hz":"让","py":"ràng","ko":"~하게 하다, ~에게 시키다","note":"겸어문 표지 — 他让我去 그가 나에게 가라고 했다.","lv":"HSK2"},{"id":"w128","hz":"事情","py":"shìqing","ko":"일, 사정","note":"事情이 많다 일이 많다. 事만 쓰기도 한다.","lv":"HSK2"},{"id":"w129","hz":"手机","py":"shǒujī","ko":"휴대폰","note":"手(손) + 机(기계) = 손에 드는 기기. 机는 機→机.","lv":"HSK2"},{"id":"w130","hz":"送","py":"sòng","ko":"보내다, 주다(선물)","note":"送他去机场 그를 공항에 데려다주다. 送礼物 선물을 주다.","lv":"HSK2"},{"id":"w131","hz":"完","py":"wán","ko":"끝나다, 다 ~하다","note":"결과보어 — 吃完 다 먹다, 看完 다 보다.","lv":"HSK2"},{"id":"w132","hz":"已经","py":"yǐjīng","ko":"이미, 벌써","note":"已经 + 동사(+了) — 他已经走了 그는 이미 갔다.","lv":"HSK2"},{"id":"w133","hz":"一起","py":"yìqǐ","ko":"함께","note":"一起吃饭 함께 밥을 먹다. 一起은 부사, 동사 앞.","lv":"HSK2"},{"id":"w134","hz":"意思","py":"yìsi","ko":"뜻, 의미","note":"什么意思? 무슨 뜻이에요? 有意思 재미있다.","lv":"HSK2"},{"id":"w135","hz":"最","py":"zuì","ko":"가장","note":"最 + 형용사 — 最好 가장 좋다, 最近 최근.","lv":"HSK2"},{"id":"w136","hz":"正在","py":"zhèngzài","ko":"한창 ~하는 중이다","note":"正在 + 동사 = 진행. “在 + 동사”와 비슷하나 더 강하다.","lv":"HSK2"},{"id":"w137","hz":"问题","py":"wèntí","ko":"문제, 질문","note":"有问题 문제가 있다. 问题를 “질문” 뜻으로도 쓴다.","lv":"HSK2"},{"id":"w138","hz":"把","py":"bǎ","ko":"~을 (목적어를 동사 앞으로)","note":"把자문 표지 — 我把书放在桌子上了. 부정·능원동사는 把 앞에.","lv":"HSK3"},{"id":"w139","hz":"被","py":"bèi","ko":"~에게 (피동)","note":"被자문 표지 — 杯子被弟弟打破了. 구어에서는 叫·让도 쓴다.","lv":"HSK3"},{"id":"w140","hz":"办法","py":"bànfǎ","ko":"방법","note":"好办法 좋은 방법. 方法 fāngfǎ보다 구어적.","lv":"HSK3"},{"id":"w141","hz":"比较","py":"bǐjiào","ko":"비교적, 비교하다","note":"比较 + 형용사 = “비교적 ~하다” — 比较便宜 비교적 싸다.","lv":"HSK3"},{"id":"w142","hz":"比赛","py":"bǐsài","ko":"시합, 경기","note":"足球比赛 축구 경기. 参加比赛 시합에 참가하다.","lv":"HSK3"},{"id":"w143","hz":"必须","py":"bìxū","ko":"반드시 ~해야 한다","note":"必须 + 동사. 应该(마땅히)보다 강한 의무.","lv":"HSK3"},{"id":"w144","hz":"变化","py":"biànhuà","ko":"변화","note":"很大变化 큰 변화. 变 biàn “변하다”.","lv":"HSK3"},{"id":"w145","hz":"别人","py":"biérén","ko":"남, 다른 사람","note":"别(다른) + 人(사람). 别人의 일 남의 일.","lv":"HSK3"},{"id":"w146","hz":"参加","py":"cānjiā","ko":"참가하다","note":"參加→参加. 参加会议 회의에 참가하다.","lv":"HSK3"},{"id":"w147","hz":"城市","py":"chéngshì","ko":"도시","note":"城은 “성·도시”, 市는 “시장·시”.","lv":"HSK3"},{"id":"w148","hz":"打扫","py":"dǎsǎo","ko":"청소하다","note":"掃→扫. 打扫房间 방을 청소하다.","lv":"HSK3"},{"id":"w149","hz":"打算","py":"dǎsuàn","ko":"계획하다, ~할 생각이다","note":"打算去旅行 여행 갈 계획이다.","lv":"HSK3"},{"id":"w150","hz":"带","py":"dài","ko":"데리다, 지니다","note":"帶→带. 带雨伞 우산을 가져가다, 带朋友 친구를 데려가다.","lv":"HSK3"},{"id":"w151","hz":"担心","py":"dānxīn","ko":"걱정하다","note":"担(짐)+心(마음). 别担心 걱정 마.","lv":"HSK3"},{"id":"w152","hz":"当然","py":"dāngrán","ko":"당연하다","note":"当然可以 물론이죠. 회화에서 자주 쓰는 맞장구.","lv":"HSK3"},{"id":"w153","hz":"地方","py":"dìfang","ko":"곳, 지역","note":"地方이 좁다 곳이 좁다. 方은 fang 경성.","lv":"HSK3"},{"id":"w154","hz":"发现","py":"fāxiàn","ko":"발견하다, 알아차리다","note":"發現→发现. 发现问题 문제를 발견하다.","lv":"HSK3"},{"id":"w155","hz":"方便","py":"fāngbiàn","ko":"편리하다","note":"반대는 麻烦 귀찮다. 方便的时候 편할 때.","lv":"HSK3"},{"id":"w156","hz":"复习","py":"fùxí","ko":"복습하다","note":"複習→复习. 预习 예습하다와 짝.","lv":"HSK3"},{"id":"w157","hz":"干净","py":"gānjìng","ko":"깨끗하다","note":"乾乾淨淨→干干净净. 打扫干净 깨끗이 청소하다.","lv":"HSK3"},{"id":"w158","hz":"跟","py":"gēn","ko":"~와 함께, ~와","note":"전치사 — 跟我来 나를 따라와. 跟…一样 ~와 같다.","lv":"HSK3"},{"id":"w159","hz":"故事","py":"gùshi","ko":"이야기","note":"故事를 讲(말하다). 事는 경성.","lv":"HSK3"},{"id":"w160","hz":"还是","py":"háishi","ko":"아니면, 역시","note":"의문문의 선택 — 你喝茶还是喝咖啡? 还+是 “역시 ~다”.","lv":"HSK3"},{"id":"w161","hz":"欢迎","py":"huānyíng","ko":"환영하다","note":"歡迎→欢迎. 欢迎来中国 중국에 오신 것을 환영합니다.","lv":"HSK3"},{"id":"w162","hz":"换","py":"huàn","ko":"바꾸다, 갈아타다","note":"换钱 환전하다, 换车 차를 갈아타다.","lv":"HSK3"},{"id":"w163","hz":"回答","py":"huídá","ko":"대답하다","note":"回答问题 질문에 대답하다. 回는 “돌아오다”.","lv":"HSK3"},{"id":"w164","hz":"机会","py":"jīhuì","ko":"기회","note":"機會→机会. 有机会 기회가 있다.","lv":"HSK3"},{"id":"w165","hz":"借","py":"jiè","ko":"빌리다, 빌려주다","note":"借书 책을 빌리다. 借给朋友 친구에게 빌려주다.","lv":"HSK3"},{"id":"w166","hz":"决定","py":"juédìng","ko":"결정하다","note":"決定→决定. 做决定 결정을 내리다.","lv":"HSK3"},{"id":"w167","hz":"马上","py":"mǎshàng","ko":"곧, 즉시","note":"馬→马. 马上就来 곧 온다. 구어에서 “금방”.","lv":"HSK3"},{"id":"w168","hz":"安排","py":"ānpái","ko":"안배하다, 마련하다","note":"安排时间 시간을 배정하다. 排는 “줄 세우다”.","lv":"HSK4"},{"id":"w169","hz":"安全","py":"ānquán","ko":"안전","note":"注意安全 안전에 주의하세요. 安全第一 안전 제일.","lv":"HSK4"},{"id":"w170","hz":"按照","py":"ànzhào","ko":"~에 따라","note":"按照计划 계획에 따라. 按照 + 명사 + 동사.","lv":"HSK4"},{"id":"w171","hz":"保护","py":"bǎohù","ko":"보호하다","note":"保護→保护. 保护环境 환경을 보호하다.","lv":"HSK4"},{"id":"w172","hz":"保证","py":"bǎozhèng","ko":"보증하다, 보장하다","note":"保證→保证. 保证质量 품질을 보증하다.","lv":"HSK4"},{"id":"w173","hz":"报名","py":"bàomíng","ko":"신청하다, 등록하다","note":"報→报. 报名参加 시험에 참가 신청하다.","lv":"HSK4"},{"id":"w174","hz":"毕业","py":"bìyè","ko":"졸업하다","note":"畢業→毕业. 大学毕业 대학을 졸업하다.","lv":"HSK4"},{"id":"w175","hz":"标准","py":"biāozhǔn","ko":"기준, 표준","note":"標準→标准. 标准很高 기준이 높다.","lv":"HSK4"},{"id":"w176","hz":"表示","py":"biǎoshì","ko":"나타내다, 표시하다","note":"表示同意 동의를 표시하다. 示는 “보이다”.","lv":"HSK4"},{"id":"w177","hz":"表演","py":"biǎoyǎn","ko":"공연하다, 공연","note":"表演节目 공연을 하다. 演은 “공연하다”.","lv":"HSK4"},{"id":"w178","hz":"不过","py":"búguò","ko":"그러나, 다만","note":"구어 역접 — 不过我觉得… 하지만 나는 ~라고 생각해.","lv":"HSK4"},{"id":"w179","hz":"不管","py":"bùguǎn","ko":"~에 상관없이","note":"不管…都/也… 어떤 ~라도. 不管多忙都… 아무리 바빠도.","lv":"HSK4"},{"id":"w180","hz":"不仅","py":"bùjǐn","ko":"~뿐만 아니라","note":"不僅→不仅. 不仅…而且(还)… ~뿐만 아니라 ~도.","lv":"HSK4"},{"id":"w181","hz":"擦","py":"cā","ko":"닦다, 문지르다","note":"擦桌子 테이블을 닦다. 擦身而过 스쳐 지나가다.","lv":"HSK4"},{"id":"w182","hz":"参观","py":"cānguān","ko":"참관하다","note":"參觀→参观. 参观博物馆 박물관을 견학하다.","lv":"HSK4"},{"id":"w183","hz":"成功","py":"chénggōng","ko":"성공하다","note":"成功经验 성공 경험. 반대는 失败.","lv":"HSK4"},{"id":"w184","hz":"成为","py":"chéngwéi","ko":"~이 되다","note":"成為→成为. 成为朋友 친구가 되다.","lv":"HSK4"},{"id":"w185","hz":"诚实","py":"chéngshí","ko":"정직하다","note":"誠實→诚实. 诚实的人 정직한 사람.","lv":"HSK4"},{"id":"w186","hz":"重新","py":"chóngxīn","ko":"다시, 새로이","note":"重新开始 다시 시작하다. 重은 chóng(다시)로 읽음.","lv":"HSK4"},{"id":"w187","hz":"出差","py":"chūchāi","ko":"출장 가다","note":"差는 chāi. 去上海出差 상하이로 출장 가다.","lv":"HSK4"},{"id":"w188","hz":"出发","py":"chūfā","ko":"출발하다","note":"出发去机场 공항으로 출발하다. 반대 도착 到达.","lv":"HSK4"},{"id":"w189","hz":"出现","py":"chūxiàn","ko":"나타나다","note":"出現→出现. 出现问题 문제가 나타나다.","lv":"HSK4"},{"id":"w190","hz":"从来","py":"cónglái","ko":"지금까지 (주로 부정문)","note":"从来没去过 한 번도 간 적 없다. 부정문에서만 주로 쓴다.","lv":"HSK4"},{"id":"w191","hz":"错误","py":"cuòwù","ko":"잘못, 오류","note":"錯誤→错误. 犯错误 실수를 하다.","lv":"HSK4"},{"id":"w192","hz":"答案","py":"dá’àn","ko":"답안, 해답","note":"正确答案 정답. 问题의 답은 答案.","lv":"HSK4"},{"id":"w193","hz":"打扰","py":"dǎrǎo","ko":"방해하다","note":"打扰了 실례했습니다 (방문·전화 시 인사). 不好意思보다 정중.","lv":"HSK4"},{"id":"w194","hz":"大概","py":"dàgài","ko":"대략, 아마","note":"大概三天 대략 3일. 大概는 추측 “아마”.","lv":"HSK4"},{"id":"w195","hz":"大约","py":"dàyuē","ko":"대략, 약","note":"大约一百人 약 100명. 수량·시간 추정에 쓴다.","lv":"HSK4"},{"id":"w196","hz":"戴","py":"dài","ko":"쓰다(모자), 끼다(안경·장갑)","note":"戴眼镜 안경을 끼다, 戴帽子 모자를 쓰다. 带는 “지니다”.","lv":"HSK4"},{"id":"w197","hz":"当时","py":"dāngshí","ko":"그때, 당시","note":"當時→当时. 当时我还小 그때 나는 아직 어렸다.","lv":"HSK4"},{"id":"w198","hz":"到底","py":"dàodǐ","ko":"도대체, 결국","note":"到底为什么? 도대체 왜? 의문문에서 자주 쓴다.","lv":"HSK4"},{"id":"w199","hz":"道歉","py":"dàoqiàn","ko":"사과하다","note":"向他道歉 그에게 사과하다. 对不起와 함께.","lv":"HSK4"},{"id":"w200","hz":"调查","py":"diàochá","ko":"조사하다","note":"調查→调查. 调查情况 상황을 조사하다.","lv":"HSK4"},{"id":"w201","hz":"堵车","py":"dǔchē","ko":"차가 막히다","note":"堵는 “막다”. 路上堵车了 길이 막혔다.","lv":"HSK4"},{"id":"w202","hz":"对于","py":"duìyú","ko":"~에 대하여","note":"对于…来说 ~에게 있어서는. 对보다 격식적.","lv":"HSK4"},{"id":"w203","hz":"发生","py":"fāshēng","ko":"발생하다","note":"發生→发生. 发生什么事了? 무슨 일이 있었어?","lv":"HSK4"},{"id":"w204","hz":"发展","py":"fāzhǎn","ko":"발전하다","note":"發展→发展. 经济发展 경제 발전.","lv":"HSK4"},{"id":"w205","hz":"法律","py":"fǎlǜ","ko":"법률","note":"法律问题 법률 문제. 律师 변호사.","lv":"HSK4"},{"id":"w206","hz":"翻译","py":"fānyì","ko":"번역하다, 통역사","note":"翻譯→翻译. 把英文翻译成中文.","lv":"HSK4"},{"id":"w207","hz":"方面","py":"fāngmiàn","ko":"방면, 측면","note":"这方面 이 방면. 一方面…另一方面… 한편…다른 한편.","lv":"HSK4"},{"id":"w208","hz":"方向","py":"fāngxiàng","ko":"방향","note":"方向错了 방향이 틀렸다. 往这个方向 이 방향으로.","lv":"HSK4"},{"id":"w209","hz":"放松","py":"fàngsōng","ko":"긴장을 풀다","note":"放鬆→放松. 放松一点 좀 편하게.","lv":"HSK4"},{"id":"w210","hz":"丰富","py":"fēngfù","ko":"풍부하다","note":"豐富→丰富. 经验丰富 경험이 풍부하다.","lv":"HSK4"},{"id":"w211","hz":"否则","py":"fǒuzé","ko":"그렇지 않으면","note":"否則→否则. 快走，否则会迟到.","lv":"HSK4"},{"id":"w212","hz":"符合","py":"fúhé","ko":"부합하다","note":"符合要求 요구에 부합하다. 符合条件 조건에 맞다.","lv":"HSK4"},{"id":"w213","hz":"负责","py":"fùzé","ko":"책임지다","note":"負責→负责. 负责任 책임을 지다.","lv":"HSK4"},{"id":"w214","hz":"改变","py":"gǎibiàn","ko":"바꾸다, 변하다","note":"改變→改变. 改变主意 생각을 바꾸다.","lv":"HSK4"},{"id":"w215","hz":"感觉","py":"gǎnjué","ko":"느끼다, 느낌","note":"感覺→感觉. 我感觉很好 기분이 좋다.","lv":"HSK4"},{"id":"w216","hz":"影响","py":"yǐngxiǎng","ko":"영향(을 미치다)","note":"影響→影响. 对…有影响 ~에 영향을 주다.","lv":"HSK5"},{"id":"w217","hz":"意义","py":"yìyì","ko":"의의, 의미","note":"意義→意义. 很有意义 의미가 크다.","lv":"HSK5"},{"id":"w218","hz":"经验","py":"jīngyàn","ko":"경험","note":"經驗→经验. 工作经验 업무 경험.","lv":"HSK5"},{"id":"w219","hz":"面对","py":"miànduì","ko":"~에 직면하다, 마주하다","note":"面對→面对. 面对困难 어려움에 맞서다.","lv":"HSK5"},{"id":"w220","hz":"挑战","py":"tiǎozhàn","ko":"도전","note":"挑戰→挑战. 接受挑战 도전을 받아들이다.","lv":"HSK5"},{"id":"w221","hz":"关键","py":"guānjiàn","ko":"관건, 핵심","note":"關鍵→关键. 关键问题 핵심 문제.","lv":"HSK5"},{"id":"w222","hz":"逐渐","py":"zhújiàn","ko":"점차","note":"逐漸→逐渐. 逐渐习惯 점차 익숙해지다. 渐渐과 비슷.","lv":"HSK5"},{"id":"w223","hz":"明显","py":"míngxiǎn","ko":"명백하다, 뚜렷하다","note":"明顯→明显. 明显的变化 뚜렷한 변화.","lv":"HSK5"},{"id":"w224","hz":"进步","py":"jìnbù","ko":"진보(하다)","note":"進步→进步. 有了很大进步 큰 발전이 있었다.","lv":"HSK5"},{"id":"w225","hz":"提高","py":"tígāo","ko":"제고하다, 향상시키다","note":"提高水平 수준을 높이다. 提高效率 효율을 높이다.","lv":"HSK5"},{"id":"w226","hz":"掌握","py":"zhǎngwò","ko":"장악하다, (기술을) 익히다","note":"掌握技术 기술을 익히다. 握은 “쥐다”.","lv":"HSK5"},{"id":"w227","hz":"尤其","py":"yóuqí","ko":"특히","note":"尤其 + 형용사/동사 — 尤其重要 특히 중요하다.","lv":"HSK5"},{"id":"w228","hz":"曾经","py":"céngjīng","ko":"일찍이 ~한 적 있다","note":"曾經→曾经. 曾经去过那里 일찍이 거기 가 본 적 있다.","lv":"HSK5"},{"id":"w229","hz":"竟然","py":"jìngrán","ko":"뜻밖에도","note":"竟然 ~하다니 — 他竟然不知道 그는 뜻밖에도 모른다.","lv":"HSK5"},{"id":"w230","hz":"简直","py":"jiǎnzhí","ko":"그야말로","note":"簡直→简直. 简直受不了 그야말로 못 참겠다.","lv":"HSK5"},{"id":"w231","hz":"难免","py":"nánmiǎn","ko":"피하기 어렵다, ~하기 십상이다","note":"難免→难免. 难免出错 실수하기 십상이다.","lv":"HSK5"},{"id":"w232","hz":"忽视","py":"hūshì","ko":"소홀히 하다","note":"忽視→忽视. 忽视细节 세부를 소홀히 하다.","lv":"HSK5"},{"id":"w233","hz":"责任","py":"zérèn","ko":"책임","note":"責任→责任. 负责任 책임을 지다.","lv":"HSK5"},{"id":"w234","hz":"贡献","py":"gòngxiàn","ko":"공헌(하다)","note":"貢獻→贡献. 做出贡献 공헌하다.","lv":"HSK5"},{"id":"w235","hz":"促进","py":"cùjìn","ko":"촉진하다","note":"促進→促进. 促进发展 발전을 촉진하다.","lv":"HSK5"},{"id":"w236","hz":"保持","py":"bǎochí","ko":"유지하다","note":"保持联系 연락을 유지하다, 保持安静 조용히 하다.","lv":"HSK5"},{"id":"w237","hz":"采取","py":"cǎiqǔ","ko":"(조치를) 취하다","note":"采取行动 행동에 나서다. 取 qǔ(3성).","lv":"HSK5"},{"id":"w238","hz":"有效","py":"yǒuxiào","ko":"효과적이다","note":"有效的方法 효과적인 방법. 有效率 효율이 높다.","lv":"HSK5"},{"id":"w239","hz":"效率","py":"xiàolǜ","ko":"효율","note":"工作效率 업무 효율. 率은 lǜ.","lv":"HSK5"},{"id":"w240","hz":"优势","py":"yōushì","ko":"우세, 장점","note":"優勢→优势. 有优势 우세가 있다.","lv":"HSK5"},{"id":"w241","hz":"竞争","py":"jìngzhēng","ko":"경쟁(하다)","note":"競爭→竞争. 市场竞争 시장 경쟁.","lv":"HSK5"},{"id":"w242","hz":"合作","py":"hézuò","ko":"협력하다","note":"合作愉快 즐거운 협력. 合作伙伴 협력 파트너.","lv":"HSK5"},{"id":"w243","hz":"沟通","py":"gōutōng","ko":"소통하다","note":"溝通→沟通. 跟别人沟通 남과 소통하다.","lv":"HSK5"},{"id":"w244","hz":"表达","py":"biǎodá","ko":"표현하다","note":"表達→表达. 表达清楚 분명하게 표현하다.","lv":"HSK5"},{"id":"w245","hz":"尊重","py":"zūnzhòng","ko":"존중하다","note":"尊重别人 남을 존중하다.","lv":"HSK5"},{"id":"w246","hz":"从而","py":"cóng’ér","ko":"그리하여, ~의 결과로","note":"從而→从而. 문어 연결어 — 从而提高了效率. 进而와 비슷.","lv":"HSK6"},{"id":"w247","hz":"鉴于","py":"jiànyú","ko":"~에 비추어, ~을 고려하여","note":"鑑於→鉴于. 문어체 — 鉴于以上原因 위 이유에 비추어.","lv":"HSK6"},{"id":"w248","hz":"即便","py":"jíbiàn","ko":"설령 ~하더라도","note":"即便…也… = 即使…也…. 문어적.","lv":"HSK6"},{"id":"w249","hz":"至于","py":"zhìyú","ko":"~에 관해서는","note":"至於→至于. 화제 전환 — 至于这件事，以后再谈.","lv":"HSK6"},{"id":"w250","hz":"意味着","py":"yìwèizhe","ko":"~을 의미하다","note":"意味著→意味着. 这意味着什么?","lv":"HSK6"},{"id":"w251","hz":"有助于","py":"yǒuzhùyú","ko":"~에 도움이 되다","note":"有助於→有助于. 有助于健康 건강에 도움이 된다.","lv":"HSK6"},{"id":"w252","hz":"取决于","py":"qǔjuéyú","ko":"~에 달려 있다","note":"取決於→取决于. 取决于努力 노력에 달려 있다.","lv":"HSK6"},{"id":"w253","hz":"致力于","py":"zhìlìyú","ko":"~에 전념하다","note":"致力於→致力于. 致力于环境保护 환경 보호에 힘쓰다.","lv":"HSK6"},{"id":"w254","hz":"位于","py":"wèiyú","ko":"~에 위치하다","note":"位於→位于. 位于市中心 시내 중심에 위치하다.","lv":"HSK6"},{"id":"w255","hz":"处于","py":"chǔyú","ko":"(상태에) 처하다","note":"處於→处于. 处于危险 중 위험에 처하다. 处는 chǔ.","lv":"HSK6"},{"id":"w256","hz":"不免","py":"bùmiǎn","ko":"~을 면하기 어렵다","note":"不免有些担心 다소 걱정스럽기 마련이다.","lv":"HSK6"},{"id":"w257","hz":"予以","py":"yǔyǐ","ko":"주다, 가하다 (조치·평가 등)","note":"予以重视 중시하다, 予以解决 해결해 주다. 문어적.","lv":"HSK6"},{"id":"w258","hz":"加以","py":"jiāyǐ","ko":"~을 가하다, ~을 하다","note":"加以分析 분석하다, 加以改进 개선하다. 2음절 동사 앞.","lv":"HSK6"},{"id":"w259","hz":"以便","py":"yǐbiàn","ko":"~할 수 있도록","note":"以便联系 연락할 수 있도록. 以求와 비슷.","lv":"HSK6"},{"id":"w260","hz":"而已","py":"éryǐ","ko":"~에 불과하다","note":"只是说说而已 말만 한 것에 불과하다.","lv":"HSK6"}],"quiz":[{"id":"q-w103-m","wid":"w103","type":"meaning","lv":"HSK1","q":"‘二’의 뜻은?","subject":"二","sub":"","options":["선물","나, 저","둘, 2","돈"],"answer":2,"exp":"二 èr — 둘, 2. 수를 셀 때는 二, 양사 앞에서는 两 liǎng(两个人 두 사람)."},{"id":"q-w080-m","wid":"w080","type":"meaning","lv":"HSK3","q":"‘简单’의 뜻은?","subject":"简单","sub":"","options":["도전","학교","간단하다","열다, 켜다"],"answer":2,"exp":"简单 jiǎndān — 간단하다. 簡→简, 單→单."},{"id":"q-w207-m","wid":"w207","type":"meaning","lv":"HSK4","q":"‘方面’의 뜻은?","subject":"方面","sub":"","options":["~와 함께, ~와","~을 의미하다","방면, 측면","관건, 핵심"],"answer":2,"exp":"方面 fāngmiàn — 방면, 측면. 这方面 이 방면. 一方面…另一方面… 한편…다른 한편."},{"id":"q-w223-m","wid":"w223","type":"meaning","lv":"HSK5","q":"‘明显’의 뜻은?","subject":"明显","sub":"","options":["그러나","명백하다, 뚜렷하다","~할 수 있다","환영하다"],"answer":1,"exp":"明显 míngxiǎn — 명백하다, 뚜렷하다. 明顯→明显. 明显的变化 뚜렷한 변화."},{"id":"q-w072-m","wid":"w072","type":"meaning","lv":"HSK2","q":"‘为什么’의 뜻은?","subject":"为什么","sub":"","options":["방법","둘, 2","잘못, 오류","왜"],"answer":3,"exp":"为什么 wèishénme — 왜. 為→为. 为什么(왜) + 吗 × — 의문사가 있으면 吗는 안 쓴다."},{"id":"q-w187-m","wid":"w187","type":"meaning","lv":"HSK4","q":"‘出差’의 뜻은?","subject":"出差","sub":"","options":["바로, 곧 (~강조)","출장 가다","시작하다","아니다"],"answer":1,"exp":"出差 chūchāi — 출장 가다. 差는 chāi. 去上海出差 상하이로 출장 가다."},{"id":"q-w086-m","wid":"w086","type":"meaning","lv":"HSK3","q":"‘礼物’의 뜻은?","subject":"礼物","sub":"","options":["존중하다","선물","바꾸다, 갈아타다","하나, 1"],"answer":1,"exp":"礼物 lǐwù — 선물. 禮→礼. 일본어에 없는 말(贈り物)."},{"id":"q-w081-m","wid":"w081","type":"meaning","lv":"HSK3","q":"‘努力’의 뜻은?","subject":"努力","sub":"","options":["~와 함께, ~와","조사하다","조심하다","노력하다"],"answer":3,"exp":"努力 nǔlì — 노력하다. 일본어 努力(どりょく)과 같은 단어."},{"id":"q-w218-m","wid":"w218","type":"meaning","lv":"HSK5","q":"‘经验’의 뜻은?","subject":"经验","sub":"","options":["공연하다, 공연","경험","한창 ~하는 중이다","일, 일하다"],"answer":1,"exp":"经验 jīngyàn — 경험. 經驗→经验. 工作经验 업무 경험."},{"id":"q-w010-m","wid":"w010","type":"meaning","lv":"HSK1","q":"‘学’의 뜻은?","subject":"学","sub":"","options":["결정하다","곳, 지역","명백하다, 뚜렷하다","배우다"],"answer":3,"exp":"学 xué — 배우다. 번체 學 → 간체 学. 일본 신자체 学과 같은 모양."},{"id":"q-w208-m","wid":"w208","type":"meaning","lv":"HSK4","q":"‘方向’의 뜻은?","subject":"方向","sub":"","options":["~이다","주다, 가하다 (조치·평가 등)","방향","오늘"],"answer":2,"exp":"方向 fāngxiàng — 방향. 方向错了 방향이 틀렸다. 往这个方向 이 방향으로."},{"id":"q-w246-m","wid":"w246","type":"meaning","lv":"HSK6","q":"‘从而’의 뜻은?","subject":"从而","sub":"","options":["~해도 된다, ~할 수 있다","뜻, 의미","얼마","그리하여, ~의 결과로"],"answer":3,"exp":"从而 cóng’ér — 그리하여, ~의 결과로. 從而→从而. 문어 연결어 — 从而提高了效率. 进而와 비슷."},{"id":"q-w029-m","wid":"w029","type":"meaning","lv":"HSK1","q":"‘今天’의 뜻은?","subject":"今天","sub":"","options":["오늘","집, 가족","일, 사정","부합하다"],"answer":0,"exp":"今天 jīntiān — 오늘. 今+天. 明天 내일, 昨天 어제."},{"id":"q-w093-m","wid":"w093","type":"meaning","lv":"HSK3","q":"‘中间’의 뜻은?","subject":"中间","sub":"","options":["환경","사과","중간, 사이","청소하다"],"answer":2,"exp":"中间 zhōngjiān — 중간, 사이. 間→间. 中間(ちゅうかん)과 같은 글자."},{"id":"q-w129-m","wid":"w129","type":"meaning","lv":"HSK2","q":"‘手机’의 뜻은?","subject":"手机","sub":"","options":["좋다","협력하다","보증하다, 보장하다","휴대폰"],"answer":3,"exp":"手机 shǒujī — 휴대폰. 手(손) + 机(기계) = 손에 드는 기기. 机는 機→机."},{"id":"q-w186-m","wid":"w186","type":"meaning","lv":"HSK4","q":"‘重新’의 뜻은?","subject":"重新","sub":"","options":["과일","걱정하다","다시, 새로이","뉴스"],"answer":2,"exp":"重新 chóngxīn — 다시, 새로이. 重新开始 다시 시작하다. 重은 chóng(다시)로 읽음."},{"id":"q-w123-m","wid":"w123","type":"meaning","lv":"HSK2","q":"‘可能’의 뜻은?","subject":"可能","sub":"","options":["사과하다","~일 수 있다, 아마","바쁘다","여행하다"],"answer":1,"exp":"可能 kěnéng — ~일 수 있다, 아마. 他可能不来了 그는 아마 안 올지도. 不可能 불가능."},{"id":"q-w067-m","wid":"w067","type":"meaning","lv":"HSK2","q":"‘走’의 뜻은?","subject":"走","sub":"","options":["안전","걷다, 가다","일, 사정","낡다, 오래되다"],"answer":1,"exp":"走 zǒu — 걷다, 가다. 일본어 走る(달리다)와 달리 중국어 走는 “걷다”. 走路 길을 걷다."},{"id":"q-w119-m","wid":"w119","type":"meaning","lv":"HSK2","q":"‘还’의 뜻은?","subject":"还","sub":"","options":["너, 당신","아직, 또","효과적이다","춥다"],"answer":1,"exp":"还 hái — 아직, 또. 还有 아직 있다, 还是 아니면·역시. 부사는 동사 앞."},{"id":"q-w115-m","wid":"w115","type":"meaning","lv":"HSK2","q":"‘从’의 뜻은?","subject":"从","sub":"","options":["특히","메뉴판","~에서, ~부터","걱정하다"],"answer":2,"exp":"从 cóng — ~에서, ~부터. 전치사로 명사 앞에 온다 — 从北京到上海 베이징에서 상하이까지."},{"id":"q-w056-m","wid":"w056","type":"meaning","lv":"HSK1","q":"‘读’의 뜻은?","subject":"读","sub":"","options":["빠르다","졸업하다","나타나다","읽다"],"answer":3,"exp":"读 dú — 읽다. 讀→读. 일본 신자체 読과 비슷하지만 讠+卖 모양."},{"id":"q-w099-m","wid":"w099","type":"meaning","lv":"HSK1","q":"‘很’의 뜻은?","subject":"很","sub":"","options":["선생님","제안·권유·확인 종조사","답안, 해답","매우"],"answer":3,"exp":"很 hěn — 매우. 형용사 술어 앞에 붙는 정도부사. 我很好는 “나는 좋다” — 很은 “매우”보다 문장을 완성하는 역할이 크다."},{"id":"q-w173-m","wid":"w173","type":"meaning","lv":"HSK4","q":"‘报名’의 뜻은?","subject":"报名","sub":"","options":["신청하다, 등록하다","둘, 2","일, 사정","너, 당신"],"answer":0,"exp":"报名 bàomíng — 신청하다, 등록하다. 報→报. 报名参加 시험에 참가 신청하다."},{"id":"q-w096-m","wid":"w096","type":"meaning","lv":"HSK3","q":"‘解决’의 뜻은?","subject":"解决","sub":"","options":["사과하다","해결하다","환영하다","조심하다"],"answer":1,"exp":"解决 jiějué — 해결하다. 決→决. 問題를 解决."},{"id":"q-w106-m","wid":"w106","type":"meaning","lv":"HSK1","q":"‘请’의 뜻은?","subject":"请","sub":"","options":["청하다, ~해 주세요","기준, 표준","둘, 2","열다, 켜다"],"answer":0,"exp":"请 qǐng — 청하다, ~해 주세요. 请 + 동사 = “~해 주세요”. 请问(실례지만)도 이 글자."},{"id":"q-w200-m","wid":"w200","type":"meaning","lv":"HSK4","q":"‘调查’의 뜻은?","subject":"调查","sub":"","options":["조사하다","의의, 의미","~이다","뉴스"],"answer":0,"exp":"调查 diàochá — 조사하다. 調查→调查. 调查情况 상황을 조사하다."},{"id":"q-w180-m","wid":"w180","type":"meaning","lv":"HSK4","q":"‘不仅’의 뜻은?","subject":"不仅","sub":"","options":["카메라","청하다, ~해 주세요","~뿐만 아니라","관심을 갖다, 걱정해 주다"],"answer":2,"exp":"不仅 bùjǐn — ~뿐만 아니라. 不僅→不仅. 不仅…而且(还)… ~뿐만 아니라 ~도."},{"id":"q-w230-m","wid":"w230","type":"meaning","lv":"HSK5","q":"‘简直’의 뜻은?","subject":"简直","sub":"","options":["노력하다","~와 함께, ~와","알다","그야말로"],"answer":3,"exp":"简直 jiǎnzhí — 그야말로. 簡直→简直. 简直受不了 그야말로 못 참겠다."},{"id":"q-w139-m","wid":"w139","type":"meaning","lv":"HSK3","q":"‘被’의 뜻은?","subject":"被","sub":"","options":["그, 저것","~에게 (피동)","깨끗하다","제안·권유·확인 종조사"],"answer":1,"exp":"被 bèi — ~에게 (피동). 被자문 표지 — 杯子被弟弟打破了. 구어에서는 叫·让도 쓴다."},{"id":"q-w149-m","wid":"w149","type":"meaning","lv":"HSK3","q":"‘打算’의 뜻은?","subject":"打算","sub":"","options":["친구","끝나다, 끝내다","~뿐만 아니라","계획하다, ~할 생각이다"],"answer":3,"exp":"打算 dǎsuàn — 계획하다, ~할 생각이다. 打算去旅行 여행 갈 계획이다."},{"id":"q-w229-m","wid":"w229","type":"meaning","lv":"HSK5","q":"‘竟然’의 뜻은?","subject":"竟然","sub":"","options":["춥다","협력하다","곧, 즉시","뜻밖에도"],"answer":3,"exp":"竟然 jìngrán — 뜻밖에도. 竟然 ~하다니 — 他竟然不知道 그는 뜻밖에도 모른다."},{"id":"q-w257-m","wid":"w257","type":"meaning","lv":"HSK6","q":"‘予以’의 뜻은?","subject":"予以","sub":"","options":["경쟁(하다)","주다, 가하다 (조치·평가 등)","청소하다","빌리다, 빌려주다"],"answer":1,"exp":"予以 yǔyǐ — 주다, 가하다 (조치·평가 등). 予以重视 중시하다, 予以解决 해결해 주다. 문어적."},{"id":"q-w205-m","wid":"w205","type":"meaning","lv":"HSK4","q":"‘法律’의 뜻은?","subject":"法律","sub":"","options":["잘못, 오류","명백하다, 뚜렷하다","법률","졸업하다"],"answer":2,"exp":"法律 fǎlǜ — 법률. 法律问题 법률 문제. 律师 변호사."},{"id":"q-w094-m","wid":"w094","type":"meaning","lv":"HSK3","q":"‘关系’의 뜻은?","subject":"关系","sub":"","options":["듣다","휴대폰","학생","관계"],"answer":3,"exp":"关系 guānxi — 관계. 關→关, 係→系. 没关系 괜찮아요."},{"id":"q-w050-m","wid":"w050","type":"meaning","lv":"HSK1","q":"‘来’의 뜻은?","subject":"来","sub":"","options":["느끼다, 느낌","책","편리하다","오다"],"answer":3,"exp":"来 lái — 오다. 來→来. 回来 돌아오다."},{"id":"q-w057-m","wid":"w057","type":"meaning","lv":"HSK1","q":"‘说’의 뜻은?","subject":"说","sub":"","options":["곧, 즉시","공연하다, 공연","화장실","말하다"],"answer":3,"exp":"说 shuō — 말하다. 說→说. 일본 신자체 説과 비슷하지만 讠+兑 모양."},{"id":"q-w047-m","wid":"w047","type":"meaning","lv":"HSK1","q":"‘热’의 뜻은?","subject":"热","sub":"","options":["복습하다","덥다","비교적, 비교하다","뉴스"],"answer":1,"exp":"热 rè — 덥다. 熱→热. 일본어 熱(あつい)과 같은 뜻."},{"id":"q-w069-m","wid":"w069","type":"meaning","lv":"HSK2","q":"‘觉得’의 뜻은?","subject":"觉得","sub":"","options":["느끼다, 느낌","(조치를) 취하다","~라고 느끼다","~에 따라"],"answer":2,"exp":"觉得 juéde — ~라고 느끼다. 覺→觉. 我觉得很好 나는 좋다고 느낀다."},{"id":"q-w090-m","wid":"w090","type":"meaning","lv":"HSK3","q":"‘害怕’의 뜻은?","subject":"害怕","sub":"","options":["무서워하다, 두려워하다","아니다","닦다, 문지르다","바로, 곧 (~강조)"],"answer":0,"exp":"害怕 hàipà — 무서워하다, 두려워하다. 怕가 “두려워하다”. 我很害怕."},{"id":"q-w209-m","wid":"w209","type":"meaning","lv":"HSK4","q":"‘放松’의 뜻은?","subject":"放松","sub":"","options":["이야기","긴장을 풀다","피하기 어렵다, ~하기 십상이다","성공하다"],"answer":1,"exp":"放松 fàngsōng — 긴장을 풀다. 放鬆→放松. 放松一点 좀 편하게."},{"id":"q-w252-m","wid":"w252","type":"meaning","lv":"HSK6","q":"‘取决于’의 뜻은?","subject":"取决于","sub":"","options":["~에 달려 있다","반드시 ~해야 한다","출발하다","공헌(하다)"],"answer":0,"exp":"取决于 qǔjuéyú — ~에 달려 있다. 取決於→取决于. 取决于努力 노력에 달려 있다."},{"id":"q-w154-m","wid":"w154","type":"meaning","lv":"HSK3","q":"‘发现’의 뜻은?","subject":"发现","sub":"","options":["환경","적다","발견하다, 알아차리다","조심하다"],"answer":2,"exp":"发现 fāxiàn — 발견하다, 알아차리다. 發現→发现. 发现问题 문제를 발견하다."},{"id":"q-w153-m","wid":"w153","type":"meaning","lv":"HSK3","q":"‘地方’의 뜻은?","subject":"地方","sub":"","options":["주다, ~에게","양사 (개)","~에 전념하다","곳, 지역"],"answer":3,"exp":"地方 dìfang — 곳, 지역. 地方이 좁다 곳이 좁다. 方은 fang 경성."},{"id":"q-w037-m","wid":"w037","type":"meaning","lv":"HSK1","q":"‘工作’의 뜻은?","subject":"工作","sub":"","options":["일, 일하다","둘, 2","진보(하다)","바쁘다"],"answer":0,"exp":"工作 gōngzuò — 일, 일하다. 일본어 工作(こうさく)은 “세공”, 중국어는 “일·직업”."},{"id":"q-w062-m","wid":"w062","type":"meaning","lv":"HSK2","q":"‘等’의 뜻은?","subject":"等","sub":"","options":["기다리다","안심하다","바꾸다, 변하다","알다"],"answer":0,"exp":"等 děng — 기다리다. 일본어 等(とう)과 같은 글자. 等一下 잠깐만."},{"id":"q-w101-m","wid":"w101","type":"meaning","lv":"HSK1","q":"‘没有’의 뜻은?","subject":"没有","sub":"","options":["도시","제고하다, 향상시키다","없다","~에 도움이 되다"],"answer":2,"exp":"没有 méiyǒu — 없다. 有의 부정. “안 먹었다”도 没吃 — 没는 과거 사건의 부정에도 쓴다."},{"id":"q-w204-m","wid":"w204","type":"meaning","lv":"HSK4","q":"‘发展’의 뜻은?","subject":"发展","sub":"","options":["하나, 1","방법","이미, 벌써","발전하다"],"answer":3,"exp":"发展 fāzhǎn — 발전하다. 發展→发展. 经济发展 경제 발전."},{"id":"q-w054-m","wid":"w054","type":"meaning","lv":"HSK1","q":"‘喝’의 뜻은?","subject":"喝","sub":"","options":["마시다","닦다, 문지르다","~한 적이 있다 (경험상)","과일"],"answer":0,"exp":"喝 hē — 마시다. 일본어 喝(かつ)과 뜻이 다르다. e는 혀를 뒤로 당긴 ‘어’ 소리."},{"id":"q-w015-m","wid":"w015","type":"meaning","lv":"HSK1","q":"‘茶’의 뜻은?","subject":"茶","sub":"","options":["안배하다, 마련하다","차","새롭다","돈"],"answer":1,"exp":"茶 chá — 차. 일본어 茶(ちゃ)와 같은 글자."},{"id":"q-w171-m","wid":"w171","type":"meaning","lv":"HSK4","q":"‘保护’의 뜻은?","subject":"保护","sub":"","options":["~에서, ~부터","부합하다","보호하다","방해하다"],"answer":2,"exp":"保护 bǎohù — 보호하다. 保護→保护. 保护环境 환경을 보호하다."},{"id":"q-w035-m","wid":"w035","type":"meaning","lv":"HSK1","q":"‘学校’의 뜻은?","subject":"学校","sub":"","options":["그때, 당시","바로, 곧 (~강조)","기다리다","학교"],"answer":3,"exp":"学校 xuéxiào — 학교. 일본어 学校(がっこう)과 같은 단어·같은 글자."},{"id":"q-w146-m","wid":"w146","type":"meaning","lv":"HSK3","q":"‘参加’의 뜻은?","subject":"参加","sub":"","options":["공헌(하다)","참가하다","하나, 1","~할 줄 알다, ~할 것이다"],"answer":1,"exp":"参加 cānjiā — 참가하다. 參加→参加. 参加会议 회의에 참가하다."},{"id":"q-w107-m","wid":"w107","type":"meaning","lv":"HSK1","q":"‘对不起’의 뜻은?","subject":"对不起","sub":"","options":["그리하여, ~의 결과로","~해도 된다, ~할 수 있다","미안합니다","변화"],"answer":2,"exp":"对不起 duìbuqǐ — 미안합니다. 사과 표현. 대답은 没关系 méi guānxi(괜찮아요)."},{"id":"q-w197-m","wid":"w197","type":"meaning","lv":"HSK4","q":"‘当时’의 뜻은?","subject":"当时","sub":"","options":["책","지도","과일","그때, 당시"],"answer":3,"exp":"当时 dāngshí — 그때, 당시. 當時→当时. 当时我还小 그때 나는 아직 어렸다."},{"id":"q-w203-m","wid":"w203","type":"meaning","lv":"HSK4","q":"‘发生’의 뜻은?","subject":"发生","sub":"","options":["방향","발생하다","적다","깨끗하다"],"answer":1,"exp":"发生 fāshēng — 발생하다. 發生→发生. 发生什么事了? 무슨 일이 있었어?"},{"id":"q-w007-m","wid":"w007","type":"meaning","lv":"HSK1","q":"‘大’의 뜻은?","subject":"大","sub":"","options":["크다","발생하다","참가하다","보호하다"],"answer":0,"exp":"大 dà — 크다. 일본어 大(おおきい)와 같은 글자. 大学 대학."},{"id":"q-w162-m","wid":"w162","type":"meaning","lv":"HSK3","q":"‘换’의 뜻은?","subject":"换","sub":"","options":["바꾸다, 갈아타다","일찍이 ~한 적 있다","나타내다, 표시하다","진보(하다)"],"answer":0,"exp":"换 huàn — 바꾸다, 갈아타다. 换钱 환전하다, 换车 차를 갈아타다."},{"id":"q-w248-m","wid":"w248","type":"meaning","lv":"HSK6","q":"‘即便’의 뜻은?","subject":"即便","sub":"","options":["뜻밖에도","아니면, 역시","번역하다, 통역사","설령 ~하더라도"],"answer":3,"exp":"即便 jíbiàn — 설령 ~하더라도. 即便…也… = 即使…也…. 문어적."},{"id":"q-w112-m","wid":"w112","type":"meaning","lv":"HSK2","q":"‘能’의 뜻은?","subject":"能","sub":"","options":["물건","그때, 당시","~할 수 있다","발생하다"],"answer":2,"exp":"能 néng — ~할 수 있다. 능력·조건·허락. 不能进来 들어올 수 없다 (조건·허락 불가)."},{"id":"q-w098-m","wid":"w098","type":"meaning","lv":"HSK3","q":"‘放心’의 뜻은?","subject":"放心","sub":"","options":["친구","안심하다","정직하다","걱정하다"],"answer":1,"exp":"放心 fàngxīn — 안심하다. 放+心 “마음을 놓다”. 请放心 안심하세요."},{"id":"q-w028-m","wid":"w028","type":"meaning","lv":"HSK1","q":"‘现在’의 뜻은?","subject":"现在","sub":"","options":["메뉴판","대략, 아마","나, 저","지금"],"answer":3,"exp":"现在 xiànzài — 지금. 現→现. “현재”."},{"id":"q-w172-m","wid":"w172","type":"meaning","lv":"HSK4","q":"‘保证’의 뜻은?","subject":"保证","sub":"","options":["이미, 벌써","보증하다, 보장하다","미안합니다","학교"],"answer":1,"exp":"保证 bǎozhèng — 보증하다, 보장하다. 保證→保证. 保证质量 품질을 보증하다."},{"id":"q-w063-m","wid":"w063","type":"meaning","lv":"HSK2","q":"‘高’의 뜻은?","subject":"高","sub":"","options":["높다, 키가 크다","졸업하다","도시","출장 가다"],"answer":0,"exp":"高 gāo — 높다, 키가 크다. 일본어 高(たかい)와 같은 글자."},{"id":"q-w155-m","wid":"w155","type":"meaning","lv":"HSK3","q":"‘方便’의 뜻은?","subject":"方便","sub":"","options":["소홀히 하다","편리하다","주다, ~에게","책임"],"answer":1,"exp":"方便 fāngbiàn — 편리하다. 반대는 麻烦 귀찮다. 方便的时候 편할 때."},{"id":"q-w144-m","wid":"w144","type":"meaning","lv":"HSK3","q":"‘变化’의 뜻은?","subject":"变化","sub":"","options":["~을 의미하다","계획하다, ~할 생각이다","변화","미안합니다"],"answer":2,"exp":"变化 biànhuà — 변화. 很大变化 큰 변화. 变 biàn “변하다”."},{"id":"q-w234-m","wid":"w234","type":"meaning","lv":"HSK5","q":"‘贡献’의 뜻은?","subject":"贡献","sub":"","options":["안배하다, 마련하다","가운데, 중(中)","공헌(하다)","여행 가방"],"answer":2,"exp":"贡献 gòngxiàn — 공헌(하다). 貢獻→贡献. 做出贡献 공헌하다."},{"id":"q-w244-m","wid":"w244","type":"meaning","lv":"HSK5","q":"‘表达’의 뜻은?","subject":"表达","sub":"","options":["~와 함께, ~와","경쟁(하다)","메뉴판","표현하다"],"answer":3,"exp":"表达 biǎodá — 표현하다. 表達→表达. 表达清楚 분명하게 표현하다."},{"id":"q-w225-m","wid":"w225","type":"meaning","lv":"HSK5","q":"‘提高’의 뜻은?","subject":"提高","sub":"","options":["작다","일, 사정","그야말로","제고하다, 향상시키다"],"answer":3,"exp":"提高 tígāo — 제고하다, 향상시키다. 提高水平 수준을 높이다. 提高效率 효율을 높이다."},{"id":"q-w024-m","wid":"w024","type":"meaning","lv":"HSK1","q":"‘哪’의 뜻은?","subject":"哪","sub":"","options":["어느, 어디","집, 가족","원하다, ~해야 한다","잘못, 오류"],"answer":0,"exp":"哪 nǎ — 어느, 어디. 口+那. 哪儿 nǎr 어디. 那(그)와 성조로 구별된다."},{"id":"q-w214-m","wid":"w214","type":"meaning","lv":"HSK4","q":"‘改变’의 뜻은?","subject":"改变","sub":"","options":["바꾸다, 변하다","곧, 즉시","당연하다","~이다"],"answer":0,"exp":"改变 gǎibiàn — 바꾸다, 변하다. 改變→改变. 改变主意 생각을 바꾸다."},{"id":"q-w095-m","wid":"w095","type":"meaning","lv":"HSK3","q":"‘结束’의 뜻은?","subject":"结束","sub":"","options":["바꾸다, 변하다","가게","끝나다, 끝내다","~에 도움이 되다"],"answer":2,"exp":"结束 jiéshù — 끝나다, 끝내다. 結→结. 일본어 結束(けっそく)은 “결속” — 뜻이 다르다."},{"id":"q-w232-m","wid":"w232","type":"meaning","lv":"HSK5","q":"‘忽视’의 뜻은?","subject":"忽视","sub":"","options":["말하다","소홀히 하다","앉다, (차를) 타다","원하다, ~해야 한다"],"answer":1,"exp":"忽视 hūshì — 소홀히 하다. 忽視→忽视. 忽视细节 세부를 소홀히 하다."},{"id":"q-w074-m","wid":"w074","type":"meaning","lv":"HSK3","q":"‘旧’의 뜻은?","subject":"旧","sub":"","options":["촉진하다","일찍이 ~한 적 있다","잘못, 오류","낡다, 오래되다"],"answer":3,"exp":"旧 jiù — 낡다, 오래되다. 舊→旧. 新(새것)의 반대."},{"id":"q-w195-m","wid":"w195","type":"meaning","lv":"HSK4","q":"‘大约’의 뜻은?","subject":"大约","sub":"","options":["대략, 약","지금까지 (주로 부정문)","낡다, 오래되다","대답하다"],"answer":0,"exp":"大约 dàyuē — 대략, 약. 大约一百人 약 100명. 수량·시간 추정에 쓴다."},{"id":"q-w026-m","wid":"w026","type":"meaning","lv":"HSK1","q":"‘什么’의 뜻은?","subject":"什么","sub":"","options":["무엇","도전","원하다, ~해야 한다","팔다"],"answer":0,"exp":"什么 shénme — 무엇. 什麼→什么. 甚→什, 麼→么."},{"id":"q-w019-m","wid":"w019","type":"meaning","lv":"HSK1","q":"‘东西’의 뜻은?","subject":"东西","sub":"","options":["의의, 의미","물건","여행하다","감사합니다"],"answer":1,"exp":"东西 dōngxi — 물건. 東→东. “동서”가 아니라 물건 뜻일 때 西를 경성으로 읽는다."},{"id":"q-w021-m","wid":"w021","type":"meaning","lv":"HSK1","q":"‘个’의 뜻은?","subject":"个","sub":"","options":["제안·권유·확인 종조사","안배하다, 마련하다","양사 (개)","나타내다, 표시하다"],"answer":2,"exp":"个 gè — 양사 (개). 個→个. 중국어 명사는 거의 모두 양사와 짝을 이룬다 — 一个, 这个."},{"id":"q-w125-m","wid":"w125","type":"meaning","lv":"HSK2","q":"‘旅游’의 뜻은?","subject":"旅游","sub":"","options":["어느, 어디","안심하다","휴대폰","여행하다"],"answer":3,"exp":"旅游 lǚyóu — 여행하다. 旅遊→旅游. 旅行社 여행사."},{"id":"q-w030-m","wid":"w030","type":"meaning","lv":"HSK1","q":"‘明天’의 뜻은?","subject":"明天","sub":"","options":["내일","해, 년(年)","좋아하다","설령 ~하더라도"],"answer":0,"exp":"明天 míngtiān — 내일. 일본어 明天(みょうにち)는 문어, 중국어는 일상어."},{"id":"q-w140-m","wid":"w140","type":"meaning","lv":"HSK3","q":"‘办法’의 뜻은?","subject":"办法","sub":"","options":["방법","~에 불과하다","경험","부합하다"],"answer":0,"exp":"办法 bànfǎ — 방법. 好办法 좋은 방법. 方法 fāngfǎ보다 구어적."},{"id":"q-w239-m","wid":"w239","type":"meaning","lv":"HSK5","q":"‘效率’의 뜻은?","subject":"效率","sub":"","options":["여행하다","앉다, (차를) 타다","효율","과일"],"answer":2,"exp":"效率 xiàolǜ — 효율. 工作效率 업무 효율. 率은 lǜ."},{"id":"q-w221-m","wid":"w221","type":"meaning","lv":"HSK5","q":"‘关键’의 뜻은?","subject":"关键","sub":"","options":["감사합니다","관건, 핵심","발견하다, 알아차리다","간단하다"],"answer":1,"exp":"关键 guānjiàn — 관건, 핵심. 關鍵→关键. 关键问题 핵심 문제."},{"id":"q-w013-m","wid":"w013","type":"meaning","lv":"HSK1","q":"‘中国’의 뜻은?","subject":"中国","sub":"","options":["긴장을 풀다","누구","뜻, 의미","중국"],"answer":3,"exp":"中国 Zhōngguó — 중국. 일본어 中国(ちゅうごく)과 같은 글자·단어."},{"id":"q-w251-m","wid":"w251","type":"meaning","lv":"HSK6","q":"‘有助于’의 뜻은?","subject":"有助于","sub":"","options":["~에 도움이 되다","하나, 1","정직하다","중국"],"answer":0,"exp":"有助于 yǒuzhùyú — ~에 도움이 되다. 有助於→有助于. 有助于健康 건강에 도움이 된다."},{"id":"q-w231-m","wid":"w231","type":"meaning","lv":"HSK5","q":"‘难免’의 뜻은?","subject":"难免","sub":"","options":["풍부하다","반드시 ~해야 한다","마시다","피하기 어렵다, ~하기 십상이다"],"answer":3,"exp":"难免 nánmiǎn — 피하기 어렵다, ~하기 십상이다. 難免→难免. 难免出错 실수하기 십상이다."},{"id":"q-w051-m","wid":"w051","type":"meaning","lv":"HSK1","q":"‘去’의 뜻은?","subject":"去","sub":"","options":["바꾸다, 갈아타다","~와 함께, ~와","요일, 주","가다"],"answer":3,"exp":"去 qù — 가다. 일본어 去(きょ)와 같은 글자. qù의 u는 ü 발음."},{"id":"q-w048-m","wid":"w048","type":"meaning","lv":"HSK1","q":"‘开’의 뜻은?","subject":"开","sub":"","options":["크다","열다, 켜다","셋, 3","느리다"],"answer":1,"exp":"开 kāi — 열다, 켜다. 開→开. 开车 운전하다, 开门 문을 열다."},{"id":"q-w121-m","wid":"w121","type":"meaning","lv":"HSK2","q":"‘开始’의 뜻은?","subject":"开始","sub":"","options":["가운데, 중(中)","환경","시작하다","가다"],"answer":2,"exp":"开始 kāishǐ — 시작하다. 开始学习 공부를 시작하다. 반대는 结束."},{"id":"q-w083-m","wid":"w083","type":"meaning","lv":"HSK3","q":"‘新闻’의 뜻은?","subject":"新闻","sub":"","options":["사다","편리하다","영향(을 미치다)","뉴스"],"answer":3,"exp":"新闻 xīnwén — 뉴스. 聞→闻. 일본어 新聞(しんぶん)은 “신문” — 중국어 신문은 报纸."},{"id":"q-w087-m","wid":"w087","type":"meaning","lv":"HSK3","q":"‘护照’의 뜻은?","subject":"护照","sub":"","options":["매우","다시, 새로이","여권","효과적이다"],"answer":2,"exp":"护照 hùzhào — 여권. 護→护. 일본어 旅券(りょけん)."},{"id":"q-w258-m","wid":"w258","type":"meaning","lv":"HSK6","q":"‘加以’의 뜻은?","subject":"加以","sub":"","options":["~에 전념하다","~을 가하다, ~을 하다","방면, 측면","여행 가방"],"answer":1,"exp":"加以 jiāyǐ — ~을 가하다, ~을 하다. 加以分析 분석하다, 加以改进 개선하다. 2음절 동사 앞."},{"id":"q-w151-m","wid":"w151","type":"meaning","lv":"HSK3","q":"‘担心’의 뜻은?","subject":"担心","sub":"","options":["친구","걱정하다","작다","선물"],"answer":1,"exp":"担心 dānxīn — 걱정하다. 担(짐)+心(마음). 别担心 걱정 마."},{"id":"q-w212-m","wid":"w212","type":"meaning","lv":"HSK4","q":"‘符合’의 뜻은?","subject":"符合","sub":"","options":["끝나다, 끝내다","어떻게","부합하다","책"],"answer":2,"exp":"符合 fúhé — 부합하다. 符合要求 요구에 부합하다. 符合条件 조건에 맞다."},{"id":"q-w045-m","wid":"w045","type":"meaning","lv":"HSK1","q":"‘少’의 뜻은?","subject":"少","sub":"","options":["적다","지각하다","남, 다른 사람","주다, 가하다 (조치·평가 등)"],"answer":0,"exp":"少 shǎo — 적다. 일본어 少(すくない)와 같은 글자."},{"id":"q-w049-m","wid":"w049","type":"meaning","lv":"HSK1","q":"‘坐’의 뜻은?","subject":"坐","sub":"","options":["앉다, (차를) 타다","유지하다","정직하다","신청하다, 등록하다"],"answer":0,"exp":"坐 zuò — 앉다, (차를) 타다. 일본어 坐(ざ)와 같은 글자. 坐车 차를 타다."},{"id":"q-w134-m","wid":"w134","type":"meaning","lv":"HSK2","q":"‘意思’의 뜻은?","subject":"意思","sub":"","options":["대략, 아마","아니다","느리다","뜻, 의미"],"answer":3,"exp":"意思 yìsi — 뜻, 의미. 什么意思? 무슨 뜻이에요? 有意思 재미있다."},{"id":"q-w196-m","wid":"w196","type":"meaning","lv":"HSK4","q":"‘戴’의 뜻은?","subject":"戴","sub":"","options":["쓰다(모자), 끼다(안경·장갑)","주다, 가하다 (조치·평가 등)","보다, 읽다","~을 (목적어를 동사 앞으로)"],"answer":0,"exp":"戴 dài — 쓰다(모자), 끼다(안경·장갑). 戴眼镜 안경을 끼다, 戴帽子 모자를 쓰다. 带는 “지니다”."},{"id":"q-w199-m","wid":"w199","type":"meaning","lv":"HSK4","q":"‘道歉’의 뜻은?","subject":"道歉","sub":"","options":["무엇","사과하다","장악하다, (기술을) 익히다","한창 ~하는 중이다"],"answer":1,"exp":"道歉 dàoqiàn — 사과하다. 向他道歉 그에게 사과하다. 对不起와 함께."},{"id":"q-w184-m","wid":"w184","type":"meaning","lv":"HSK4","q":"‘成为’의 뜻은?","subject":"成为","sub":"","options":["배우다","좋아하다","~이 되다","사다"],"answer":2,"exp":"成为 chéngwéi — ~이 되다. 成為→成为. 成为朋友 친구가 되다."},{"id":"q-w198-m","wid":"w198","type":"meaning","lv":"HSK4","q":"‘到底’의 뜻은?","subject":"到底","sub":"","options":["카메라","도대체, 결국","과일","방법"],"answer":1,"exp":"到底 dàodǐ — 도대체, 결국. 到底为什么? 도대체 왜? 의문문에서 자주 쓴다."},{"id":"q-w085-m","wid":"w085","type":"meaning","lv":"HSK3","q":"‘迟到’의 뜻은?","subject":"迟到","sub":"","options":["책임","그렇지 않으면","지각하다","집, 가족"],"answer":2,"exp":"迟到 chídào — 지각하다. 遲→迟. 일본어 遅刻(ちこく)과 다른 조어."},{"id":"q-w177-m","wid":"w177","type":"meaning","lv":"HSK4","q":"‘表演’의 뜻은?","subject":"表演","sub":"","options":["공연하다, 공연","먹다","뉴스","무엇"],"answer":0,"exp":"表演 biǎoyǎn — 공연하다, 공연. 表演节目 공연을 하다. 演은 “공연하다”."},{"id":"q-w038-m","wid":"w038","type":"meaning","lv":"HSK1","q":"‘喜欢’의 뜻은?","subject":"喜欢","sub":"","options":["좋아하다","여권","기준, 표준","책"],"answer":0,"exp":"喜欢 xǐhuan — 좋아하다. 歡→欢. 喜欢 + 목적어 (我喜欢茶)."},{"id":"q-w220-m","wid":"w220","type":"meaning","lv":"HSK5","q":"‘挑战’의 뜻은?","subject":"挑战","sub":"","options":["신청하다, 등록하다","반드시 ~해야 한다","돈","도전"],"answer":3,"exp":"挑战 tiǎozhàn — 도전. 挑戰→挑战. 接受挑战 도전을 받아들이다."},{"id":"q-w034-m","wid":"w034","type":"meaning","lv":"HSK1","q":"‘家’의 뜻은?","subject":"家","sub":"","options":["낡다, 오래되다","집, 가족","학교","너, 당신"],"answer":1,"exp":"家 jiā — 집, 가족. 일본어 家(いえ)와 같은 글자. 回家 집에 가다."},{"id":"q-w242-m","wid":"w242","type":"meaning","lv":"HSK5","q":"‘合作’의 뜻은?","subject":"合作","sub":"","options":["협력하다","~을 가하다, ~을 하다","~에 관해서는","함께"],"answer":0,"exp":"合作 hézuò — 협력하다. 合作愉快 즐거운 협력. 合作伙伴 협력 파트너."},{"id":"q-w097-m","wid":"w097","type":"meaning","lv":"HSK3","q":"‘关心’의 뜻은?","subject":"关心","sub":"","options":["왜","보내다, 주다(선물)","관계","관심을 갖다, 걱정해 주다"],"answer":3,"exp":"关心 guānxīn — 관심을 갖다, 걱정해 주다. 關→关. 关心别人 남을 배려하다."},{"id":"q-w216-m","wid":"w216","type":"meaning","lv":"HSK5","q":"‘影响’의 뜻은?","subject":"影响","sub":"","options":["배우다","가운데, 중(中)","영향(을 미치다)","먹다"],"answer":2,"exp":"影响 yǐngxiǎng — 영향(을 미치다). 影響→影响. 对…有影响 ~에 영향을 주다."},{"id":"q-w091-m","wid":"w091","type":"meaning","lv":"HSK3","q":"‘环境’의 뜻은?","subject":"环境","sub":"","options":["깨끗하다","과일","환경","~이 되다"],"answer":2,"exp":"环境 huánjìng — 환경. 環→环. 일본어 環境(かんきょう)과 같은 단어."},{"id":"q-w018-m","wid":"w018","type":"meaning","lv":"HSK1","q":"‘买’의 뜻은?","subject":"买","sub":"","options":["사다","영향(을 미치다)","내일","소통하다"],"answer":0,"exp":"买 mǎi — 사다. 買→买. 卖 mài(팔다)와 한 획 차이 — 买에는 十이 없다."},{"id":"q-w206-m","wid":"w206","type":"meaning","lv":"HSK4","q":"‘翻译’의 뜻은?","subject":"翻译","sub":"","options":["사다","번역하다, 통역사","안배하다, 마련하다","팔다"],"answer":1,"exp":"翻译 fānyì — 번역하다, 통역사. 翻譯→翻译. 把英文翻译成中文."},{"id":"q-w158-m","wid":"w158","type":"meaning","lv":"HSK3","q":"‘跟’의 뜻은?","subject":"跟","sub":"","options":["~와 함께, ~와","~에 위치하다","바쁘다","표현하다"],"answer":0,"exp":"跟 gēn — ~와 함께, ~와. 전치사 — 跟我来 나를 따라와. 跟…一样 ~와 같다."},{"id":"q-w138-m","wid":"w138","type":"meaning","lv":"HSK3","q":"‘把’의 뜻은?","subject":"把","sub":"","options":["쓰다","의의, 의미","세계","~을 (목적어를 동사 앞으로)"],"answer":3,"exp":"把 bǎ — ~을 (목적어를 동사 앞으로). 把자문 표지 — 我把书放在桌子上了. 부정·능원동사는 把 앞에."},{"id":"q-w164-m","wid":"w164","type":"meaning","lv":"HSK3","q":"‘机会’의 뜻은?","subject":"机会","sub":"","options":["경험","설령 ~하더라도","기회","촉진하다"],"answer":2,"exp":"机会 jīhuì — 기회. 機會→机会. 有机会 기회가 있다."},{"id":"q-w058-m","wid":"w058","type":"meaning","lv":"HSK1","q":"‘听’의 뜻은?","subject":"听","sub":"","options":["듣다","시간","지하철","해, 년(年)"],"answer":0,"exp":"听 tīng — 듣다. 聽→听. 听音乐 음악을 듣다."},{"id":"q-w236-m","wid":"w236","type":"meaning","lv":"HSK5","q":"‘保持’의 뜻은?","subject":"保持","sub":"","options":["표현하다","유지하다","~일 수 있다, 아마","요일, 주"],"answer":1,"exp":"保持 bǎochí — 유지하다. 保持联系 연락을 유지하다, 保持安静 조용히 하다."},{"id":"q-w117-m","wid":"w117","type":"meaning","lv":"HSK2","q":"‘给’의 뜻은?","subject":"给","sub":"","options":["안심하다","주다, ~에게","비교적, 비교하다","곧, 즉시"],"answer":1,"exp":"给 gěi — 주다, ~에게. 이중목적어: 给我一本书 나에게 책 한 권을 주다. 개사 “~에게”."},{"id":"q-w210-m","wid":"w210","type":"meaning","lv":"HSK4","q":"‘丰富’의 뜻은?","subject":"丰富","sub":"","options":["책임","시간","풍부하다","듣다"],"answer":2,"exp":"丰富 fēngfù — 풍부하다. 豐富→丰富. 经验丰富 경험이 풍부하다."},{"id":"q-w178-m","wid":"w178","type":"meaning","lv":"HSK4","q":"‘不过’의 뜻은?","subject":"不过","sub":"","options":["발생하다","지도","그러나, 다만","원하다, ~해야 한다"],"answer":2,"exp":"不过 búguò — 그러나, 다만. 구어 역접 — 不过我觉得… 하지만 나는 ~라고 생각해."},{"id":"q-w005-m","wid":"w005","type":"meaning","lv":"HSK1","q":"‘不’의 뜻은?","subject":"不","sub":"","options":["시작하다","반드시 ~해야 한다","지하철","아니다"],"answer":3,"exp":"不 bù — 아니다. 부정 부사. 4성 앞에서 bú로 변조 — 不是 bú shì."},{"id":"q-w211-m","wid":"w211","type":"meaning","lv":"HSK4","q":"‘否则’의 뜻은?","subject":"否则","sub":"","options":["지금","그렇지 않으면","데리다, 지니다","방향"],"answer":1,"exp":"否则 fǒuzé — 그렇지 않으면. 否則→否则. 快走，否则会迟到."},{"id":"q-w082-m","wid":"w082","type":"meaning","lv":"HSK3","q":"‘世界’의 뜻은?","subject":"世界","sub":"","options":["사다","노력하다","세계","협력하다"],"answer":2,"exp":"世界 shìjiè — 세계. 일본어 世界(せかい)와 같은 단어. 世의 발음은 shì."},{"id":"q-w022-m","wid":"w022","type":"meaning","lv":"HSK1","q":"‘这’의 뜻은?","subject":"这","sub":"","options":["뉴스","~에 관해서는","이, 이것","가운데, 중(中)"],"answer":2,"exp":"这 zhè — 이, 이것. 這→这. 这个 zhège 이것."},{"id":"q-w070-m","wid":"w070","type":"meaning","lv":"HSK2","q":"‘知道’의 뜻은?","subject":"知道","sub":"","options":["알다","병원","어제","풍부하다"],"answer":0,"exp":"知道 zhīdao — 알다. 일본어 知道(ちどう)는 문어로만 쓰인다."},{"id":"q-w202-m","wid":"w202","type":"meaning","lv":"HSK4","q":"‘对于’의 뜻은?","subject":"对于","sub":"","options":["팔다","어떻게","~에 대하여","가게"],"answer":2,"exp":"对于 duìyú — ~에 대하여. 对于…来说 ~에게 있어서는. 对보다 격식적."},{"id":"q-w039-m","wid":"w039","type":"meaning","lv":"HSK1","q":"‘苹果’의 뜻은?","subject":"苹果","sub":"","options":["~에 따라","특히","사과","이야기"],"answer":2,"exp":"苹果 píngguǒ — 사과. 蘋→苹. 일본어 りんご는 林檎(문어)."},{"id":"q-w089-m","wid":"w089","type":"meaning","lv":"HSK3","q":"‘照相机’의 뜻은?","subject":"照相机","sub":"","options":["~하게 하다, ~에게 시키다","카메라","얼마","한창 ~하는 중이다"],"answer":1,"exp":"照相机 zhàoxiàngjī — 카메라. 機→机. 일본어 写真機(しゃしんき)."},{"id":"q-w068-m","wid":"w068","type":"meaning","lv":"HSK2","q":"‘快乐’의 뜻은?","subject":"快乐","sub":"","options":["책","~할 줄 알다, ~할 것이다","방향","즐겁다, 행복하다"],"answer":3,"exp":"快乐 kuàilè — 즐겁다, 행복하다. 樂→乐. 일본어 快乐(쾌락)과 달리 형용사로 “즐겁다”."},{"id":"q-w032-m","wid":"w032","type":"meaning","lv":"HSK1","q":"‘星期’의 뜻은?","subject":"星期","sub":"","options":["학생","요일, 주","뜻, 의미","화장실"],"answer":1,"exp":"星期 xīngqī — 요일, 주. 星期一 월요일 — 숫자로 요일을 만든다. 일본어 曜日 체계와 다르다."},{"id":"q-w136-m","wid":"w136","type":"meaning","lv":"HSK2","q":"‘正在’의 뜻은?","subject":"正在","sub":"","options":["느리다","제고하다, 향상시키다","신청하다, 등록하다","한창 ~하는 중이다"],"answer":3,"exp":"正在 zhèngzài — 한창 ~하는 중이다. 正在 + 동사 = 진행. “在 + 동사”와 비슷하나 더 강하다."},{"id":"q-w116-m","wid":"w116","type":"meaning","lv":"HSK2","q":"‘但是’의 뜻은?","subject":"但是","sub":"","options":["발생하다","그러나","시험(을 보다)","없다"],"answer":1,"exp":"但是 dànshì — 그러나. 역접 연결어. 虽然…但是… 쌍으로 자주 쓴다."},{"id":"q-w004-m","wid":"w004","type":"meaning","lv":"HSK1","q":"‘是’의 뜻은?","subject":"是","sub":"","options":["메뉴판","~에 전념하다","가운데, 중(中)","~이다"],"answer":3,"exp":"是 shì — ~이다. 일본어 是(ただし·これ)로는 거의 안 쓰지만, 중국어에서는 가장 흔한 동사."},{"id":"q-w059-m","wid":"w059","type":"meaning","lv":"HSK1","q":"‘钱’의 뜻은?","subject":"钱","sub":"","options":["소통하다","알다","의의, 의미","돈"],"answer":3,"exp":"钱 qián — 돈. 錢→钱. 일본 신자체 銭과 모양이 비슷하다."},{"id":"q-w145-m","wid":"w145","type":"meaning","lv":"HSK3","q":"‘别人’의 뜻은?","subject":"别人","sub":"","options":["지하철","시간","남, 다른 사람","계획하다, ~할 생각이다"],"answer":2,"exp":"别人 biérén — 남, 다른 사람. 别(다른) + 人(사람). 别人의 일 남의 일."},{"id":"q-w259-m","wid":"w259","type":"meaning","lv":"HSK6","q":"‘以便’의 뜻은?","subject":"以便","sub":"","options":["~일 수 있다, 아마","~에 대하여","대략, 약","~할 수 있도록"],"answer":3,"exp":"以便 yǐbiàn — ~할 수 있도록. 以便联系 연락할 수 있도록. 以求와 비슷."},{"id":"q-w130-m","wid":"w130","type":"meaning","lv":"HSK2","q":"‘送’의 뜻은?","subject":"送","sub":"","options":["~할 수 있도록","빠르다","보내다, 주다(선물)","그러나"],"answer":2,"exp":"送 sòng — 보내다, 주다(선물). 送他去机场 그를 공항에 데려다주다. 送礼物 선물을 주다."},{"id":"q-w105-m","wid":"w105","type":"meaning","lv":"HSK1","q":"‘会’의 뜻은?","subject":"会","sub":"","options":["법률","차가 막히다","~할 줄 알다, ~할 것이다","제고하다, 향상시키다"],"answer":2,"exp":"会 huì — ~할 줄 알다, ~할 것이다. 학습된 기능(会开车)이나 미래 추측(明天会下雨)에 쓴다. 能은 능력·가능."},{"id":"q-w042-m","wid":"w042","type":"meaning","lv":"HSK1","q":"‘漂亮’의 뜻은?","subject":"漂亮","sub":"","options":["관심을 갖다, 걱정해 주다","예쁘다","기준, 표준","청하다, ~해 주세요"],"answer":1,"exp":"漂亮 piàoliang — 예쁘다. 漂+亮. 형용사 술어로 她很漂亮."},{"id":"q-w181-m","wid":"w181","type":"meaning","lv":"HSK4","q":"‘擦’의 뜻은?","subject":"擦","sub":"","options":["세계","그리하여, ~의 결과로","지도","닦다, 문지르다"],"answer":3,"exp":"擦 cā — 닦다, 문지르다. 擦桌子 테이블을 닦다. 擦身而过 스쳐 지나가다."},{"id":"q-w159-m","wid":"w159","type":"meaning","lv":"HSK3","q":"‘故事’의 뜻은?","subject":"故事","sub":"","options":["오늘","안심하다","이야기","기다리다"],"answer":2,"exp":"故事 gùshi — 이야기. 故事를 讲(말하다). 事는 경성."},{"id":"q-w041-m","wid":"w041","type":"meaning","lv":"HSK1","q":"‘米饭’의 뜻은?","subject":"米饭","sub":"","options":["~에 전념하다","관건, 핵심","밥","선생님"],"answer":2,"exp":"米饭 mǐfàn — 밥. 米+飯→饭. 쌀로 지은 밥."},{"id":"q-w141-m","wid":"w141","type":"meaning","lv":"HSK3","q":"‘比较’의 뜻은?","subject":"比较","sub":"","options":["가다","계획하다, ~할 생각이다","비교적, 비교하다","차"],"answer":2,"exp":"比较 bǐjiào — 비교적, 비교하다. 比较 + 형용사 = “비교적 ~하다” — 比较便宜 비교적 싸다."},{"id":"q-w128-m","wid":"w128","type":"meaning","lv":"HSK2","q":"‘事情’의 뜻은?","subject":"事情","sub":"","options":["지도","일, 사정","친구","여행 가방"],"answer":1,"exp":"事情 shìqing — 일, 사정. 事情이 많다 일이 많다. 事만 쓰기도 한다."},{"id":"q-w110-m","wid":"w110","type":"meaning","lv":"HSK1","q":"‘时候’의 뜻은?","subject":"时候","sub":"","options":["~에 직면하다, 마주하다","먹다","밥","때"],"answer":3,"exp":"时候 shíhou — 때. …的时候 = ~할 때. 什么时候? 언제? 로 굳어졌다."},{"id":"q-w237-m","wid":"w237","type":"meaning","lv":"HSK5","q":"‘采取’의 뜻은?","subject":"采取","sub":"","options":["진보(하다)","~에 대하여","즐겁다, 행복하다","(조치를) 취하다"],"answer":3,"exp":"采取 cǎiqǔ — (조치를) 취하다. 采取行动 행동에 나서다. 取 qǔ(3성)."},{"id":"q-w201-m","wid":"w201","type":"meaning","lv":"HSK4","q":"‘堵车’의 뜻은?","subject":"堵车","sub":"","options":["무서워하다, 두려워하다","차가 막히다","편리하다","소통하다"],"answer":1,"exp":"堵车 dǔchē — 차가 막히다. 堵는 “막다”. 路上堵车了 길이 막혔다."},{"id":"q-w002-m","wid":"w002","type":"meaning","lv":"HSK1","q":"‘你’의 뜻은?","subject":"你","sub":"","options":["곳, 지역","다시, 새로이","너, 당신","잘못, 오류"],"answer":2,"exp":"你 nǐ — 너, 당신. 亻(사람)+尔. 존칭은 您 nín. 일본어 あなた와 다른 글자."},{"id":"q-w227-m","wid":"w227","type":"meaning","lv":"HSK5","q":"‘尤其’의 뜻은?","subject":"尤其","sub":"","options":["쓰다(모자), 끼다(안경·장갑)","셋, 3","특히","화장실"],"answer":2,"exp":"尤其 yóuqí — 특히. 尤其 + 형용사/동사 — 尤其重要 특히 중요하다."},{"id":"q-w150-m","wid":"w150","type":"meaning","lv":"HSK3","q":"‘带’의 뜻은?","subject":"带","sub":"","options":["데리다, 지니다","어제","열다, 켜다","둘, 2"],"answer":0,"exp":"带 dài — 데리다, 지니다. 帶→带. 带雨伞 우산을 가져가다, 带朋友 친구를 데려가다."},{"id":"q-w168-m","wid":"w168","type":"meaning","lv":"HSK4","q":"‘安排’의 뜻은?","subject":"安排","sub":"","options":["안배하다, 마련하다","사과","집, 가족","하나, 1"],"answer":0,"exp":"安排 ānpái — 안배하다, 마련하다. 安排时间 시간을 배정하다. 排는 “줄 세우다”."},{"id":"q-w243-m","wid":"w243","type":"meaning","lv":"HSK5","q":"‘沟通’의 뜻은?","subject":"沟通","sub":"","options":["소통하다","사다","제고하다, 향상시키다","존중하다"],"answer":0,"exp":"沟通 gōutōng — 소통하다. 溝通→沟通. 跟别人沟通 남과 소통하다."},{"id":"q-w170-m","wid":"w170","type":"meaning","lv":"HSK4","q":"‘按照’의 뜻은?","subject":"按照","sub":"","options":["방해하다","~에 따라","팔다","비교적, 비교하다"],"answer":1,"exp":"按照 ànzhào — ~에 따라. 按照计划 계획에 따라. 按照 + 명사 + 동사."},{"id":"q-w064-m","wid":"w064","type":"meaning","lv":"HSK2","q":"‘快’의 뜻은?","subject":"快","sub":"","options":["원하다, ~해야 한다","양사 (개)","빠르다","어제"],"answer":2,"exp":"快 kuài — 빠르다. 일본어 快(こころよい)와 뜻이 다르다."},{"id":"q-w185-m","wid":"w185","type":"meaning","lv":"HSK4","q":"‘诚实’의 뜻은?","subject":"诚实","sub":"","options":["지각하다","하나, 1","양사 (개)","정직하다"],"answer":3,"exp":"诚实 chéngshí — 정직하다. 誠實→诚实. 诚实的人 정직한 사람."},{"id":"q-w215-m","wid":"w215","type":"meaning","lv":"HSK4","q":"‘感觉’의 뜻은?","subject":"感觉","sub":"","options":["다시, 새로이","있다, 가지다","느끼다, 느낌","일찍이 ~한 적 있다"],"answer":2,"exp":"感觉 gǎnjué — 느끼다, 느낌. 感覺→感觉. 我感觉很好 기분이 좋다."},{"id":"q-w160-m","wid":"w160","type":"meaning","lv":"HSK3","q":"‘还是’의 뜻은?","subject":"还是","sub":"","options":["쓰다","그야말로","아니면, 역시","이, 이것"],"answer":2,"exp":"还是 háishi — 아니면, 역시. 의문문의 선택 — 你喝茶还是喝咖啡? 还+是 “역시 ~다”."},{"id":"q-w194-m","wid":"w194","type":"meaning","lv":"HSK4","q":"‘大概’의 뜻은?","subject":"大概","sub":"","options":["먹다","~일 수 있다, 아마","피하기 어렵다, ~하기 십상이다","대략, 아마"],"answer":3,"exp":"大概 dàgài — 대략, 아마. 大概三天 대략 3일. 大概는 추측 “아마”."},{"id":"q-w233-m","wid":"w233","type":"meaning","lv":"HSK5","q":"‘责任’의 뜻은?","subject":"责任","sub":"","options":["여행하다","책임","간단하다","카메라"],"answer":1,"exp":"责任 zérèn — 책임. 責任→责任. 负责任 책임을 지다."},{"id":"q-w017-m","wid":"w017","type":"meaning","lv":"HSK1","q":"‘看’의 뜻은?","subject":"看","sub":"","options":["알다","사람","보다, 읽다","(상태에) 처하다"],"answer":2,"exp":"看 kàn — 보다, 읽다. 일본어 看(かん)과 같은 글자. 看书 책을 읽다."},{"id":"q-w040-m","wid":"w040","type":"meaning","lv":"HSK1","q":"‘水果’의 뜻은?","subject":"水果","sub":"","options":["조사하다","뜻밖에도","과일","공연하다, 공연"],"answer":2,"exp":"水果 shuǐguǒ — 과일. 일본어 水果(すいか)는 “수박”! 중국어 수박은 西瓜 xīguā."},{"id":"q-w114-m","wid":"w114","type":"meaning","lv":"HSK2","q":"‘吧’의 뜻은?","subject":"吧","sub":"","options":["부합하다","좋아하다","경험","제안·권유·확인 종조사"],"answer":3,"exp":"吧 ba — 제안·권유·확인 종조사. 문장 끝에 붙여 부드럽게 제안한다 — 我们走吧 갑시다."},{"id":"q-w014-m","wid":"w014","type":"meaning","lv":"HSK1","q":"‘水’의 뜻은?","subject":"水","sub":"","options":["물","말하다","그야말로","시간"],"answer":0,"exp":"水 shuǐ — 물. 일본어 水(みず)와 같은 글자. 喝水 물을 마시다."},{"id":"q-w060-m","wid":"w060","type":"meaning","lv":"HSK1","q":"‘商店’의 뜻은?","subject":"商店","sub":"","options":["지도","가게","~할 수 있다","유지하다"],"answer":1,"exp":"商店 shāngdiàn — 가게. 일본어 商店(しょうてん)과 같은 글자·단어."},{"id":"q-w169-m","wid":"w169","type":"meaning","lv":"HSK4","q":"‘安全’의 뜻은?","subject":"安全","sub":"","options":["안전","학교","소통하다","앉다, (차를) 타다"],"answer":0,"exp":"安全 ānquán — 안전. 注意安全 안전에 주의하세요. 安全第一 안전 제일."},{"id":"q-w174-m","wid":"w174","type":"meaning","lv":"HSK4","q":"‘毕业’의 뜻은?","subject":"毕业","sub":"","options":["그리하여, ~의 결과로","병원","졸업하다","~에 상관없이"],"answer":2,"exp":"毕业 bìyè — 졸업하다. 畢業→毕业. 大学毕业 대학을 졸업하다."},{"id":"q-w003-m","wid":"w003","type":"meaning","lv":"HSK1","q":"‘好’의 뜻은?","subject":"好","sub":"","options":["좋다","법률","높다, 키가 크다","둘, 2"],"answer":0,"exp":"好 hǎo — 좋다. 女+子. 일본어 好(よい·すく)와 같은 글자. 인사 你好의 바탕."},{"id":"q-w253-m","wid":"w253","type":"meaning","lv":"HSK6","q":"‘致力于’의 뜻은?","subject":"致力于","sub":"","options":["도시","~에 전념하다","관심을 갖다, 걱정해 주다","어느, 어디"],"answer":1,"exp":"致力于 zhìlìyú — ~에 전념하다. 致力於→致力于. 致力于环境保护 환경 보호에 힘쓰다."},{"id":"q-w084-m","wid":"w084","type":"meaning","lv":"HSK3","q":"‘小心’의 뜻은?","subject":"小心","sub":"","options":["아니면, 역시","듣다","조심하다","다시, 새로이"],"answer":2,"exp":"小心 xiǎoxīn — 조심하다. 일본어 小心(しょうしん)은 “소심”, 중국어는 “조심”."},{"id":"q-w111-m","wid":"w111","type":"meaning","lv":"HSK2","q":"‘要’의 뜻은?","subject":"要","sub":"","options":["피하기 어렵다, ~하기 십상이다","안배하다, 마련하다","원하다, ~해야 한다","둘, 2"],"answer":2,"exp":"要 yào — 원하다, ~해야 한다. 要 + 동사 = “~하고 싶다/~할 것이다”. 不要 = ~하지 마라."},{"id":"q-w255-m","wid":"w255","type":"meaning","lv":"HSK6","q":"‘处于’의 뜻은?","subject":"处于","sub":"","options":["있다, 가지다","보다, 읽다","그렇지 않으면","(상태에) 처하다"],"answer":3,"exp":"处于 chǔyú — (상태에) 처하다. 處於→处于. 处于危险 중 위험에 처하다. 处는 chǔ."},{"id":"q-w165-m","wid":"w165","type":"meaning","lv":"HSK3","q":"‘借’의 뜻은?","subject":"借","sub":"","options":["빌리다, 빌려주다","해결하다","다시, 새로이","가운데, 중(中)"],"answer":0,"exp":"借 jiè — 빌리다, 빌려주다. 借书 책을 빌리다. 借给朋友 친구에게 빌려주다."},{"id":"q-w124-m","wid":"w124","type":"meaning","lv":"HSK2","q":"‘两’의 뜻은?","subject":"两","sub":"","options":["열다, 켜다","점차","둘, 2","보호하다"],"answer":2,"exp":"两 liǎng — 둘, 2. 양사 앞의 “2” — 两个人 두 사람, 两点 두 시. 수를 셀 때는 二."},{"id":"q-w157-m","wid":"w157","type":"meaning","lv":"HSK3","q":"‘干净’의 뜻은?","subject":"干净","sub":"","options":["깨끗하다","즐겁다, 행복하다","휴대폰","예쁘다"],"answer":0,"exp":"干净 gānjìng — 깨끗하다. 乾乾淨淨→干干净净. 打扫干净 깨끗이 청소하다."},{"id":"q-w224-m","wid":"w224","type":"meaning","lv":"HSK5","q":"‘进步’의 뜻은?","subject":"进步","sub":"","options":["명백하다, 뚜렷하다","참가하다","진보(하다)","계획하다, ~할 생각이다"],"answer":2,"exp":"进步 jìnbù — 진보(하다). 進步→进步. 有了很大进步 큰 발전이 있었다."},{"id":"q-w073-m","wid":"w073","type":"meaning","lv":"HSK3","q":"‘银行’의 뜻은?","subject":"银行","sub":"","options":["지금까지 (주로 부정문)","걱정하다","안배하다, 마련하다","은행"],"answer":3,"exp":"银行 yínháng — 은행. 銀→银, 行을 háng로 읽는다! 일본어 銀行(ぎんこう)과 글자는 같다."},{"id":"q-w044-m","wid":"w044","type":"meaning","lv":"HSK1","q":"‘多’의 뜻은?","subject":"多","sub":"","options":["많다","~하게 하다, ~에게 시키다","지금","소홀히 하다"],"answer":0,"exp":"多 duō — 많다. 일본어 多(おおい)와 같은 글자."},{"id":"q-w104-m","wid":"w104","type":"meaning","lv":"HSK1","q":"‘三’의 뜻은?","subject":"三","sub":"","options":["양사 (개)","나, 저","지금","셋, 3"],"answer":3,"exp":"三 sān — 셋, 3. 삼(三) — 한국 한자음과 비슷하다. 星期三 수요일."},{"id":"q-w179-m","wid":"w179","type":"meaning","lv":"HSK4","q":"‘不管’의 뜻은?","subject":"不管","sub":"","options":["둘, 2","~에 따라","나, 저","~에 상관없이"],"answer":3,"exp":"不管 bùguǎn — ~에 상관없이. 不管…都/也… 어떤 ~라도. 不管多忙都… 아무리 바빠도."},{"id":"q-w100-m","wid":"w100","type":"meaning","lv":"HSK1","q":"‘有’의 뜻은?","subject":"有","sub":"","options":["중간, 사이","~에서, ~부터","그러나","있다, 가지다"],"answer":3,"exp":"有 yǒu — 있다, 가지다. 반대는 没有(없다). 我有一个问题 나에게 문제가 하나 있다."},{"id":"q-w256-m","wid":"w256","type":"meaning","lv":"HSK6","q":"‘不免’의 뜻은?","subject":"不免","sub":"","options":["~을 의미하다","~을 면하기 어렵다","도시","낡다, 오래되다"],"answer":1,"exp":"不免 bùmiǎn — ~을 면하기 어렵다. 不免有些担心 다소 걱정스럽기 마련이다."},{"id":"q-w143-m","wid":"w143","type":"meaning","lv":"HSK3","q":"‘必须’의 뜻은?","subject":"必须","sub":"","options":["여행하다","사과","청소하다","반드시 ~해야 한다"],"answer":3,"exp":"必须 bìxū — 반드시 ~해야 한다. 必须 + 동사. 应该(마땅히)보다 강한 의무."},{"id":"q-w122-m","wid":"w122","type":"meaning","lv":"HSK2","q":"‘考试’의 뜻은?","subject":"考试","sub":"","options":["오늘","말하다","나타나다","시험(을 보다)"],"answer":3,"exp":"考试 kǎoshì — 시험(을 보다). 参加考试 시험에 참가하다. 考는 “시험보다”."},{"id":"q-w102-m","wid":"w102","type":"meaning","lv":"HSK1","q":"‘一’의 뜻은?","subject":"一","sub":"","options":["하나, 1","그야말로","한창 ~하는 중이다","당연하다"],"answer":0,"exp":"一 yī — 하나, 1. 4성 앞에서 yí(一个 yíge), 1·2·3성 앞에서 yì(一天 yìtiān)로 변조."},{"id":"q-w113-m","wid":"w113","type":"meaning","lv":"HSK2","q":"‘可以’의 뜻은?","subject":"可以","sub":"","options":["~해도 된다, ~할 수 있다","나타나다","~라고 느끼다","제안·권유·확인 종조사"],"answer":0,"exp":"可以 kěyǐ — ~해도 된다, ~할 수 있다. 허락·가능. 可以进来吗? 들어와도 돼요? 덜 단정적인 能."},{"id":"q-w176-m","wid":"w176","type":"meaning","lv":"HSK4","q":"‘表示’의 뜻은?","subject":"表示","sub":"","options":["촉진하다","~을 (목적어를 동사 앞으로)","나타내다, 표시하다","여행 가방"],"answer":2,"exp":"表示 biǎoshì — 나타내다, 표시하다. 表示同意 동의를 표시하다. 示는 “보이다”."},{"id":"q-w033-m","wid":"w033","type":"meaning","lv":"HSK1","q":"‘朋友’의 뜻은?","subject":"朋友","sub":"","options":["가운데, 중(中)","함께","도시","친구"],"answer":3,"exp":"朋友 péngyou — 친구. 일본어 朋友(ほうゆう)는 문어, 중국어는 일상어."},{"id":"q-w156-m","wid":"w156","type":"meaning","lv":"HSK3","q":"‘复习’의 뜻은?","subject":"复习","sub":"","options":["앉다, (차를) 타다","바로, 곧 (~강조)","~할 수 있도록","복습하다"],"answer":3,"exp":"复习 fùxí — 복습하다. 複習→复习. 预习 예습하다와 짝."},{"id":"q-w190-m","wid":"w190","type":"meaning","lv":"HSK4","q":"‘从来’의 뜻은?","subject":"从来","sub":"","options":["빠르다","방향","기준, 표준","지금까지 (주로 부정문)"],"answer":3,"exp":"从来 cónglái — 지금까지 (주로 부정문). 从来没去过 한 번도 간 적 없다. 부정문에서만 주로 쓴다."},{"id":"q-w031-m","wid":"w031","type":"meaning","lv":"HSK1","q":"‘昨天’의 뜻은?","subject":"昨天","sub":"","options":["그렇지 않으면","쓰다(모자), 끼다(안경·장갑)","어제","바쁘다"],"answer":2,"exp":"昨天 zuótiān — 어제. 昨+天. 昨天과 明天은 天을 같은 글자로 쓴다."},{"id":"q-w147-m","wid":"w147","type":"meaning","lv":"HSK3","q":"‘城市’의 뜻은?","subject":"城市","sub":"","options":["~에서, ~부터","도시","보내다, 주다(선물)","그러나, 다만"],"answer":1,"exp":"城市 chéngshì — 도시. 城은 “성·도시”, 市는 “시장·시”."},{"id":"q-w135-m","wid":"w135","type":"meaning","lv":"HSK2","q":"‘最’의 뜻은?","subject":"最","sub":"","options":["~라고 느끼다","법률","가장","그, 저것"],"answer":2,"exp":"最 zuì — 가장. 最 + 형용사 — 最好 가장 좋다, 最近 최근."},{"id":"q-w023-m","wid":"w023","type":"meaning","lv":"HSK1","q":"‘那’의 뜻은?","subject":"那","sub":"","options":["그, 저것","문제, 질문","아니다","안배하다, 마련하다"],"answer":0,"exp":"那 nà — 그, 저것. 일본어 那(な)와 같은 글자. 那个 nàge 그것."},{"id":"q-w078-m","wid":"w078","type":"meaning","lv":"HSK3","q":"‘菜单’의 뜻은?","subject":"菜单","sub":"","options":["메뉴판","신청하다, 등록하다","~할 수 있도록","지하철"],"answer":0,"exp":"菜单 càidān — 메뉴판. 單→单. 菜는 “요리·채소”."},{"id":"q-w226-m","wid":"w226","type":"meaning","lv":"HSK5","q":"‘掌握’의 뜻은?","subject":"掌握","sub":"","options":["안심하다","끝나다, 다 ~하다","병원","장악하다, (기술을) 익히다"],"answer":3,"exp":"掌握 zhǎngwò — 장악하다, (기술을) 익히다. 掌握技术 기술을 익히다. 握은 “쥐다”."},{"id":"q-w152-m","wid":"w152","type":"meaning","lv":"HSK3","q":"‘当然’의 뜻은?","subject":"当然","sub":"","options":["당연하다","곧, 즉시","그러나","물건"],"answer":0,"exp":"当然 dāngrán — 당연하다. 当然可以 물론이죠. 회화에서 자주 쓰는 맞장구."},{"id":"q-w219-m","wid":"w219","type":"meaning","lv":"HSK5","q":"‘面对’의 뜻은?","subject":"面对","sub":"","options":["여행하다","~에 직면하다, 마주하다","~을 의미하다","어떻게"],"answer":1,"exp":"面对 miànduì — ~에 직면하다, 마주하다. 面對→面对. 面对困难 어려움에 맞서다."},{"id":"q-w016-m","wid":"w016","type":"meaning","lv":"HSK1","q":"‘书’의 뜻은?","subject":"书","sub":"","options":["책","이야기","해결하다","조심하다"],"answer":0,"exp":"书 shū — 책. 書→书. 일본어는 책을 本(ほん)이라고 더 많이 쓴다."},{"id":"q-w189-m","wid":"w189","type":"meaning","lv":"HSK4","q":"‘出现’의 뜻은?","subject":"出现","sub":"","options":["바로, 곧 (~강조)","병원","나라","나타나다"],"answer":3,"exp":"出现 chūxiàn — 나타나다. 出現→出现. 出现问题 문제가 나타나다."},{"id":"q-w027-m","wid":"w027","type":"meaning","lv":"HSK1","q":"‘怎么’의 뜻은?","subject":"怎么","sub":"","options":["오늘","마시다","어떻게","영향(을 미치다)"],"answer":2,"exp":"怎么 zěnme — 어떻게. 怎麽→怎么. 怎么样 zěnmeyàng 어떠세요."},{"id":"q-w066-m","wid":"w066","type":"meaning","lv":"HSK2","q":"‘新’의 뜻은?","subject":"新","sub":"","options":["설령 ~하더라도","차","새롭다","알다"],"answer":2,"exp":"新 xīn — 새롭다. 일본어 新(あたらしい)와 같은 글자."},{"id":"q-w213-m","wid":"w213","type":"meaning","lv":"HSK4","q":"‘负责’의 뜻은?","subject":"负责","sub":"","options":["가다","즐겁다, 행복하다","번역하다, 통역사","책임지다"],"answer":3,"exp":"负责 fùzé — 책임지다. 負責→负责. 负责任 책임을 지다."},{"id":"q-w192-m","wid":"w192","type":"meaning","lv":"HSK4","q":"‘答案’의 뜻은?","subject":"答案","sub":"","options":["~이 되다","~에 도움이 되다","답안, 해답","도시"],"answer":2,"exp":"答案 dá’àn — 답안, 해답. 正确答案 정답. 问题의 답은 答案."},{"id":"q-w076-m","wid":"w076","type":"meaning","lv":"HSK3","q":"‘地图’의 뜻은?","subject":"地图","sub":"","options":["지도","그러나","차","지하철"],"answer":0,"exp":"地图 dìtú — 지도. 圖→图. 일본어 地図(ちず)와 비슷한 조어."},{"id":"q-w108-m","wid":"w108","type":"meaning","lv":"HSK1","q":"‘谢谢’의 뜻은?","subject":"谢谢","sub":"","options":["차가 막히다","돌아가다","나라","감사합니다"],"answer":3,"exp":"谢谢 xièxie — 감사합니다. 고마움 표현. 두 번째 谢는 경성. 대답은 不客气 bú kèqi."},{"id":"q-w240-m","wid":"w240","type":"meaning","lv":"HSK5","q":"‘优势’의 뜻은?","subject":"优势","sub":"","options":["과일","우세, 장점","무엇","~에 달려 있다"],"answer":1,"exp":"优势 yōushì — 우세, 장점. 優勢→优势. 有优势 우세가 있다."},{"id":"q-w092-m","wid":"w092","type":"meaning","lv":"HSK3","q":"‘习惯’의 뜻은?","subject":"习惯","sub":"","options":["~에 대하여","제고하다, 향상시키다","화장실","습관, 익숙하다"],"answer":3,"exp":"习惯 xíguàn — 습관, 익숙하다. 習→习, 慣→惯. 일본어 習慣(しゅうかん)과 같은 단어. 习惯了 익숙해졌다."},{"id":"q-w148-m","wid":"w148","type":"meaning","lv":"HSK3","q":"‘打扫’의 뜻은?","subject":"打扫","sub":"","options":["청소하다","일찍이 ~한 적 있다","풍부하다","병원"],"answer":0,"exp":"打扫 dǎsǎo — 청소하다. 掃→扫. 打扫房间 방을 청소하다."},{"id":"q-w055-m","wid":"w055","type":"meaning","lv":"HSK1","q":"‘写’의 뜻은?","subject":"写","sub":"","options":["사람","긴장을 풀다","쓰다","한창 ~하는 중이다"],"answer":2,"exp":"写 xiě — 쓰다. 寫→写. 写字 글씨를 쓰다."},{"id":"q-w118-m","wid":"w118","type":"meaning","lv":"HSK2","q":"‘过’의 뜻은?","subject":"过","sub":"","options":["주다, 가하다 (조치·평가 등)","~한 적이 있다 (경험상)","~이 되다","점차"],"answer":1,"exp":"过 guo — ~한 적이 있다 (경험상). 동사 뒤에 붙인다 — 我去过中国 중국에 가 본 적 있다."},{"id":"q-w249-m","wid":"w249","type":"meaning","lv":"HSK6","q":"‘至于’의 뜻은?","subject":"至于","sub":"","options":["새롭다","~할 수 있도록","지각하다","~에 관해서는"],"answer":3,"exp":"至于 zhìyú — ~에 관해서는. 至於→至于. 화제 전환 — 至于这件事，以后再谈."},{"id":"q-w001-m","wid":"w001","type":"meaning","lv":"HSK1","q":"‘我’의 뜻은?","subject":"我","sub":"","options":["사람","성공하다","나, 저","나타나다"],"answer":2,"exp":"我 wǒ — 나, 저. 정자·일본어 我와 같은 글자. 중국어 1인칭은 성별·격 구분 없이 我 하나."},{"id":"q-w120-m","wid":"w120","type":"meaning","lv":"HSK2","q":"‘就’의 뜻은?","subject":"就","sub":"","options":["바로, 곧 (~강조)","이미, 벌써","예쁘다","끝나다, 끝내다"],"answer":0,"exp":"就 jiù — 바로, 곧 (~강조). 어조 부사 — 我就来 곧 갈게. 才와 짝을 이뤄 조건문에 자주 쓴다."},{"id":"q-w161-m","wid":"w161","type":"meaning","lv":"HSK3","q":"‘欢迎’의 뜻은?","subject":"欢迎","sub":"","options":["점차","공헌(하다)","영향(을 미치다)","환영하다"],"answer":3,"exp":"欢迎 huānyíng — 환영하다. 歡迎→欢迎. 欢迎来中国 중국에 오신 것을 환영합니다."},{"id":"q-w228-m","wid":"w228","type":"meaning","lv":"HSK5","q":"‘曾经’의 뜻은?","subject":"曾经","sub":"","options":["의의, 의미","곳, 지역","일찍이 ~한 적 있다","그리하여, ~의 결과로"],"answer":2,"exp":"曾经 céngjīng — 일찍이 ~한 적 있다. 曾經→曾经. 曾经去过那里 일찍이 거기 가 본 적 있다."},{"id":"q-w127-m","wid":"w127","type":"meaning","lv":"HSK2","q":"‘让’의 뜻은?","subject":"让","sub":"","options":["빌리다, 빌려주다","변화","가게","~하게 하다, ~에게 시키다"],"answer":3,"exp":"让 ràng — ~하게 하다, ~에게 시키다. 겸어문 표지 — 他让我去 그가 나에게 가라고 했다."},{"id":"q-w191-m","wid":"w191","type":"meaning","lv":"HSK4","q":"‘错误’의 뜻은?","subject":"错误","sub":"","options":["즐겁다, 행복하다","물건","잘못, 오류","좋아하다"],"answer":2,"exp":"错误 cuòwù — 잘못, 오류. 錯誤→错误. 犯错误 실수를 하다."},{"id":"q-w245-m","wid":"w245","type":"meaning","lv":"HSK5","q":"‘尊重’의 뜻은?","subject":"尊重","sub":"","options":["바로, 곧 (~강조)","끝나다, 끝내다","~에 도움이 되다","존중하다"],"answer":3,"exp":"尊重 zūnzhòng — 존중하다. 尊重别人 남을 존중하다."},{"id":"q-w025-m","wid":"w025","type":"meaning","lv":"HSK1","q":"‘谁’의 뜻은?","subject":"谁","sub":"","options":["그러나","누구","복습하다","조심하다"],"answer":1,"exp":"谁 shéi — 누구. 誰→谁. shuí/shéi 둘 다 표준 발음."},{"id":"q-w006-m","wid":"w006","type":"meaning","lv":"HSK1","q":"‘人’의 뜻은?","subject":"人","sub":"","options":["사람","~에 도움이 되다","(조치를) 취하다","돌아가다"],"answer":0,"exp":"人 rén — 사람. 일본어 人(ひと·じん)과 같은 글자. 中国人 중국 사람."},{"id":"q-w235-m","wid":"w235","type":"meaning","lv":"HSK5","q":"‘促进’의 뜻은?","subject":"促进","sub":"","options":["반드시 ~해야 한다","아니면, 역시","밥","촉진하다"],"answer":3,"exp":"促进 cùjìn — 촉진하다. 促進→促进. 促进发展 발전을 촉진하다."},{"id":"q-w079-m","wid":"w079","type":"meaning","lv":"HSK3","q":"‘准备’의 뜻은?","subject":"准备","sub":"","options":["변화","사람","설령 ~하더라도","준비하다"],"answer":3,"exp":"准备 zhǔnbèi — 준비하다. 準→准, 備→备."},{"id":"q-w109-m","wid":"w109","type":"meaning","lv":"HSK1","q":"‘年’의 뜻은?","subject":"年","sub":"","options":["어제","물","해, 년(年)","걱정하다"],"answer":2,"exp":"年 nián — 해, 년(年). 今年 올해, 明年 내년, 去年 작년. 年은 “해”, 月은 “달”."},{"id":"q-w175-m","wid":"w175","type":"meaning","lv":"HSK4","q":"‘标准’의 뜻은?","subject":"标准","sub":"","options":["존중하다","기준, 표준","신청하다, 등록하다","~뿐만 아니라"],"answer":1,"exp":"标准 biāozhǔn — 기준, 표준. 標準→标准. 标准很高 기준이 높다."},{"id":"q-w065-m","wid":"w065","type":"meaning","lv":"HSK2","q":"‘慢’의 뜻은?","subject":"慢","sub":"","options":["(상태에) 처하다","느리다","(조치를) 취하다","관건, 핵심"],"answer":1,"exp":"慢 màn — 느리다. 일본어 慢(おそい)와 같은 뜻."},{"id":"q-w046-m","wid":"w046","type":"meaning","lv":"HSK1","q":"‘冷’의 뜻은?","subject":"冷","sub":"","options":["청하다, ~해 주세요","메뉴판","춥다","병원"],"answer":2,"exp":"冷 lěng — 춥다. 일본어 冷(つめたい)과 같은 글자."},{"id":"q-w188-m","wid":"w188","type":"meaning","lv":"HSK4","q":"‘出发’의 뜻은?","subject":"出发","sub":"","options":["출발하다","~라고 느끼다","곳, 지역","보호하다"],"answer":0,"exp":"出发 chūfā — 출발하다. 出发去机场 공항으로 출발하다. 반대 도착 到达."},{"id":"q-w183-m","wid":"w183","type":"meaning","lv":"HSK4","q":"‘成功’의 뜻은?","subject":"成功","sub":"","options":["발견하다, 알아차리다","걱정하다","성공하다","즐겁다, 행복하다"],"answer":2,"exp":"成功 chénggōng — 성공하다. 成功经验 성공 경험. 반대는 失败."},{"id":"q-w241-m","wid":"w241","type":"meaning","lv":"HSK5","q":"‘竞争’의 뜻은?","subject":"竞争","sub":"","options":["둘, 2","경쟁(하다)","쓰다","여권"],"answer":1,"exp":"竞争 jìngzhēng — 경쟁(하다). 競爭→竞争. 市场竞争 시장 경쟁."},{"id":"q-w193-m","wid":"w193","type":"meaning","lv":"HSK4","q":"‘打扰’의 뜻은?","subject":"打扰","sub":"","options":["방해하다","물","유지하다","시험(을 보다)"],"answer":0,"exp":"打扰 dǎrǎo — 방해하다. 打扰了 실례했습니다 (방문·전화 시 인사). 不好意思보다 정중."},{"id":"q-w247-m","wid":"w247","type":"meaning","lv":"HSK6","q":"‘鉴于’의 뜻은?","subject":"鉴于","sub":"","options":["~에 비추어, ~을 고려하여","느리다","관건, 핵심","즐겁다, 행복하다"],"answer":0,"exp":"鉴于 jiànyú — ~에 비추어, ~을 고려하여. 鑑於→鉴于. 문어체 — 鉴于以上原因 위 이유에 비추어."},{"id":"q-w075-m","wid":"w075","type":"meaning","lv":"HSK3","q":"‘地铁’의 뜻은?","subject":"地铁","sub":"","options":["마시다","차가 막히다","양사 (개)","지하철"],"answer":3,"exp":"地铁 dìtiě — 지하철. 鐵→铁. 일본어 地下鉄(ちかてつ)과 비슷한 조어."},{"id":"q-w163-m","wid":"w163","type":"meaning","lv":"HSK3","q":"‘回答’의 뜻은?","subject":"回答","sub":"","options":["제안·권유·확인 종조사","가운데, 중(中)","안배하다, 마련하다","대답하다"],"answer":3,"exp":"回答 huídá — 대답하다. 回答问题 질문에 대답하다. 回는 “돌아오다”."},{"id":"q-w009-m","wid":"w009","type":"meaning","lv":"HSK1","q":"‘国’의 뜻은?","subject":"国","sub":"","options":["나라","휴대폰","닦다, 문지르다","습관, 익숙하다"],"answer":0,"exp":"国 guó — 나라. 번체 國 → 간체 国. 일본 신자체 国과 같은 모양."},{"id":"q-w137-m","wid":"w137","type":"meaning","lv":"HSK2","q":"‘问题’의 뜻은?","subject":"问题","sub":"","options":["카메라","밥","문제, 질문","차가 막히다"],"answer":2,"exp":"问题 wèntí — 문제, 질문. 有问题 문제가 있다. 问题를 “질문” 뜻으로도 쓴다."},{"id":"q-w254-m","wid":"w254","type":"meaning","lv":"HSK6","q":"‘位于’의 뜻은?","subject":"位于","sub":"","options":["해, 년(年)","~에 위치하다","촉진하다","조사하다"],"answer":1,"exp":"位于 wèiyú — ~에 위치하다. 位於→位于. 位于市中心 시내 중심에 위치하다."},{"id":"q-w222-m","wid":"w222","type":"meaning","lv":"HSK5","q":"‘逐渐’의 뜻은?","subject":"逐渐","sub":"","options":["점차","안전","원하다, ~해야 한다","물"],"answer":0,"exp":"逐渐 zhújiàn — 점차. 逐漸→逐渐. 逐渐习惯 점차 익숙해지다. 渐渐과 비슷."},{"id":"q-w133-m","wid":"w133","type":"meaning","lv":"HSK2","q":"‘一起’의 뜻은?","subject":"一起","sub":"","options":["지도","함께","사람","세계"],"answer":1,"exp":"一起 yìqǐ — 함께. 一起吃饭 함께 밥을 먹다. 一起은 부사, 동사 앞."},{"id":"q-w238-m","wid":"w238","type":"meaning","lv":"HSK5","q":"‘有效’의 뜻은?","subject":"有效","sub":"","options":["좋다","좋아하다","명백하다, 뚜렷하다","효과적이다"],"answer":3,"exp":"有效 yǒuxiào — 효과적이다. 有效的方法 효과적인 방법. 有效率 효율이 높다."},{"id":"q-w126-m","wid":"w126","type":"meaning","lv":"HSK2","q":"‘忙’의 뜻은?","subject":"忙","sub":"","options":["바쁘다","휴대폰","느끼다, 느낌","공헌(하다)"],"answer":0,"exp":"忙 máng — 바쁘다. 형용사 술어 — 我很忙 나는 바쁘다. 반대는 有空 한가하다."},{"id":"q-w217-m","wid":"w217","type":"meaning","lv":"HSK5","q":"‘意义’의 뜻은?","subject":"意义","sub":"","options":["의의, 의미","먹다","~을 의미하다","대략, 약"],"answer":0,"exp":"意义 yìyì — 의의, 의미. 意義→意义. 很有意义 의미가 크다."},{"id":"q-w020-m","wid":"w020","type":"meaning","lv":"HSK1","q":"‘多少’의 뜻은?","subject":"多少","sub":"","options":["뉴스","얼마","세계","명백하다, 뚜렷하다"],"answer":1,"exp":"多少 duōshao — 얼마. 일본어 多少(たしょう)는 “약간”, 중국어 多少는 의문사 “얼마”."},{"id":"q-w011-m","wid":"w011","type":"meaning","lv":"HSK1","q":"‘学生’의 뜻은?","subject":"学生","sub":"","options":["점차","학생","그러나","학교"],"answer":1,"exp":"学生 xuésheng — 학생. 일본어 学生(がくせい)과 같은 단어·같은 글자."},{"id":"q-w131-m","wid":"w131","type":"meaning","lv":"HSK2","q":"‘完’의 뜻은?","subject":"完","sub":"","options":["알다","끝나다, 다 ~하다","일, 일하다","은행"],"answer":1,"exp":"完 wán — 끝나다, 다 ~하다. 결과보어 — 吃完 다 먹다, 看完 다 보다."},{"id":"q-w077-m","wid":"w077","type":"meaning","lv":"HSK3","q":"‘洗手间’의 뜻은?","subject":"洗手间","sub":"","options":["편리하다","한창 ~하는 중이다","메뉴판","화장실"],"answer":3,"exp":"洗手间 xǐshǒujiān — 화장실. 間→间. 글자 그대로 “손 씻는 곳”."},{"id":"q-w166-m","wid":"w166","type":"meaning","lv":"HSK3","q":"‘决定’의 뜻은?","subject":"决定","sub":"","options":["걱정하다","결정하다","방향","안배하다, 마련하다"],"answer":1,"exp":"决定 juédìng — 결정하다. 決定→决定. 做决定 결정을 내리다."},{"id":"q-w012-m","wid":"w012","type":"meaning","lv":"HSK1","q":"‘老师’의 뜻은?","subject":"老师","sub":"","options":["선생님","복습하다","소통하다","일, 일하다"],"answer":0,"exp":"老师 lǎoshī — 선생님. 師→师. 일본어 先生(せんせい)과 달리 중국어 先生은 “~씨·남편”."},{"id":"q-w088-m","wid":"w088","type":"meaning","lv":"HSK3","q":"‘行李箱’의 뜻은?","subject":"行李箱","sub":"","options":["여행 가방","없다","함께","낡다, 오래되다"],"answer":0,"exp":"行李箱 xínglixiāng — 여행 가방. 行이 “다닐 행” — 旅行의 行."},{"id":"q-w182-m","wid":"w182","type":"meaning","lv":"HSK4","q":"‘参观’의 뜻은?","subject":"参观","sub":"","options":["보호하다","참관하다","지하철","오다"],"answer":1,"exp":"参观 cānguān — 참관하다. 參觀→参观. 参观博物馆 박물관을 견학하다."},{"id":"q-w008-m","wid":"w008","type":"meaning","lv":"HSK1","q":"‘中’의 뜻은?","subject":"中","sub":"","options":["남, 다른 사람","환영하다","예쁘다","가운데, 중(中)"],"answer":3,"exp":"中 zhōng — 가운데, 중(中). 일본어 中(なか·ちゅう)과 같은 글자. 中国 중국."},{"id":"q-w132-m","wid":"w132","type":"meaning","lv":"HSK2","q":"‘已经’의 뜻은?","subject":"已经","sub":"","options":["보다, 읽다","기준, 표준","이미, 벌써","느리다"],"answer":2,"exp":"已经 yǐjīng — 이미, 벌써. 已经 + 동사(+了) — 他已经走了 그는 이미 갔다."},{"id":"q-w071-m","wid":"w071","type":"meaning","lv":"HSK2","q":"‘时间’의 뜻은?","subject":"时间","sub":"","options":["시간","사람","조사하다","주다, 가하다 (조치·평가 등)"],"answer":0,"exp":"时间 shíjiān — 시간. 時→时, 間→间. 일본어 時間(じかん)과 같은 단어."},{"id":"q-w167-m","wid":"w167","type":"meaning","lv":"HSK3","q":"‘马上’의 뜻은?","subject":"马上","sub":"","options":["결정하다","곧, 즉시","참관하다","참가하다"],"answer":1,"exp":"马上 mǎshàng — 곧, 즉시. 馬→马. 马上就来 곧 온다. 구어에서 “금방”."},{"id":"q-w142-m","wid":"w142","type":"meaning","lv":"HSK3","q":"‘比赛’의 뜻은?","subject":"比赛","sub":"","options":["공연하다, 공연","학생","그때, 당시","시합, 경기"],"answer":3,"exp":"比赛 bǐsài — 시합, 경기. 足球比赛 축구 경기. 参加比赛 시합에 참가하다."},{"id":"q-w250-m","wid":"w250","type":"meaning","lv":"HSK6","q":"‘意味着’의 뜻은?","subject":"意味着","sub":"","options":["~뿐만 아니라","유지하다","미안합니다","~을 의미하다"],"answer":3,"exp":"意味着 yìwèizhe — ~을 의미하다. 意味著→意味着. 这意味着什么?"},{"id":"q-w043-m","wid":"w043","type":"meaning","lv":"HSK1","q":"‘小’의 뜻은?","subject":"小","sub":"","options":["~할 수 있다","말하다","작다","중국"],"answer":2,"exp":"小 xiǎo — 작다. 일본어 小(ちいさい)와 같은 글자."},{"id":"q-w061-m","wid":"w061","type":"meaning","lv":"HSK2","q":"‘卖’의 뜻은?","subject":"卖","sub":"","options":["얼마","팔다","쓰다(모자), 끼다(안경·장갑)","당연하다"],"answer":1,"exp":"卖 mài — 팔다. 賣→卖. 买 mǎi(사다)와 한 획 차이."},{"id":"q-w052-m","wid":"w052","type":"meaning","lv":"HSK1","q":"‘回’의 뜻은?","subject":"回","sub":"","options":["정직하다","원하다, ~해야 한다","졸업하다","돌아가다"],"answer":3,"exp":"回 huí — 돌아가다. 일본어 回(かい)와 같은 글자. 回家 집에 돌아가다."},{"id":"q-w053-m","wid":"w053","type":"meaning","lv":"HSK1","q":"‘吃’의 뜻은?","subject":"吃","sub":"","options":["효과적이다","무엇","미안합니다","먹다"],"answer":3,"exp":"吃 chī — 먹다. 일본어 吃(きつ)와 같은 글자."},{"id":"q-w036-m","wid":"w036","type":"meaning","lv":"HSK1","q":"‘医院’의 뜻은?","subject":"医院","sub":"","options":["듣다","대략, 아마","~에 직면하다, 마주하다","병원"],"answer":3,"exp":"医院 yīyuàn — 병원. 醫→医. 일본어 医院(いいん)과 같은 단어."},{"id":"q-w260-m","wid":"w260","type":"meaning","lv":"HSK6","q":"‘而已’의 뜻은?","subject":"而已","sub":"","options":["~에 불과하다","시작하다","낡다, 오래되다","관심을 갖다, 걱정해 주다"],"answer":0,"exp":"而已 éryǐ — ~에 불과하다. 只是说说而已 말만 한 것에 불과하다."},{"id":"q-w102-p","wid":"w102","type":"pinyin","lv":"HSK1","q":"‘一’의 병음(성조 포함)은?","subject":"一","sub":"","options":["dǔchē","dànshì","yī","mǎshàng"],"answer":2,"exp":"一 — yī (하나, 1). 4성 앞에서 yí(一个 yíge), 1·2·3성 앞에서 yì(一天 yìtiān)로 변조."},{"id":"q-w247-p","wid":"w247","type":"pinyin","lv":"HSK6","q":"‘鉴于’의 병음(성조 포함)은?","subject":"鉴于","sub":"","options":["hái","guānxi","jiànyú","jiǎndān"],"answer":2,"exp":"鉴于 — jiànyú (~에 비추어, ~을 고려하여). 鑑於→鉴于. 문어체 — 鉴于以上原因 위 이유에 비추어."},{"id":"q-w026-p","wid":"w026","type":"pinyin","lv":"HSK1","q":"‘什么’의 병음(성조 포함)은?","subject":"什么","sub":"","options":["gōutōng","gòngxiàn","jīntiān","shénme"],"answer":3,"exp":"什么 — shénme (무엇). 什麼→什么. 甚→什, 麼→么."},{"id":"q-w109-p","wid":"w109","type":"pinyin","lv":"HSK1","q":"‘年’의 병음(성조 포함)은?","subject":"年","sub":"","options":["hái","xiǎo","piàoliang","nián"],"answer":3,"exp":"年 — nián (해, 년(年)). 今年 올해, 明年 내년, 去年 작년. 年은 “해”, 月은 “달”."},{"id":"q-w005-p","wid":"w005","type":"pinyin","lv":"HSK1","q":"‘不’의 병음(성조 포함)은?","subject":"不","sub":"","options":["zhàoxiàngjī","bù","zhǔnbèi","hái"],"answer":1,"exp":"不 — bù (아니다). 부정 부사. 4성 앞에서 bú로 변조 — 不是 bú shì."},{"id":"q-w182-p","wid":"w182","type":"pinyin","lv":"HSK4","q":"‘参观’의 병음(성조 포함)은?","subject":"参观","sub":"","options":["jíbiàn","cānguān","hǎo","mǐfàn"],"answer":1,"exp":"参观 — cānguān (참관하다). 參觀→参观. 参观博物馆 박물관을 견학하다."},{"id":"q-w054-p","wid":"w054","type":"pinyin","lv":"HSK1","q":"‘喝’의 병음(성조 포함)은?","subject":"喝","sub":"","options":["kuài","cóng’ér","hē","yī"],"answer":2,"exp":"喝 — hē (마시다). 일본어 喝(かつ)과 뜻이 다르다. e는 혀를 뒤로 당긴 ‘어’ 소리."},{"id":"q-w239-p","wid":"w239","type":"pinyin","lv":"HSK5","q":"‘效率’의 병음(성조 포함)은?","subject":"效率","sub":"","options":["děng","jìnbù","duō","xiàolǜ"],"answer":3,"exp":"效率 — xiàolǜ (효율). 工作效率 업무 효율. 率은 lǜ."},{"id":"q-w199-p","wid":"w199","type":"pinyin","lv":"HSK4","q":"‘道歉’의 병음(성조 포함)은?","subject":"道歉","sub":"","options":["xiàolǜ","dàoqiàn","juéde","miànduì"],"answer":1,"exp":"道歉 — dàoqiàn (사과하다). 向他道歉 그에게 사과하다. 对不起와 함께."},{"id":"q-w219-p","wid":"w219","type":"pinyin","lv":"HSK5","q":"‘面对’의 병음(성조 포함)은?","subject":"面对","sub":"","options":["zérèn","xué","miànduì","sān"],"answer":2,"exp":"面对 — miànduì (~에 직면하다, 마주하다). 面對→面对. 面对困难 어려움에 맞서다."},{"id":"q-w175-p","wid":"w175","type":"pinyin","lv":"HSK4","q":"‘标准’의 병음(성조 포함)은?","subject":"标准","sub":"","options":["xiǎo","biāozhǔn","shǎo","dǎsǎo"],"answer":1,"exp":"标准 — biāozhǔn (기준, 표준). 標準→标准. 标准很高 기준이 높다."},{"id":"q-w152-p","wid":"w152","type":"pinyin","lv":"HSK3","q":"‘当然’의 병음(성조 포함)은?","subject":"当然","sub":"","options":["jiù","dāngrán","ānquán","cóng"],"answer":1,"exp":"当然 — dāngrán (당연하다). 当然可以 물론이죠. 회화에서 자주 쓰는 맞장구."},{"id":"q-w235-p","wid":"w235","type":"pinyin","lv":"HSK5","q":"‘促进’의 병음(성조 포함)은?","subject":"促进","sub":"","options":["cóng’ér","xièxie","guo","cùjìn"],"answer":3,"exp":"促进 — cùjìn (촉진하다). 促進→促进. 促进发展 발전을 촉진하다."},{"id":"q-w187-p","wid":"w187","type":"pinyin","lv":"HSK4","q":"‘出差’의 병음(성조 포함)은?","subject":"出差","sub":"","options":["hěn","chūchāi","nǎ","qǔjuéyú"],"answer":1,"exp":"出差 — chūchāi (출장 가다). 差는 chāi. 去上海出差 상하이로 출장 가다."},{"id":"q-w229-p","wid":"w229","type":"pinyin","lv":"HSK5","q":"‘竟然’의 병음(성조 포함)은?","subject":"竟然","sub":"","options":["yìsi","jìngrán","fāshēng","yǒuxiào"],"answer":1,"exp":"竟然 — jìngrán (뜻밖에도). 竟然 ~하다니 — 他竟然不知道 그는 뜻밖에도 모른다."},{"id":"q-w041-p","wid":"w041","type":"pinyin","lv":"HSK1","q":"‘米饭’의 병음(성조 포함)은?","subject":"米饭","sub":"","options":["mǐfàn","fàngsōng","xiàolǜ","zhìlìyú"],"answer":0,"exp":"米饭 — mǐfàn (밥). 米+飯→饭. 쌀로 지은 밥."},{"id":"q-w034-p","wid":"w034","type":"pinyin","lv":"HSK1","q":"‘家’의 병음(성조 포함)은?","subject":"家","sub":"","options":["fúhé","jiā","máng","chóngxīn"],"answer":1,"exp":"家 — jiā (집, 가족). 일본어 家(いえ)와 같은 글자. 回家 집에 가다."},{"id":"q-w044-p","wid":"w044","type":"pinyin","lv":"HSK1","q":"‘多’의 병음(성조 포함)은?","subject":"多","sub":"","options":["jiǎndān","jìngrán","fúhé","duō"],"answer":3,"exp":"多 — duō (많다). 일본어 多(おおい)와 같은 글자."},{"id":"q-w169-p","wid":"w169","type":"pinyin","lv":"HSK4","q":"‘安全’의 병음(성조 포함)은?","subject":"安全","sub":"","options":["ānquán","nǐ","chá","bàomíng"],"answer":0,"exp":"安全 — ānquán (안전). 注意安全 안전에 주의하세요. 安全第一 안전 제일."},{"id":"q-w215-p","wid":"w215","type":"pinyin","lv":"HSK4","q":"‘感觉’의 병음(성조 포함)은?","subject":"感觉","sub":"","options":["dānxīn","gǎnjué","jiè","gòngxiàn"],"answer":1,"exp":"感觉 — gǎnjué (느끼다, 느낌). 感覺→感觉. 我感觉很好 기분이 좋다."},{"id":"q-w146-p","wid":"w146","type":"pinyin","lv":"HSK3","q":"‘参加’의 병음(성조 포함)은?","subject":"参加","sub":"","options":["ba","cānjiā","fǎlǜ","xiǎoxīn"],"answer":1,"exp":"参加 — cānjiā (참가하다). 參加→参加. 参加会议 회의에 참가하다."},{"id":"q-w180-p","wid":"w180","type":"pinyin","lv":"HSK4","q":"‘不仅’의 병음(성조 포함)은?","subject":"不仅","sub":"","options":["miànduì","fùxí","xuéxiào","bùjǐn"],"answer":3,"exp":"不仅 — bùjǐn (~뿐만 아니라). 不僅→不仅. 不仅…而且(还)… ~뿐만 아니라 ~도."},{"id":"q-w024-p","wid":"w024","type":"pinyin","lv":"HSK1","q":"‘哪’의 병음(성조 포함)은?","subject":"哪","sub":"","options":["xínglixiāng","nǎ","bǐjiào","xǐshǒujiān"],"answer":1,"exp":"哪 — nǎ (어느, 어디). 口+那. 哪儿 nǎr 어디. 那(그)와 성조로 구별된다."},{"id":"q-w055-p","wid":"w055","type":"pinyin","lv":"HSK1","q":"‘写’의 병음(성조 포함)은?","subject":"写","sub":"","options":["xiě","wán","zěnme","chá"],"answer":0,"exp":"写 — xiě (쓰다). 寫→写. 写字 글씨를 쓰다."},{"id":"q-w149-p","wid":"w149","type":"pinyin","lv":"HSK3","q":"‘打算’의 병음(성조 포함)은?","subject":"打算","sub":"","options":["dá’àn","yìwèizhe","dǎsuàn","éryǐ"],"answer":2,"exp":"打算 — dǎsuàn (계획하다, ~할 생각이다). 打算去旅行 여행 갈 계획이다."},{"id":"q-w077-p","wid":"w077","type":"pinyin","lv":"HSK3","q":"‘洗手间’의 병음(성조 포함)은?","subject":"洗手间","sub":"","options":["qǔjuéyú","gānjìng","kěnéng","xǐshǒujiān"],"answer":3,"exp":"洗手间 — xǐshǒujiān (화장실). 間→间. 글자 그대로 “손 씻는 곳”."},{"id":"q-w139-p","wid":"w139","type":"pinyin","lv":"HSK3","q":"‘被’의 병음(성조 포함)은?","subject":"被","sub":"","options":["bèi","fùzé","tiǎozhàn","kǎoshì"],"answer":0,"exp":"被 — bèi (~에게 (피동)). 被자문 표지 — 杯子被弟弟打破了. 구어에서는 叫·让도 쓴다."},{"id":"q-w127-p","wid":"w127","type":"pinyin","lv":"HSK2","q":"‘让’의 병음(성조 포함)은?","subject":"让","sub":"","options":["liǎng","yǒuxiào","xiě","ràng"],"answer":3,"exp":"让 — ràng (~하게 하다, ~에게 시키다). 겸어문 표지 — 他让我去 그가 나에게 가라고 했다."},{"id":"q-w038-p","wid":"w038","type":"pinyin","lv":"HSK1","q":"‘喜欢’의 병음(성조 포함)은?","subject":"喜欢","sub":"","options":["dàoqiàn","chǔyú","qù","xǐhuan"],"answer":3,"exp":"喜欢 — xǐhuan (좋아하다). 歡→欢. 喜欢 + 목적어 (我喜欢茶)."},{"id":"q-w032-p","wid":"w032","type":"pinyin","lv":"HSK1","q":"‘星期’의 병음(성조 포함)은?","subject":"星期","sub":"","options":["cā","bǐjiào","shì","xīngqī"],"answer":3,"exp":"星期 — xīngqī (요일, 주). 星期一 월요일 — 숫자로 요일을 만든다. 일본어 曜日 체계와 다르다."},{"id":"q-w103-p","wid":"w103","type":"pinyin","lv":"HSK1","q":"‘二’의 병음(성조 포함)은?","subject":"二","sub":"","options":["guó","dāngrán","èr","bùmiǎn"],"answer":2,"exp":"二 — èr (둘, 2). 수를 셀 때는 二, 양사 앞에서는 两 liǎng(两个人 두 사람)."},{"id":"q-w243-p","wid":"w243","type":"pinyin","lv":"HSK5","q":"‘沟通’의 병음(성조 포함)은?","subject":"沟通","sub":"","options":["chī","hái","gōutōng","Zhōngguó"],"answer":2,"exp":"沟通 — gōutōng (소통하다). 溝通→沟通. 跟别人沟通 남과 소통하다."},{"id":"q-w119-p","wid":"w119","type":"pinyin","lv":"HSK2","q":"‘还’의 병음(성조 포함)은?","subject":"还","sub":"","options":["máng","hái","xīngqī","fàngsōng"],"answer":1,"exp":"还 — hái (아직, 또). 还有 아직 있다, 还是 아니면·역시. 부사는 동사 앞."},{"id":"q-w195-p","wid":"w195","type":"pinyin","lv":"HSK4","q":"‘大约’의 병음(성조 포함)은?","subject":"大约","sub":"","options":["dìtiě","zhújiàn","zhèngzài","dàyuē"],"answer":3,"exp":"大约 — dàyuē (대략, 약). 大约一百人 약 100명. 수량·시간 추정에 쓴다."},{"id":"q-w234-p","wid":"w234","type":"pinyin","lv":"HSK5","q":"‘贡献’의 병음(성조 포함)은?","subject":"贡献","sub":"","options":["jiéshù","gòngxiàn","zuì","bìxū"],"answer":1,"exp":"贡献 — gòngxiàn (공헌(하다)). 貢獻→贡献. 做出贡献 공헌하다."},{"id":"q-w223-p","wid":"w223","type":"pinyin","lv":"HSK5","q":"‘明显’의 병음(성조 포함)은?","subject":"明显","sub":"","options":["tígāo","bǐsài","xiǎoxīn","míngxiǎn"],"answer":3,"exp":"明显 — míngxiǎn (명백하다, 뚜렷하다). 明顯→明显. 明显的变化 뚜렷한 변화."},{"id":"q-w244-p","wid":"w244","type":"pinyin","lv":"HSK5","q":"‘表达’의 병음(성조 포함)은?","subject":"表达","sub":"","options":["liǎng","děng","biǎodá","sòng"],"answer":2,"exp":"表达 — biǎodá (표현하다). 表達→表达. 表达清楚 분명하게 표현하다."},{"id":"q-w116-p","wid":"w116","type":"pinyin","lv":"HSK2","q":"‘但是’의 병음(성조 포함)은?","subject":"但是","sub":"","options":["máng","huì","fǒuzé","dànshì"],"answer":3,"exp":"但是 — dànshì (그러나). 역접 연결어. 虽然…但是… 쌍으로 자주 쓴다."},{"id":"q-w022-p","wid":"w022","type":"pinyin","lv":"HSK1","q":"‘这’의 병음(성조 포함)은?","subject":"这","sub":"","options":["kuài","zhìlìyú","dìtiě","zhè"],"answer":3,"exp":"这 — zhè (이, 이것). 這→这. 这个 zhège 이것."},{"id":"q-w166-p","wid":"w166","type":"pinyin","lv":"HSK3","q":"‘决定’의 병음(성조 포함)은?","subject":"决定","sub":"","options":["juédìng","duōshao","méiyǒu","shíjiān"],"answer":0,"exp":"决定 — juédìng (결정하다). 決定→决定. 做决定 결정을 내리다."},{"id":"q-w048-p","wid":"w048","type":"pinyin","lv":"HSK1","q":"‘开’의 병음(성조 포함)은?","subject":"开","sub":"","options":["bǐsài","kāi","jiějué","yínháng"],"answer":1,"exp":"开 — kāi (열다, 켜다). 開→开. 开车 운전하다, 开门 문을 열다."},{"id":"q-w201-p","wid":"w201","type":"pinyin","lv":"HSK4","q":"‘堵车’의 병음(성조 포함)은?","subject":"堵车","sub":"","options":["xué","hái","píngguǒ","dǔchē"],"answer":3,"exp":"堵车 — dǔchē (차가 막히다). 堵는 “막다”. 路上堵车了 길이 막혔다."},{"id":"q-w136-p","wid":"w136","type":"pinyin","lv":"HSK2","q":"‘正在’의 병음(성조 포함)은?","subject":"正在","sub":"","options":["yǒuxiào","cùjìn","xué","zhèngzài"],"answer":3,"exp":"正在 — zhèngzài (한창 ~하는 중이다). 正在 + 동사 = 진행. “在 + 동사”와 비슷하나 더 강하다."},{"id":"q-w188-p","wid":"w188","type":"pinyin","lv":"HSK4","q":"‘出发’의 병음(성조 포함)은?","subject":"出发","sub":"","options":["xiàolǜ","jiějué","chūfā","shuō"],"answer":2,"exp":"出发 — chūfā (출발하다). 出发去机场 공항으로 출발하다. 반대 도착 到达."},{"id":"q-w049-t","wid":"w049","type":"tone","lv":"HSK1","q":"‘坐’(zuò)의 성조는?","subject":"坐","sub":"zuò","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"坐 zuò — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (앉다, (차를) 타다)"},{"id":"q-w002-t","wid":"w002","type":"tone","lv":"HSK1","q":"‘你’(nǐ)의 성조는?","subject":"你","sub":"nǐ","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":2,"exp":"你 nǐ — 제3성 (214, 降升): 내려갔다가 올라오게 발음합니다. (너, 당신)"},{"id":"q-w021-t","wid":"w021","type":"tone","lv":"HSK1","q":"‘个’(gè)의 성조는?","subject":"个","sub":"gè","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"个 gè — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (양사 (개))"},{"id":"q-w045-t","wid":"w045","type":"tone","lv":"HSK1","q":"‘少’(shǎo)의 성조는?","subject":"少","sub":"shǎo","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":2,"exp":"少 shǎo — 제3성 (214, 降升): 내려갔다가 올라오게 발음합니다. (적다)"},{"id":"q-w130-t","wid":"w130","type":"tone","lv":"HSK2","q":"‘送’(sòng)의 성조는?","subject":"送","sub":"sòng","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"送 sòng — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (보내다, 주다(선물))"},{"id":"q-w059-t","wid":"w059","type":"tone","lv":"HSK1","q":"‘钱’(qián)의 성조는?","subject":"钱","sub":"qián","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":1,"exp":"钱 qián — 제2성 (35, 中升): 낮은 데서 높이 올라가게 발음합니다. (돈)"},{"id":"q-w165-t","wid":"w165","type":"tone","lv":"HSK3","q":"‘借’(jiè)의 성조는?","subject":"借","sub":"jiè","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"借 jiè — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (빌리다, 빌려주다)"},{"id":"q-w131-t","wid":"w131","type":"tone","lv":"HSK2","q":"‘完’(wán)의 성조는?","subject":"完","sub":"wán","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":1,"exp":"完 wán — 제2성 (35, 中升): 낮은 데서 높이 올라가게 발음합니다. (끝나다, 다 ~하다)"},{"id":"q-w099-t","wid":"w099","type":"tone","lv":"HSK1","q":"‘很’(hěn)의 성조는?","subject":"很","sub":"hěn","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":2,"exp":"很 hěn — 제3성 (214, 降升): 내려갔다가 올라오게 발음합니다. (매우)"},{"id":"q-w062-t","wid":"w062","type":"tone","lv":"HSK2","q":"‘等’(děng)의 성조는?","subject":"等","sub":"děng","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":2,"exp":"等 děng — 제3성 (214, 降升): 내려갔다가 올라오게 발음합니다. (기다리다)"},{"id":"q-w064-t","wid":"w064","type":"tone","lv":"HSK2","q":"‘快’(kuài)의 성조는?","subject":"快","sub":"kuài","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"快 kuài — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (빠르다)"},{"id":"q-w150-t","wid":"w150","type":"tone","lv":"HSK3","q":"‘带’(dài)의 성조는?","subject":"带","sub":"dài","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"带 dài — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (데리다, 지니다)"},{"id":"q-w043-t","wid":"w043","type":"tone","lv":"HSK1","q":"‘小’(xiǎo)의 성조는?","subject":"小","sub":"xiǎo","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":2,"exp":"小 xiǎo — 제3성 (214, 降升): 내려갔다가 올라오게 발음합니다. (작다)"},{"id":"q-w014-t","wid":"w014","type":"tone","lv":"HSK1","q":"‘水’(shuǐ)의 성조는?","subject":"水","sub":"shuǐ","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":2,"exp":"水 shuǐ — 제3성 (214, 降升): 내려갔다가 올라오게 발음합니다. (물)"},{"id":"q-w008-t","wid":"w008","type":"tone","lv":"HSK1","q":"‘中’(zhōng)의 성조는?","subject":"中","sub":"zhōng","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":0,"exp":"中 zhōng — 제1성 (55, 高平): 높고 평평하게 발음합니다. (가운데, 중(中))"},{"id":"q-w139-t","wid":"w139","type":"tone","lv":"HSK3","q":"‘被’(bèi)의 성조는?","subject":"被","sub":"bèi","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"被 bèi — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (~에게 (피동))"},{"id":"q-w119-t","wid":"w119","type":"tone","lv":"HSK2","q":"‘还’(hái)의 성조는?","subject":"还","sub":"hái","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":1,"exp":"还 hái — 제2성 (35, 中升): 낮은 데서 높이 올라가게 발음합니다. (아직, 또)"},{"id":"q-w016-t","wid":"w016","type":"tone","lv":"HSK1","q":"‘书’(shū)의 성조는?","subject":"书","sub":"shū","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":0,"exp":"书 shū — 제1성 (55, 高平): 높고 평평하게 발음합니다. (책)"},{"id":"q-w004-t","wid":"w004","type":"tone","lv":"HSK1","q":"‘是’(shì)의 성조는?","subject":"是","sub":"shì","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"是 shì — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (~이다)"},{"id":"q-w017-t","wid":"w017","type":"tone","lv":"HSK1","q":"‘看’(kàn)의 성조는?","subject":"看","sub":"kàn","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"看 kàn — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (보다, 읽다)"},{"id":"q-w048-t","wid":"w048","type":"tone","lv":"HSK1","q":"‘开’(kāi)의 성조는?","subject":"开","sub":"kāi","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":0,"exp":"开 kāi — 제1성 (55, 高平): 높고 평평하게 발음합니다. (열다, 켜다)"},{"id":"q-w124-t","wid":"w124","type":"tone","lv":"HSK2","q":"‘两’(liǎng)의 성조는?","subject":"两","sub":"liǎng","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":2,"exp":"两 liǎng — 제3성 (214, 降升): 내려갔다가 올라오게 발음합니다. (둘, 2)"},{"id":"q-w061-t","wid":"w061","type":"tone","lv":"HSK2","q":"‘卖’(mài)의 성조는?","subject":"卖","sub":"mài","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"卖 mài — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (팔다)"},{"id":"q-w126-t","wid":"w126","type":"tone","lv":"HSK2","q":"‘忙’(máng)의 성조는?","subject":"忙","sub":"máng","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":1,"exp":"忙 máng — 제2성 (35, 中升): 낮은 데서 높이 올라가게 발음합니다. (바쁘다)"},{"id":"q-w135-t","wid":"w135","type":"tone","lv":"HSK2","q":"‘最’(zuì)의 성조는?","subject":"最","sub":"zuì","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"最 zuì — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (가장)"},{"id":"q-w115-t","wid":"w115","type":"tone","lv":"HSK2","q":"‘从’(cóng)의 성조는?","subject":"从","sub":"cóng","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":1,"exp":"从 cóng — 제2성 (35, 中升): 낮은 데서 높이 올라가게 발음합니다. (~에서, ~부터)"},{"id":"q-w053-t","wid":"w053","type":"tone","lv":"HSK1","q":"‘吃’(chī)의 성조는?","subject":"吃","sub":"chī","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":0,"exp":"吃 chī — 제1성 (55, 高平): 높고 평평하게 발음합니다. (먹다)"},{"id":"q-w074-t","wid":"w074","type":"tone","lv":"HSK3","q":"‘旧’(jiù)의 성조는?","subject":"旧","sub":"jiù","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"旧 jiù — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (낡다, 오래되다)"},{"id":"q-w111-t","wid":"w111","type":"tone","lv":"HSK2","q":"‘要’(yào)의 성조는?","subject":"要","sub":"yào","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":3,"exp":"要 yào — 제4성 (51, 全降): 높은 데서 뚝 떨어지게 발음합니다. (원하다, ~해야 한다)"},{"id":"q-w057-t","wid":"w057","type":"tone","lv":"HSK1","q":"‘说’(shuō)의 성조는?","subject":"说","sub":"shuō","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":0,"exp":"说 shuō — 제1성 (55, 高平): 높고 평평하게 발음합니다. (말하다)"}],"exams":[{"id":"g12","gate":1,"key":"hsk.exam.g12.pass","title":"HSK 1~2급 승급 시험","badge":"HSK 3급 입문 PASS","target":"게이트 1 · HSK 3급으로 넘어가기 전","desc":"성조·병음·기초 어휘와 SVO 어순, 的·了·吗·不/没·在 같은 기본 기능어를 확인합니다.","passPct":60,"minutes":12,"parts":[{"id":"p1","name":"파트1 · 어휘·병음/성조","qs":[{"q":"‘老师’의 병음(성조 포함)은?","options":["lǎoshī","lǎosī","nǎoshī","lǎoshí"],"answer":0,"exp":"老师 lǎoshī — 선생님. 老 lǎo(3성) + 师 shī(1성). 师는 師→师. 한국어 ‘노사’와 달리 l로 시작한다.","id":"g12-1-1","wid":"w012"},{"q":"‘谢谢’의 뜻은?","options":["안녕하세요","감사합니다","미안합니다","괜찮아요"],"answer":1,"exp":"谢谢 xièxie — 감사합니다. 두 번째 谢는 경성으로 읽는다. 대답은 不客气 bú kèqi(천만예요).","id":"g12-1-2","wid":"w108"},{"q":"‘冷’(lěng)의 성조는?","options":["제1성 (55, 高平)","제2성 (35, 中升)","제3성 (214, 降升)","제4성 (51, 全降)"],"answer":2,"exp":"冷 lěng — 제3성(214, 降升). “춥다”이고, 반대말 热 rè(제4성)는 “덥다”. 3성은 뒤에 다른 성조가 오면 낮게만 머무는 반3성으로 발음된다.","id":"g12-1-3","wid":"w046"},{"q":"‘卖’의 뜻은?","options":["사다","팔다","기다리다","걷다"],"answer":1,"exp":"卖 mài — 팔다. 买 mǎi(사다)와 한 획 차이(买에는 十이 없다). 賣→卖.","id":"g12-1-4","wid":"w061"},{"q":"빈칸에 들어갈 말로 알맞은 것은?\n我 ___ 水。(나는 물을 마신다.)","options":["吃","看","买","喝"],"answer":3,"exp":"喝 hē — 마시다. 吃 chī는 “먹다”이므로 喝水(물을 마시다)가 맞다. e는 혀를 뒤로 당긴 ‘어’ 소리.","id":"g12-1-5","wid":"w054"}]},{"id":"p2","name":"파트2 · 어법·어순/기능어","qs":[{"q":"다음 단어를 올바른 어순으로 배열한 문장은?\n(나·내일·학교에서·공부하다)","options":["我 在 学校 明天 学习","我 明天 在 学校 学习","我 学习 明天 在学校","明天 我 学习 在学校"],"answer":1,"exp":"[주어] + [시간] + [장소] + [동사] + [목적어] 순서다. 我明天在学校学习 — 시간(明天)과 장소(在学校)는 동사 앞, 주어 뒤에 온다.","id":"g12-2-1"},{"q":"빈칸에 들어갈 말은?\n你是学生 ___ ? (너는 학생이니?)","options":["的","了","吗","在"],"answer":2,"exp":"평서문 끝에 吗만 붙이면 어순을 바꾸지 않고 Yes/No 의문문이 된다 — 你是学生吗? 의문사(谁·什么)가 이미 있으면 吗는 쓰지 않는다.","id":"g12-2-2"},{"q":"빈칸에 들어갈 말은?\n昨天他 ___ 去北京。(어제 그는 베이징에 가지 않았다.)","options":["没","不","吗","很"],"answer":0,"exp":"과거 사건의 부정은 没 — 没去(안 갔다). 不去는 “안 갈 것이다(현재·미래의 의지)”, 不是 ~이 아니다.","id":"g12-2-3"},{"q":"빈칸에 들어갈 말은?\n我 ___ 吃饭。(나는 밥을 먹는 중이다.)","options":["是","在","的","有"],"answer":1,"exp":"在 + 동사 = 진행(~하는 중이다) — 我在吃饭. 我在家吃饭처럼 “~에서”의 전치사로도 쓰이는데, 그때는 장소 명사가 뒤따르고 동사 앞에 온다.","id":"g12-2-4"},{"q":"‘我的书’의 뜻은?","options":["책을 산다","내가 책을 쓴다","내 책","책이 좋다"],"answer":2,"exp":"的는 명사 앞에서 “A의 B”로 꾸민다 — 我 + 的 + 书 = 내 책. 红色的苹果(빨간 사과)처럼 형용사도 的로 꾸밀 수 있다.","id":"g12-2-5"}]},{"id":"p3","name":"파트3 · 독해 지문과 이해","qs":[{"q":"李明是哪国人？","options":["중국인","한국인","미국인","일본인"],"answer":0,"exp":"첫 문장 “我是中国人。”에서 中国人(중국 사람)이라고 했다.","id":"g12-3-1"},{"q":"李明在哪儿学习汉语？","options":["상하이","한국","베이징","학교"],"answer":2,"exp":"“我在北京学习汉语。” — 장소(在北京)가 동사(学习) 앞에 온다.","id":"g12-3-2"},{"q":"李明有几个好朋友？","options":["一个 (한 명)","两个 (두 명)","三个 (세 명)","四个 (네 명)"],"answer":1,"exp":"“我有两个好朋友” — 양사 个 앞의 “2”는 二가 아니라 两 liǎng다.","id":"g12-3-3"},{"q":"他的好朋友是做什么的？","options":["선생님","의사","학생","기사"],"answer":2,"exp":"“他们都是学生。” — 都是 “모두 ~이다”. 学生 xuésheng(학생).","id":"g12-3-4"},{"q":"李明每天早上几点起床？","options":["6시","7시","8시","9시"],"answer":1,"exp":"“我每天早上七点起床” — 点 diǎn은 “시”. 每天早上 = 매일 아침.","id":"g12-3-5"}],"passage":{"title":"我的生活","hz":"我叫李明，我是中国人。我在北京学习汉语。我有两个好朋友，他们都是学生。我每天早上七点起床，然后去学校。","py":"Wǒ jiào Lǐ Míng, wǒ shì Zhōngguó rén. Wǒ zài Běijīng xuéxí Hànyǔ. Wǒ yǒu liǎng ge hǎo péngyou, tāmen dōu shì xuésheng. Wǒ měitiān zǎoshang qī diǎn qǐchuáng, ránhòu qù xuéxiào.","ko":"제 이름은 리밍이고, 중국 사람입니다. 저는 베이징에서 중국어를 배웁니다. 저는 좋은 친구가 두 명 있는데, 둘 다 학생입니다. 저는 매일 아침 7시에 일어나고, 그다음 학교에 갑니다."}}],"qCount":15},{"id":"g3","gate":2,"key":"hsk.exam.g3.pass","title":"HSK 3급 승급 시험","badge":"HSK 4급 진입 PASS","target":"게이트 2 · HSK 4급으로 넘어가기 전","desc":"HSK 3급 어휘와 보어(결과·정도), 把자문, 비교 기본형, 조건 연결어를 확인합니다.","passPct":60,"minutes":12,"parts":[{"id":"p1","name":"파트1 · 어휘·병음/성조","qs":[{"q":"‘准备’의 병음은?","options":["zǔnbèi","zhǔnbèi","zhǔnbēi","chúnbèi"],"answer":1,"exp":"准备 zhǔnbèi — 준비하다. 准은 zh(권설음) + un, 备는 bèi(4성). 準→准, 備→备.","id":"g3-1-1","wid":"w079"},{"q":"‘环境’의 뜻은?","options":["관계","습관","환경","선물"],"answer":2,"exp":"环境 huánjìng — 환경. 環→环. 日本語 環境(かんきょう)과 같은 단어.","id":"g3-1-2","wid":"w091"},{"q":"빈칸에 들어갈 말은?\n出门的时候要 ___ ，别忘了带护照。(외출할 때는 조심해야 하고, 여권 챙기는 것을 잊지 마라.)","options":["害怕","努力","小心","简单"],"answer":2,"exp":"小心 xiǎoxīn — 조심하다. 害怕는 “무서워하다”, 努力는 “노력하다”. 别忘了 = 잊지 마라.","id":"g3-1-3","wid":"w084"},{"q":"‘迟到’의 뜻은?","options":["결석하다","참가하다","준비하다","지각하다"],"answer":3,"exp":"迟到 chídào — 지각하다. 遲→迟. 일본어 遅刻과 다른 조어.","id":"g3-1-4","wid":"w085"},{"q":"빈칸에 들어갈 말은?\n我的汉语不太好，还要多 ___ 。(내 중국어가 아직 서툴러서 더 노력해야 한다.)","options":["新闻","世界","努力","关系"],"answer":2,"exp":"努力 nǔlì — 노력하다. 多努力 = 더 노력하다. 新闻은 “뉴스”, 世界는 “세계”.","id":"g3-1-5","wid":"w081"}]},{"id":"p2","name":"파트2 · 어법·어순/기능어","qs":[{"q":"빈칸에 들어갈 말은?\n他跑 ___ 很快。(그는 달리기가 매우 빠르다.)","options":["得","的","地","了"],"answer":0,"exp":"정도보어 — 동사 + 得 + 형용사. 跑得很快. 的는 명사 앞(红色的苹果), 地는 동사 앞 부사 표지(慢慢地走).","id":"g3-2-1"},{"q":"빈칸에 들어갈 말은?\n我把书 ___ 在桌子上了。(나는 책을 책상 위에 놓았다.)","options":["放","放得","放地","放吗"],"answer":0,"exp":"把자문: [주어] + 把 + 목적어 + 동사 + 在 + 장소 + 了. 동사 放 뒤에 “在桌子上”라는 결과 성분이 온다. 동사만 단독으로(我把书放) 쓰면 비문.","id":"g3-2-2"},{"q":"다음 단어를 올바른 어순으로 배열한 문장은?\n(나·어제·백화점에서·친구에게·선물을·샀다)","options":["我 昨天 在商店 给朋友 买了 一份礼物","我 给朋友 昨天 在商店 买了 一份礼物","昨天 我 买 了 一份礼物 在商店 给朋友","我 昨天 一份礼物 买了 在商店 给朋友"],"answer":0,"exp":"[주어] + [시간] + [장소] + [대상(给朋友)] + [동사] + [목적어]. 我昨天在商店给朋友买了一份礼物 — 시간·장소가 동사 앞, 대상은 동사 앞에 온다.","id":"g3-2-3"},{"q":"빈칸에 들어갈 양사는?\n这部电影我看过两 ___ 。(이 영화는 두 번 봤다.)","options":["个","遍","条","张"],"answer":1,"exp":"遍 biàn — 처음부터 끝까지 한 번. 个는 가장 일반적인 양사, 条는 길·긴 것, 张는 종이·평평한 것.","id":"g3-2-4"},{"q":"빈칸에 들어갈 말은?\n___ 明天下雨，我们就不去公园了。(만약 내일 비가 오면 우리는 공원에 가지 않겠다.)","options":["虽然","如果","不但","因为"],"answer":1,"exp":"如果…就… 가정·조건 문형. “만약 ~라면 ~한다” — 如果明天下雨，我们就不去公园了.","id":"g3-2-5"}]},{"id":"p3","name":"파트3 · 독해 지문과 이해","qs":[{"q":"小王在哪儿工作？","options":["베이징","상하이","광저우","난징"],"answer":0,"exp":"첫 문장 “小王在北京工作。” — 在 + 장소 + 동사.","id":"g3-3-1"},{"q":"小王为什么每天七点出门？","options":["지하철에 사람이 적어서","회사가 7시에 시작해서","집이 회사에서 멀어서","그가 일찍 일어나는 것을 좋아해서"],"answer":2,"exp":"“他家离公司很远，所以每天早上他七点出门” — 离 ~很远 “~에서 멀다”, 所以 “그래서”.","id":"g3-3-2"},{"q":"小王在地铁上做什么？","options":["잠을 잔다","아침을 먹는다","뉴스를 본다","중국어를 배운다"],"answer":2,"exp":"“他可以……看新闻” — 利用 이 시간을 이용해 看新闻(뉴스를 보다).","id":"g3-3-3"},{"q":"根据短文，下面哪句话是对的？","options":["샤오왕은 버스를 타고 출근한다","가게가 그의 집에서 멀지 않다","병원이 그의 집에서 아주 멀다","그의 일은 매우 한가하다"],"answer":1,"exp":"“商店和医院都离他家不远” — 가게와 병원 모두 집에서 멀지 않다. 地铁을 타므로 버스는 아니고, 方便(편리)하다고 했다.","id":"g3-3-4"},{"q":"小王觉得在北京生活怎么样？","options":["매우 편리하다","매우 비싸다","매우 피곤하다","매우 위험하다"],"answer":0,"exp":"“他觉得在北京生活很方便” — 觉得 ~라고 느끼다, 方便 편리하다. 이유는 因为…都离他家不远.","id":"g3-3-5"}],"passage":{"title":"小王在北京","hz":"小王在北京工作。他家离公司很远，所以每天早上他七点出门，坐地铁去公司。地铁上人很多，但是他可以利用这段时间看新闻。他觉得在北京生活很方便，因为商店和医院都离他家不远。","py":"Xiǎo Wáng zài Běijīng gōngzuò. Tā jiā lí gōngsī hěn yuǎn, suǒyǐ měitiān zǎoshang tā qī diǎn chūmén, zuò dìtiě qù gōngsī. Dìtiě shàng rén hěn duō, dànshì tā kěyǐ lìyòng zhè duàn shíjiān kàn xīnwén. Tā juéde zài Běijīng shēnghuó hěn fāngbiàn, yīnwèi shāngdiàn hé yīyuàn dōu lí tā jiā bù yuǎn.","ko":"샤오왕은 베이징에서 일한다. 그의 집은 회사에서 아주 멀어서 매일 아침 7시에 집을 나서 지하철을 타고 회사에 간다. 지하철에 사람이 많지만, 그는 이 시간을 이용해 뉴스를 본다. 그는 베이징 생활이 매우 편리하다고 느끼는데, 가게와 병원 모두 자기 집에서 멀지 않기 때문이다."}}],"qCount":15},{"id":"g4","gate":3,"key":"hsk.exam.g4.pass","title":"HSK 4급 승급 시험","badge":"HSK 5급 진입 PASS","target":"게이트 3 · HSK 5~6급으로 가기 전","desc":"HSK 4급 어휘와 是…的 강조, 가능보어, 被자문, 비교문, 조건 연결어, 중급 독해를 확인합니다.","passPct":60,"minutes":15,"parts":[{"id":"p1","name":"파트1 · 어휘·병음/성조","qs":[{"q":"‘虽然’의 병음은?","options":["suírán","suīrán","shuīrán","suīlǎn"],"answer":1,"exp":"虽然 suīrán — 비록 ~일지라도. 虽는 suī(1성), 然은 rán(2성). 虽然…但是… 쌍으로 쓴다.","id":"g4-1-1"},{"q":"‘坚持’의 뜻은?","options":["포기하다","지적하다","견지하다, 꾸준히 하다","감사하다"],"answer":2,"exp":"坚持 jiānchí — 견지하다, 꾸준히 하다. 堅持→坚持. 坚持到底 끝까지 견지하다.","id":"g4-1-2"},{"q":"빈칸에 들어갈 말은?\n他 ___ 自己的错误，向老师道了歉。(그는 자기 잘못을 인정하고 선생님께 사과했다.)","options":["否认","忽略","拒绝","承认"],"answer":3,"exp":"承认 chéngrèn — 인정하다. 否认(부인하다), 忽略(소홀히 하다), 拒绝(거절하다)는 문맥과 맞지 않는다.","id":"g4-1-3"},{"q":"빈칸에 들어갈 말은?\n为了 ___ 环境，我们应该少用塑料袋。(환경을 보호하기 위해 비닐봉지를 덜 써야 한다.)","options":["打扫","解决","保护","参观"],"answer":2,"exp":"保护环境 — 환경을 보호하다. 保护 bǎohù가 “환경”과 자연스럽게 결합한다. 打扫는 청소, 参观은 견학.","id":"g4-1-4"},{"q":"‘顺利’의 뜻은?","options":["편리하다","순조롭다","긴장하다","조심하다"],"answer":1,"exp":"顺利 shùnlì — 순조롭다. 顺利地 순조롭게. 方便(편리하다)과 헷갈리지 않는다.","id":"g4-1-5"}]},{"id":"p2","name":"파트2 · 어법·어순/기능어","qs":[{"q":"빈칸에 들어갈 말은?\n他 ___ 从北京来的，去年在这儿上学。(그는 베이징에서 온 것이다.)","options":["是","在","了","的"],"answer":0,"exp":"是…的 강조 구문 — 이미 일어난 일의 시간·장소·방식을 강조한다. 是는 강조 성분 앞, 的는 문장 끝에 온다.","id":"g4-2-1"},{"q":"빈칸에 들어갈 말은?\n这个箱子太重了，我 ___ 不动。(이 상자는 너무 무거워서 들 수 없다.)","options":["放","拿","拿得","拿不"],"answer":1,"exp":"가능보어 — 拿不动 = 拿 + 不 + 动(들 수 없다). 동사와 보어 사이에 得(가능)/不(불가능)가 들어간다. 拿到/拿得动은 긍정형.","id":"g4-2-2"},{"q":"빈칸에 들어갈 말은?\n这本书被弟弟 ___ 。(이 책은 동생이 다 읽어 버렸다.)","options":["看完","看完了","看了完","了看完"],"answer":1,"exp":"被자문: [목적어] + 被 + 행위자 + 동사 + 결과 성분. 看完(다 읽다)에 了를 붙여 완료를 표시한다 — 看书完了/看了完은 어순이 틀렸다.","id":"g4-2-3"},{"q":"다음 단어를 올바른 어순으로 배열한 문장은?\n(그는·나보다·세 살·많다)","options":["他 比 大三岁 我","他 比我 大三岁","他 大三岁 比我","比我 他 大三岁"],"answer":1,"exp":"比문: A + 比 + B + 형용사 + 수량보어 — 他比我大三岁. “세 살 더 많다”는 뜻으로 형용사 大 뒤에 수량이 온다.","id":"g4-2-4"},{"q":"빈칸에 들어갈 말은?\n___ 多看书，才能提高汉语水平。(많이 읽어야만 중국어 실력을 높일 수 있다.)","options":["只要","因为","只有","虽然"],"answer":2,"exp":"뒤 절에 才가 있으므로 유일조건 只有…才…(~해야만 비로소 ~한다). 只要…就…는 충분조건, 뒤에 就가 온다.","id":"g4-2-5"}]},{"id":"p3","name":"파트3 · 독해 지문과 이해","qs":[{"q":"他们周末去哪儿了？","options":["시내 중심가의 영화관","리밍의 집","학교 식당","교외의 작은 식당"],"answer":3,"exp":"첫 문장 “周末，李明和朋友一起去了郊外的一家小饭馆。” — 郊外(교외), 小饭馆(작은 식당).","id":"g4-3-1"},{"q":"这家饭馆怎么样？","options":["위치는 외지지 않고 요리도 보통이다","위치는 좀 외지지만 요리가 아주 맛있다","싸고 맛없다","문을 닫았다"],"answer":1,"exp":"“虽然位置比较偏，但是菜做得很好吃” — 虽然…但是…(비록 ~이지만). 偏은 “치우치다·외지다”.","id":"g4-3-2"},{"q":"这家饭馆最有名的菜是什么？","options":["오리구이와 양고기탕","비프스테이크와 국수","만두와 볶음밥","생선구이와 샐러드"],"answer":0,"exp":"“这里最有名的是烤鸭和羊肉汤” — 烤鸭(오리구이), 羊肉汤(양고기탕). 最 + 형용사 = 가장 ~하다.","id":"g4-3-3"},{"q":"吃完饭他们做了什么？","options":["바로 집에 갔다","근처 산에서 잠시 산책했다","쇼핑을 갔다","노래방에 갔다"],"answer":1,"exp":"“他们还在附近的山上散了一会儿步” — 散步(산책하다), 一会儿(잠시), 还(~도/또).","id":"g4-3-4"},{"q":"李明的态度是什么？","options":["맛없어서 다시 오지 않겠다","너무 비싸서 다 못 먹었다","다음에 기회가 되면 또 오고 싶다","오리구이를 배우고 싶다"],"answer":2,"exp":"“下次有机会还要来” — 다음에 기회가 있으면 또 오겠다. 还要 ~하겠다.","id":"g4-3-5"}],"passage":{"title":"周末的小饭馆","hz":"周末，李明和朋友一起去了郊外的一家小饭馆。这家饭馆虽然位置比较偏，但是菜做得很好吃。服务员告诉他们，这里最有名的是烤鸭和羊肉汤。李明点了一份烤鸭，朋友点了一碗羊肉汤。吃完饭，他们还在附近的山上散了一会儿步。李明说，下次有机会还要来。","py":"Zhōumò, Lǐ Míng hé péngyou yìqǐ qù le jiāowài de yì jiā xiǎo fànguǎn. Zhè jiā fànguǎn suīrán wèizhi bǐjiào piān, dànshì cài zuò de hěn hǎochī. Fúwùyuán gàosu tāmen, zhèlǐ zuì yǒumíng de shì kǎoyā hé yángròutāng. Lǐ Míng diǎn le yí fèn kǎoyā, péngyou diǎn le yì wǎn yángròutāng. Chī wán fàn, tāmen hái zài fùjìn de shān shàng sàn le yíhuìr bù. Lǐ Míng shuō, xià cì yǒu jīhuì hái yào lái.","ko":"주말에 리밍은 친구와 함께 교외의 작은 식당에 갔다. 이 식당은 위치가 좀 외지지만 요리가 매우 맛있었다. 종업원은 여기서 가장 유명한 것이 오리구이와 양고기탕이라고 말해 주었다. 리밍은 오리구이 한 접시를, 친구는 양고기탕 한 그릇을 시켰다. 밥을 먹은 후 그들은 근처 산에서 잠시 산책했다. 리밍은 다음에 기회가 되면 또 오고 싶다고 말했다."}}],"qCount":15},{"id":"g56","gate":4,"key":"hsk.exam.g56.pass","title":"HSK 5~6급 최종 시험","badge":"HSK 5~6급 최종 PASS","target":"게이트 4 · 최종 관문","desc":"HSK 5~6급 어휘와 문어 연결어(鉴于·取决于·为…所…), 比문 주의점, 고급 독해를 확인합니다.","passPct":60,"minutes":18,"parts":[{"id":"p1","name":"파트1 · 어휘·병음/성조","qs":[{"q":"‘采取’의 병음은?","options":["cǎichǔ","cāiqǔ","cǎiqǔ","càiqǔ"],"answer":2,"exp":"采取 cǎiqǔ — (조치·태도를) 취하다. 采 cǎi(3성) + 取 qǔ(3성) → cǎiqǔ. 采取行动(행동에 나서다).","id":"g56-1-1","wid":"w237"},{"q":"‘逐渐’의 뜻은?","options":["점차","갑자기","특히","결국"],"answer":0,"exp":"逐渐 zhújiàn — 점차. 逐渐习惯(점차 익숙해지다). 渐渐과 비슷한 뜻.","id":"g56-1-2","wid":"w222"},{"q":"빈칸에 들어갈 말은?\n这项政策 ___ 保护了环境，还促进了经济的发展。(이 정책은 환경을 보호했을 뿐만 아니라 경제 발전도 촉진했다.)","options":["不但","只有","虽然","因为"],"answer":0,"exp":"不但…还…(~뿐만 아니라 …도). 뒤 절의 还가 호응한다. 只有…才…라면 뒤에 才가 와야 한다.","id":"g56-1-3"},{"q":"빈칸에 들어갈 말은?\n随着科技的发展，人们的生活方式发生了 ___ 的变化。(과학 기술의 발전과 함께 사람들의 생활 방식에 뚜렷한 변화가 일어났다.)","options":["丰富","容易","危险","明显"],"answer":3,"exp":"明显 míngxiǎn — 뚜렷하다, 명백하다. 发生明显的变化(뚜렷한 변화가 생기다)가 자연스럽다.","id":"g56-1-4"},{"q":"‘意味着’의 뜻은?","options":["~을 결정하다","~을 의미하다","~을 포기하다","~을 요구하다"],"answer":1,"exp":"意味着 yìwèizhe — ~을 의미하다. 這意味著什麼? 이것은 무엇을 의미하는가? 意味著→意味着.","id":"g56-1-5"}]},{"id":"p2","name":"파트2 · 어법·어순/기능어","qs":[{"q":"빈칸에 들어갈 말은?\n他 ___ 工作忙，___ 很少有时间锻炼身体。(그는 일이 바빠서 몸을 단련할 시간이 거의 없다.)","options":["只要…就…","由于…因此…","无论…都…","只有…才…"],"answer":1,"exp":"인과 연결어 由于…因此…(~로 인해 따라서). 由于는 因为보다 문어적이다. 只要…就…, 无论…都…, 只有…才…는 문맥이 맞지 않는다.","id":"g56-2-1"},{"q":"빈칸에 들어갈 말은?\n这个方案能否顺利实施，___ 大家是否支持。(이 방안이 순조롭게 시행될 수 있는지는 모두가 지지하는지에 달려 있다.)","options":["有助于","意味着","取决于","致力于"],"answer":2,"exp":"取决于… ~에 달려 있다. 能否…取决于…(~할 수 있는지는 ~에 달려 있다) 문형. 有助于(~에도움이 되다), 致力于(~에 전념하다).","id":"g56-2-2"},{"q":"빈칸에 들어갈 말은?\n他被大家的热情 ___ 感动了。(그는 모두의 열정에 감동받았다.)","options":["把","所","被","以"],"answer":1,"exp":"被…所… — 문어적 피동 강조 구문. 被 + 행위자 + 所 + 동사. “被大家的热情所感动”.","id":"g56-2-3"},{"q":"다음 중 올바른 문장은?","options":["他比我很高。","他比我大一点三岁。","他一样跟我高。","他比我高得多。"],"answer":3,"exp":"比문에는 很·非常 같은 정도부사를 쓸 수 없고(他比我很高 ×), 정도 차이는 형용사 뒤에 得多·一点儿·多了로 붙인다 — 他比我高得多. 他一样跟我高는 跟…一样 순서가 틀렸다.","id":"g56-2-4"},{"q":"빈칸에 들어갈 말은?\n___ 天气的变化，我们的出发时间可能还要调整。(날씨 변화에 비추어 출발 시간을 조정해야 할 수도 있다.)","options":["鉴于","至于","反而","所以"],"answer":0,"exp":"鉴于 jiànyú — ~에 비추어, ~을 고려하여(문어체). 至于는 “~에 관해서는”으로 화제를 전환할 때 쓴다.","id":"g56-2-5"}]},{"id":"p3","name":"파트3 · 독해 지문과 이해","qs":[{"q":"现在越来越多的年轻人喜欢做什么？","options":["해외 유학","도서관에서 책 읽기","온라인 학습","시험 응시"],"answer":2,"exp":"첫 문장 “越来越多的年轻人选择在网上学习” — 网上学习(온라인 학습). 越来越 = 점점 더.","id":"g56-3-1"},{"q":"与传统的课堂相比，网络课程有什么优点？","options":["시간이 유연하고 내용을 선택할 수 있다","선생님과 소통이 더 많다","시험을 보지 않아도 된다","선생님이 더 엄격하다"],"answer":0,"exp":"“网络课程虽然缺少面对面的交流，但是时间灵活，而且可以根据自己的需要选择内容” — 虽然…但是…(부족하지만 유연하고 선택 가능).","id":"g56-3-2"},{"q":"文中提到，网上学习考验什么？","options":["선생님의 수준","한 사람의 자제력","네트워크 비용","동급생과의 관계"],"answer":1,"exp":"“网上学习也考验一个人的自制力” — 考验(시험하다), 自制力(자제력).","id":"g56-3-3"},{"q":"根据研究，什么样的学习者效果更好？","options":["매일 오래 공부하는 사람","자주 강의를 바꾸는 사람","계획을 세우고 정기적으로 복습하는 사람","영상만 보는 사람"],"answer":2,"exp":"“那些能够坚持制定学习计划并定期复习的人，学习效果往往更好” — 坚持 꾸준히 하다, 定期复习 정기적 복습, 往往 보통·흔히.","id":"g56-3-4"},{"q":"专家建议学习者选择网上课程时注意什么？","options":["강의 가격만 본다","무조건 가장 어려운 강의를 고른다","복습을 하지 않는다","강의 질도 보지만 장기적으로 학습 습관을 유지할 수 있는지 더 고려한다"],"answer":3,"exp":"“不仅要关注课程的质量，更要考虑自己是否能够保持长期的学习习惯” — 不仅…更…(~뿐만 아니라 더욱 ~).","id":"g56-3-5"}],"passage":{"title":"网上学习","hz":"近年来，越来越多的年轻人选择在网上学习。与传统的课堂相比，网络课程虽然缺少面对面的交流，但是时间灵活，而且可以根据自己的需要选择内容。不过，网上学习也考验一个人的自制力。研究显示，那些能够坚持制定学习计划并定期复习的人，学习效果往往更好。因此，专家建议，学习者在选择网上课程时，不仅要关注课程的质量，更要考虑自己是否能够保持长期的学习习惯。","py":"","ko":"최근 몇 년간 점점 더 많은 젊은이들이 온라인 학습을 선택하고 있다. 전통적인 교실과 비교하면 온라인 강의는 얼굴을 맞대는 소통이 부족하지만 시간이 유연하고, 자신의 필요에 따라 내용을 선택할 수 있다. 그러나 온라인 학습은 한 사람의 자제력도 시험한다. 연구에 따르면 학습 계획을 세우는 것을 꾸준히 하고 정기적으로 복습하는 사람일수록 학습 효과가 더 좋은 경우가 많다. 따라서 전문가들은 학습자가 온라인 강의를 고를 때 강의의 질만 신경 쓸 것이 아니라 자신이 장기적인 학습 습관을 유지할 수 있는지 더 고려하라고 조언한다."}}],"qCount":15}],"phraseCats":[{"id":"greet","name":"인사","icon":"heart"},{"id":"self","name":"자기소개","icon":"user"},{"id":"food","name":"식당","icon":"utensils"},{"id":"shop","name":"쇼핑","icon":"shopping-bag"},{"id":"dir","name":"길 묻기","icon":"map-pin"}],"phrases":[{"cat":"greet","hz":"你好！","py":"Nǐ hǎo!","ko":"안녕하세요!","tip":"만능 인사. 여러 명에게는 你们好 nǐmen hǎo.","id":"p01"},{"cat":"greet","hz":"早上好！","py":"Zǎoshang hǎo!","ko":"좋은 아침이에요!","tip":"짧게 早! zǎo 한 글자로도 인사한다.","id":"p02"},{"cat":"greet","hz":"谢谢！","py":"Xièxie!","ko":"감사합니다!","tip":"고맙다는 말에 대한 대답은 不客气 bú kèqi(천만예요).","id":"p03"},{"cat":"greet","hz":"对不起。","py":"Duìbuqǐ.","ko":"죄송합니다.","tip":"대답은 没关系 méi guānxi(괜찮아요). 길을 물을 때는 请问로 시작.","id":"p04"},{"cat":"self","hz":"我叫 ___。","py":"Wǒ jiào ___.","ko":"제 이름은 ___입니다.","tip":"叫는 “부르다” → “이름이 ~이다”. 성을 먼저 말한다.","id":"p05"},{"cat":"self","hz":"我是韩国人。","py":"Wǒ shì Hánguó rén.","ko":"저는 한국 사람입니다.","tip":"韩国 Hánguó = 韓(한)國(국). “~ 사람”은 人만 붙인다.","id":"p06"},{"cat":"self","hz":"我是学生。","py":"Wǒ shì xuésheng.","ko":"저는 학생입니다.","tip":"회사원은 公司职员 gōngsī zhíyuán.","id":"p07"},{"cat":"self","hz":"很高兴认识你。","py":"Hěn gāoxìng rènshi nǐ.","ko":"만나서 반갑습니다.","tip":"认识你很高兴 순서도 같은 뜻. 很은 형용사 술어 표지.","id":"p08"},{"cat":"food","hz":"请给我菜单。","py":"Qǐng gěi wǒ càidān.","ko":"메뉴판 좀 주세요.","tip":"请 + 동사 = “~해 주세요”, 给 = 주다.","id":"p09"},{"cat":"food","hz":"我想点这个。","py":"Wǒ xiǎng diǎn zhège.","ko":"이거 주문하고 싶어요.","tip":"点 = (음식을) 주문하다. 손가락으로 가리키며.","id":"p10"},{"cat":"food","hz":"有什么好吃的？","py":"Yǒu shénme hǎochī de?","ko":"맛있는 거 뭐가 있어요?","tip":"好吃 + 的 = 맛있는 것. 덜 맵게는 少辣 shǎo là, 안 맵게는 不要辣的.","id":"p11"},{"cat":"food","hz":"买单，谢谢。","py":"Mǎidān, xièxie.","ko":"계산해 주세요.","tip":"结账 jiézhàng도 같은 뜻. 买는 “사다”, 单은 “계산서”.","id":"p12"},{"cat":"shop","hz":"这个多少钱？","py":"Zhège duōshao qián?","ko":"이거 얼마예요?","tip":"多少(shao는 경성)가 “얼마”, 钱이 “돈”.","id":"p13"},{"cat":"shop","hz":"太贵了，便宜一点吧。","py":"Tài guì le, piányi yídiǎn ba.","ko":"너무 비싸요, 조금 깎아 주세요.","tip":"太~了 = “너무 ~하다”. 吧는 제안·부드러움.","id":"p14"},{"cat":"shop","hz":"可以试一下吗？","py":"Kěyǐ shì yíxià ma?","ko":"입어(써) 봐도 돼요?","tip":"可以…吗? = “~해도 돼요?”. 试 = 입어보다·시험하다.","id":"p15"},{"cat":"shop","hz":"有没有别的颜色？","py":"Yǒu méiyǒu bié de yánsè?","ko":"다른 색 있어요?","tip":"有没有 = 있나요? 别的 = 다른 것, 颜色 = 색.","id":"p16"},{"cat":"dir","hz":"请问，洗手间在哪儿？","py":"Qǐngwèn, xǐshǒujiān zài nǎr?","ko":"실례지만, 화장실이 어디예요?","tip":"请问 = “실례지만 여쭙니다”. 在哪儿 = 어디에 있나요.","id":"p17"},{"cat":"dir","hz":"请问，地铁站在哪儿？","py":"Qǐngwèn, dìtiězhàn zài nǎr?","ko":"지하철역이 어디예요?","tip":"站 zhàn = 역·정류장. 铁 tiě = 철.","id":"p18"},{"cat":"dir","hz":"一直往前走，然后往右拐。","py":"Yìzhí wǎng qián zǒu, ránhòu wǎng yòu guǎi.","ko":"쭉 앞으로 가다가 오른쪽으로 도세요.","tip":"往 wǎng = ~쪽으로, 然后 = 그리고 나서, 拐 = 꺾다.","id":"p19"},{"cat":"dir","hz":"到机场要多长时间？","py":"Dào jīchǎng yào duō cháng shíjiān?","ko":"공항까지 얼마나 걸려요?","tip":"到 = ~에 도착하다, 要 = 걸리다, 多长时间 = 얼마나 오래.","id":"p20"}],"lecture":{"title":"1강: 중국어 성조·병음 원리 & 기본 어순","src":"chinese_lesson1.mp3","script":"안녕하세요. 중국어 HSK 체계적 입문, 첫 번째 강의입니다. 오늘은 중국어의 뼈대인 성조, 병음, 어순의 원리를 살펴보겠습니다.\n먼저 성조입니다. 중국어는 음절 안의 높낮이 윤곽이 단어의 뜻을 가릅니다. 妈는 1성, 높고 평평하게, 엄마. 麻는 2성, 낮은 데서 높이 올라가며, 삼베. 马는 3성, 내려갔다가 올라오며, 말. 骂는 4성, 높은 데서 뚝 떨어지며, 꾸짖다. 경성까지 다섯 성조가 있습니다.\n규칙이 있습니다. 3성과 3성이 만나면 앞의 3성이 2성으로 바뀝니다. 你好는 앞글자를 2성으로 읽어, 니 하오처럼 들립니다. 또 3성은 뒤에 다른 성조가 오면 끝까지 올라가지 않고 낮게만 머뭅니다. 一과 不는 뒤의 성조에 따라 높이가 변합니다. 不是는 不을 2성으로 읽습니다.\n다음은 병음입니다. 병음은 성모와 운모, 성조로 이루어진 발음 기호입니다. 한국어와 다르게, b, d, g는 숨이 없는 무성음이고, p, t, k는 숨을 세게 내보냅니다. j, q, x는 혀를 앞에, zh, ch, sh, r은 혀끝을 뒤로 말아 발음합니다.\n마지막은 어순입니다. 한국어와 일본어는 주어, 목적어, 동사 순서이고, 조사가 명사 뒤에 붙습니다. 중국어는 주어, 동사, 목적어 순서입니다. 我吃苹果. 나는 사과를 먹습니다. 시간과 장소는 주어 다음, 동사 앞에 옵니다. 我明天在学校学习. 나는 내일 학교에서 공부합니다. 전치사는 명사 앞에 옵니다. 在学校, 학교에서. 명사를 꾸미는 말은 한국어처럼 앞에 놓입니다. 红色的苹果, 빨간 사과.\n정리하면, 성조는 뜻을 가르는 높낮이, 병음은 발음의 지도, 어순은 영어식 뼈대에 한국어식 꾸밈입니다. 다음 강의에서 만나요.","points":["성조 1~4성 + 경성의 높낮이 윤곽과 妈·麻·马·骂 최소대립쌍","3성 변조(3+3→2+3), 반3성, 一·不 변조","성모·운모 구조와 한국어와 다른 발음(b/d/g, j/q/x, zh/ch/sh/r, e, ü)","SVO 어순과 시간·장소·전치사의 위치 — 2단계 변환법"]},"lecture2":{"title":"2강: 중국어 SVO 어순과 기능어(的·了·吗·在)·보어 원리","src":"chinese_lesson2.mp3","script":"안녕하세요. 중국어 HSK 체계적 입문, 두 번째 강의입니다. 오늘은 문장을 조립하는 두 도구, 어순과 기능어, 그리고 보어의 원리를 살펴봅니다.\n먼저 어순입니다. 중국어 문장의 뼈대는 주어, 동사, 목적어, 즉 SVO입니다. 我吃苹果. 나는 사과를 먹습니다. 여기에 시간과 장소는 주어 다음, 동사 앞에 옵니다. 我明天在学校学习. 나는 내일 학교에서 공부합니다. 꾸미는 말은 명사 앞에 옵니다. 红色的苹果, 빨간 사과. 부사는 동사 앞에, 전치사구도 동사 앞에 옵니다.\n다음은 기능어입니다. 형태가 변하지 않는 중국어에서는 기능어가 문법을 맡습니다. 的는 명사 앞에서 꾸며 주고, 我的书 내 책. 了는 과거형이 아니라 변화와 완료를 표시합니다. 天冷了. 날이 추워졌습니다. 吗는 문장 끝에 붙어 어순 그대로 의문문을 만듭니다. 你好吗? 잘 지내요? 在는 동사 앞에서 집에서, 또는 진행 중을 나타냅니다. 我在家吃饭. 집에서 밥을 먹습니다. 我在吃饭. 밥 먹는 중입니다.\n마지막은 보어입니다. 보어는 동사 뒤에와서 결과, 방향, 가능, 정도를 보충합니다. 吃完, 다 먹다. 看懂, 읽고 이해하다. 走出来, 걸어 나오다. 가능보어는 得와 不를 동사와 보어 사이에 끼웁니다. 看得见, 보인다. 听不懂, 알아듣지 못하다. 정도보어는 得로 이어 他说得很好, 그는 말을 잘합니다. 把자문은 목적어를 동사 앞으로 끌어옵니다. 我把书放在桌子上了. 책을 책상 위에 놓았습니다.\n정리하면, 어순은 주어, 시간, 장소, 동사, 목적어. 기능어는 的, 了, 吗, 在. 보어는 동사 뒤에 결과와 가능을 붙입니다. 다음 강의에서 만나요.","points":["SVO 어순과 시간·장소·부사·전치사구의 위치","기능어 的·了·吗·在 — 위치가 역할을 정한다","보어 원리: 결과(吃完)·방향(走出来)·가능(看得见/听不懂)·정도(说得很好)","把자문(我把书放在桌子上了)과 목적어를 동사 앞으로 끌어오는 원리"]}}</script>
 <script>
 (function(){
@@ -834,7 +1057,7 @@ function renderWords(){
       '</div>' +
       '<div class="word-ko">' + esc(w.ko) + '</div>' +
       '<p class="word-note">' + esc(w.note) + '</p>' +
-      '<div class="word-foot"><button type="button" class="miss-btn" aria-pressed="' + (isMissed(w.id) ? 'true' : 'false') + '" data-wid="' + w.id + '">헷갈려요</button></div>' +
+      '<div class="word-foot"><button type="button" class="write-btn" data-wword="' + w.id + '">✍️ 쓰기 연습</button><button type="button" class="miss-btn" aria-pressed="' + (isMissed(w.id) ? 'true' : 'false') + '" data-wid="' + w.id + '">헷갈려요</button></div>' +
     '</article>').join('') : '<p class="list-meta">이 급수의 단어가 아직 없습니다.</p>';
 }
 
@@ -1063,6 +1286,7 @@ function renderPhrases(){
       '<div class="ph-py">' + esc(p.py) + '</div>' +
       '<div class="ph-ko">' + esc(p.ko) + '</div>' +
       '<p class="ph-tip">팁 · ' + esc(p.tip) + '</p>' +
+      '<div class="phrase-foot"><button type="button" class="write-btn" data-pword="' + p.id + '">✍️ 쓰기 연습</button></div>' +
       '<button type="button" class="check-row ph-check" role="checkbox" aria-checked="' + (on(key) ? 'true' : 'false') + '" data-key="' + key + '">' +
         '<span class="cb" aria-hidden="true">' + ICON_CHECK + '</span>' +
         '<span class="check-txt">외웠어요</span>' +
@@ -1287,6 +1511,820 @@ document.addEventListener('click', e => {
   if (key.indexOf('hsk.phrase.') === 0) updatePhraseProgress();
 });
 
+/* ================= writing practice (tablet handwriting + stroke order) ================= */
+function createWritingPractice(cfg){
+  const W = {
+    open: false, mode: 'draw', seqId: cfg.defaultSeq, seq: [], idx: 0, group: null,
+    grid: 'tian', guide: 'soft', color: 'ink', width: 'normal', speed: 1,
+    strokes: [], cur: null, writer: null, data: null, token: 0, hwSize: 320, dpr: 1,
+    quiz: { total: 0, correct: 0, mistakes: 0, done: false, active: false, next: 0 }, animRun: 0,
+    ctx: null, groups: null, groupsById: null,
+    prefsKey: cfg.app + '.write.prefs'
+  };
+  const COLORS = { ink: '#16181D', navy: '#1D3F8F', red: '#C0281C' };
+  const WIDTHS = { thin: 0.008, normal: 0.0155, thick: 0.026 };
+  const GUIDE_ALPHA = { strong: 0.5, soft: 0.16, off: 0 };
+  const dataCache = {};
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+
+  /* ---------- prefs ---------- */
+  function loadPrefs(){
+    try {
+      const p = JSON.parse(store.get(W.prefsKey) || 'null');
+      if (!p) return;
+      if (p.grid === 'tian' || p.grid === 'mi' || p.grid === 'none') W.grid = p.grid;
+      if (p.guide && GUIDE_ALPHA[p.guide] !== undefined) W.guide = p.guide;
+      if (p.color && COLORS[p.color]) W.color = p.color;
+      if (p.width && WIDTHS[p.width]) W.width = p.width;
+      if (p.speed === 0.5 || p.speed === 1 || p.speed === 1.5) W.speed = p.speed;
+    } catch (e) {}
+  }
+  function savePrefs(){
+    try { store.set(W.prefsKey, JSON.stringify({ grid: W.grid, guide: W.guide, color: W.color, width: W.width, speed: W.speed })); } catch (e) {}
+  }
+
+  /* ---------- groups / sequence ---------- */
+  function ensureGroups(){
+    if (W.groups) return;
+    W.groups = cfg.buildGroups() || [];
+    W.groupsById = {};
+    W.groups.forEach(g => { W.groupsById[g.id] = g; });
+  }
+  function curItem(){ return W.seq[W.idx] || null; }
+  function curChar(){ const it = curItem(); return it ? it.ch : ''; }
+  function isDone(ch){ return store.get(cfg.doneKey(ch)) === '1'; }
+  function setDone(ch, val){ if (val) store.set(cfg.doneKey(ch), '1'); else store.del(cfg.doneKey(ch)); }
+
+  function renderGroups(){
+    const wrap = $('#wrGroups');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    W.groups.forEach(g => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wr-gchip';
+      b.dataset.wgroup = g.id;
+      b.setAttribute('aria-pressed', g.id === W.seqId ? 'true' : 'false');
+      b.textContent = g.label + ' ' + g.items.length;
+      wrap.appendChild(b);
+    });
+  }
+  function findChip(ch){
+    const wrap = $('#wrChips');
+    if (!wrap) return null;
+    for (let i = 0; i < wrap.children.length; i++) if (wrap.children[i].dataset.ch === ch) return wrap.children[i];
+    return null;
+  }
+  function renderChips(){
+    const wrap = $('#wrChips');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    W.seq.forEach((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wr-chip' + (isDone(it.ch) ? ' done' : '');
+      b.dataset.ch = it.ch;
+      b.dataset.idx = String(i);
+      b.setAttribute('lang', cfg.lang);
+      b.setAttribute('aria-label', it.ch + ' 글자 선택');
+      b.setAttribute('aria-pressed', i === W.idx ? 'true' : 'false');
+      b.textContent = it.ch;
+      wrap.appendChild(b);
+    });
+    refreshPickCap();
+  }
+  function refreshPickCap(){
+    const doneN = W.seq.filter(it => isDone(it.ch)).length;
+    const cap = $('#wrPickCap');
+    if (cap) cap.textContent = '완료 ' + doneN + ' / ' + W.seq.length + '자';
+    const chip = findChip(curChar());
+    if (chip) chip.classList.toggle('done', isDone(curChar()));
+  }
+  function markActiveChip(){
+    const wrap = $('#wrChips');
+    if (!wrap) return;
+    for (let i = 0; i < wrap.children.length; i++) {
+      const on = i === W.idx;
+      wrap.children[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    const act = wrap.children[W.idx];
+    if (act && act.getBoundingClientRect) {
+      const wr = wrap.getBoundingClientRect(), ar = act.getBoundingClientRect();
+      if (ar.top < wr.top || ar.bottom > wr.bottom) {
+        wrap.scrollTop += (ar.top - wr.top) - (wr.height - ar.height) / 2;
+      }
+    }
+  }
+  function setSeq(seqId, ch, opts){
+    ensureGroups();
+    opts = opts || {};
+    let g = W.groupsById[seqId] || W.groups[0];
+    if (ch && !g.items.some(it => it.ch === ch)) {
+      const alt = W.groups.find(x => x.id !== '__custom' && x.items.some(it => it.ch === ch));
+      if (alt) g = alt;
+    }
+    W.seqId = g.id; W.group = g; W.seq = g.items;
+    let idx = ch ? g.items.findIndex(it => it.ch === ch) : 0;
+    if (idx < 0) idx = 0;
+    W.idx = idx;
+    renderGroups();
+    renderChips();
+    loadChar(opts);
+  }
+  function useCustomChar(ch, word){
+    ensureGroups();
+    let cg = W.groupsById['__custom'];
+    if (!cg) {
+      cg = { id: '__custom', label: '직접 입력', items: [] };
+      W.groups.push(cg); W.groupsById['__custom'] = cg;
+    }
+    cg.items = [{ ch: ch, custom: true, word: word ? word.hz : undefined, py: word ? word.py : undefined, ko: word ? word.ko : undefined }];
+    setSeq('__custom', ch);
+  }
+  function goChar(ch){
+    if (!ch) return;
+    ensureGroups();
+    const i = W.seq.findIndex(it => it.ch === ch);
+    if (i >= 0) { W.idx = i; loadChar(); return; }
+    for (let gi = 0; gi < W.groups.length; gi++) {
+      const g = W.groups[gi];
+      if (g.id === '__custom') continue;
+      const j = g.items.findIndex(it => it.ch === ch);
+      if (j >= 0) { setSeq(g.id, ch); return; }
+    }
+    useCustomChar(ch);
+  }
+  function step(delta){
+    if (W.seq.length < 2) return;
+    W.idx = (W.idx + delta + W.seq.length) % W.seq.length;
+    loadChar();
+  }
+
+  /* ---------- header / chips / word chips ---------- */
+  function renderWordChips(){
+    const box = $('#wrWordChips');
+    if (!box) return;
+    if (!W.ctx || !W.ctx.hz) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    const chars = String(W.ctx.hz).split('').filter(c => /[\u4e00-\u9fff]/.test(c));
+    const lab = (W.group && W.group.id === 'phrases') ? '문장 글자' : '단어 글자';
+    let h = '<span class="wr-wlab">' + lab + '</span>';
+    chars.forEach(c => {
+      h += '<button type="button" class="wr-wchip" lang="' + cfg.lang + '" data-wch="' + esc(c) + '" aria-pressed="' + (c === curChar() ? 'true' : 'false') + '">' + esc(c) + '</button>';
+    });
+    h += '<span class="wr-wordinfo">' + esc(W.ctx.hz) + (W.ctx.py ? ' · ' + esc(W.ctx.py) : '') + (W.ctx.ko ? ' · ' + esc(W.ctx.ko) : '') + '</span>';
+    box.innerHTML = h;
+  }
+  function paintWordChips(){
+    const box = $('#wrWordChips');
+    if (!box || box.hidden) return;
+    Array.from(box.querySelectorAll('.wr-wchip')).forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.wch === curChar() ? 'true' : 'false');
+    });
+  }
+  function updateDoneUI(){
+    const btn = $('#wrDoneBtn');
+    if (!btn) return;
+    const d = isDone(curChar());
+    btn.setAttribute('aria-pressed', d ? 'true' : 'false');
+    btn.textContent = d ? '✓ 연습 완료됨' : '연습 완료 ✓';
+  }
+  function toggleDone(){
+    const ch = curChar();
+    if (!ch) return;
+    setDone(ch, !isDone(ch));
+    updateDoneUI();
+    refreshPickCap();
+  }
+
+  /* ---------- free-draw canvas ---------- */
+  function fitCanvas(){
+    const pad = $('#wrPad');
+    if (!pad) return;
+    const rect = pad.getBoundingClientRect();
+    const cssSize = Math.round(rect.width || 0);
+    if (cssSize < 40) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const px = Math.round(cssSize * dpr);
+    const cv = $('#wrCv'), gv = $('#wrGridCv');
+    if (cv.width !== px || cv.height !== px) { cv.width = px; cv.height = px; }
+    if (gv.width !== px || gv.height !== px) { gv.width = px; gv.height = px; }
+    W.dpr = dpr; W.size = cssSize;
+    const guide = $('#wrGuide');
+    if (guide) {
+      guide.style.fontSize = Math.round(cssSize * 0.72) + 'px';
+      guide.style.opacity = String(GUIDE_ALPHA[W.guide]);
+    }
+    drawGrid();
+    renderStrokes();
+  }
+  function drawGrid(){
+    const gv = $('#wrGridCv');
+    if (!gv) return;
+    const c = gv.getContext('2d');
+    const S = gv.width;
+    if (!S) return;
+    c.clearRect(0, 0, S, S);
+    if (W.grid === 'none') return;
+    const k = S / 360;
+    const inset = Math.max(1.5, 2 * k);
+    c.lineWidth = Math.max(1.2, 1.5 * k);
+    c.strokeStyle = '#d9dde4';
+    c.strokeRect(inset, inset, S - inset * 2, S - inset * 2);
+    c.lineWidth = Math.max(1, 1.2 * k);
+    c.strokeStyle = '#d4d8e0';
+    c.setLineDash([Math.max(4, 7 * k), Math.max(4, 6 * k)]);
+    c.beginPath();
+    c.moveTo(S / 2, inset); c.lineTo(S / 2, S - inset);
+    c.moveTo(inset, S / 2); c.lineTo(S - inset, S / 2);
+    if (W.grid === 'mi') {
+      c.moveTo(inset, inset); c.lineTo(S - inset, S - inset);
+      c.moveTo(S - inset, inset); c.lineTo(inset, S - inset);
+    }
+    c.stroke();
+    c.setLineDash([]);
+  }
+  function drawStroke(c, s){
+    const pts = s.pts;
+    if (!pts || !pts.length) return;
+    const Wpx = c.canvas.width, Hpx = c.canvas.height;
+    const base = Wpx * s.widthScale;
+    c.strokeStyle = s.color; c.fillStyle = s.color;
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    const P = [];
+    for (let i = 0; i < pts.length; i++) P.push({ x: pts[i].x * Wpx, y: pts[i].y * Hpx, w: pts[i].w });
+    if (P.length === 1) {
+      c.beginPath();
+      c.arc(P[0].x, P[0].y, Math.max(0.8, base * P[0].w / 2), 0, Math.PI * 2);
+      c.fill();
+      return;
+    }
+    for (let i = 0; i < P.length - 1; i++) {
+      const a = P[i], b = P[i + 1];
+      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      c.beginPath();
+      if (i === 0) c.moveTo(a.x, a.y);
+      else {
+        const pm = { x: (P[i - 1].x + a.x) / 2, y: (P[i - 1].y + a.y) / 2 };
+        c.moveTo(pm.x, pm.y);
+      }
+      c.quadraticCurveTo(a.x, a.y, mid.x, mid.y);
+      c.lineWidth = Math.max(1, base * ((a.w + b.w) / 2));
+      c.stroke();
+    }
+    const last = P[P.length - 1], prev = P[P.length - 2];
+    const pm = { x: (prev.x + last.x) / 2, y: (prev.y + last.y) / 2 };
+    c.beginPath();
+    c.moveTo(pm.x, pm.y);
+    c.lineTo(last.x, last.y);
+    c.lineWidth = Math.max(1, base * last.w);
+    c.stroke();
+  }
+  function renderStrokes(){
+    const cv = $('#wrCv');
+    if (!cv) return;
+    const c = cv.getContext('2d');
+    c.clearRect(0, 0, cv.width, cv.height);
+    for (let i = 0; i < W.strokes.length; i++) drawStroke(c, W.strokes[i]);
+    if (W.cur) drawStroke(c, W.cur);
+  }
+  function updateUndo(){
+    const none = W.strokes.length === 0;
+    const u = $('#wrUndo'), cl = $('#wrClear');
+    if (u) u.disabled = none;
+    if (cl) cl.disabled = none;
+  }
+  function evPoints(e){
+    if (e.getCoalescedEvents) {
+      try { const list = e.getCoalescedEvents(); if (list && list.length) return list; } catch (err) {}
+    }
+    return [e];
+  }
+  function addPoints(e){
+    const cv = $('#wrCv');
+    const rect = cv.getBoundingClientRect();
+    if (!rect.width) return;
+    const now = performance.now();
+    const evs = evPoints(e);
+    for (let i = 0; i < evs.length; i++) {
+      const ev = evs[i];
+      const x = clamp01((ev.clientX - rect.left) / rect.width);
+      const y = clamp01((ev.clientY - rect.top) / rect.height);
+      const px = x * W.size, py = y * W.size;
+      let w = 1;
+      if (W.cur.pen && typeof ev.pressure === 'number' && ev.pressure > 0) {
+        w = 0.55 + ev.pressure * 0.75;
+      } else {
+        const dt = Math.max(1, now - W.cur.lastT);
+        const dist = Math.hypot(px - W.cur.lastX, py - W.cur.lastY);
+        const v = dist / dt;
+        w = clamp(1.12 - v * 0.16, 0.7, 1.12);
+      }
+      if (W.cur.pts.length) {
+        const prevW = W.cur.pts[W.cur.pts.length - 1].w;
+        w = prevW * 0.6 + w * 0.4;
+      }
+      W.cur.pts.push({ x: x, y: y, w: w });
+      W.cur.lastT = now; W.cur.lastX = px; W.cur.lastY = py;
+    }
+    renderStrokes();
+  }
+  function onDown(e){
+    if (W.mode !== 'draw') return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (W.cur) return;
+    e.preventDefault();
+    try { $('#wrCv').setPointerCapture(e.pointerId); } catch (err) {}
+    W.cur = {
+      pointerId: e.pointerId, color: COLORS[W.color], widthScale: WIDTHS[W.width],
+      pts: [], lastT: performance.now(), lastX: 0, lastY: 0, pen: e.pointerType === 'pen'
+    };
+    addPoints(e);
+  }
+  function onMove(e){
+    if (!W.cur || e.pointerId !== W.cur.pointerId) return;
+    e.preventDefault();
+    addPoints(e);
+  }
+  function onUp(e){
+    if (!W.cur || (e.pointerId !== undefined && e.pointerId !== W.cur.pointerId)) return;
+    try { $('#wrCv').releasePointerCapture(e.pointerId); } catch (err) {}
+    if (W.cur.pts.length) W.strokes.push(W.cur);
+    W.cur = null;
+    renderStrokes();
+    updateUndo();
+  }
+  function undoStroke(){
+    if (!W.strokes.length) return;
+    W.strokes.pop();
+    renderStrokes();
+    updateUndo();
+  }
+  function clearPad(){
+    W.strokes = [];
+    W.cur = null;
+    renderStrokes();
+    updateUndo();
+  }
+
+  /* ---------- HanziWriter: stroke animation + quiz ---------- */
+  function killWriter(){
+    W.animRun++;
+    if (W.writer) { try { W.writer.cancelQuiz(); } catch (e) {} }
+    W.writer = null;
+    const t = $('#wrHwTarget');
+    if (t) t.innerHTML = '';
+    W.quiz = { total: 0, correct: 0, mistakes: 0, done: false, active: false, next: 0 };
+  }
+  function hwMsg(text){
+    const m = $('#wrHwMsg');
+    if (!m) return;
+    if (text) { m.hidden = false; m.textContent = text; } else { m.hidden = true; m.textContent = ''; }
+  }
+  let availPromise = null;
+  function loadAvailable(){
+    if (!cfg.availablePath) return Promise.resolve(null);
+    if (!availPromise) {
+      availPromise = fetch(cfg.availablePath)
+        .then(r => (r && r.ok) ? r.json() : null)
+        .catch(() => null);
+    }
+    return availPromise;
+  }
+  function fetchData(ch){
+    if (Object.prototype.hasOwnProperty.call(dataCache, ch)) return Promise.resolve(dataCache[ch]);
+    return loadAvailable().then(avail => {
+      if (Array.isArray(avail) && avail.indexOf(ch) < 0) { dataCache[ch] = null; return null; }
+      return fetch(cfg.strokePath(ch))
+        .then(r => (r && r.ok) ? r.json() : null)
+        .catch(() => null)
+        .then(d => { dataCache[ch] = d; return d; });
+    });
+  }
+  function setupHw(mode){
+    const ch = curChar();
+    if (!ch) return;
+    const token = ++W.token;
+    killWriter();
+    W.data = null;
+    hwMsg(mode === 'stroke' ? '획순 데이터를 불러오는 중…' : '획순 테스트를 준비하는 중…');
+    if (typeof window.HanziWriter === 'undefined') {
+      hwMsg('획순 라이브러리를 불러오지 못했어요. 자유 연습에서 직접 써 보세요.');
+      return;
+    }
+    fetchData(ch).then(data => {
+      if (token !== W.token || W.mode !== mode) return;
+      if (!data || !data.strokes || !data.strokes.length) {
+        hwMsg('‘' + ch + '’ 글자의 획순 데이터가 없어요. 자유 연습에서 직접 따라 써 보세요.');
+        return;
+      }
+      W.data = data;
+      hwMsg('');
+      const target = $('#wrHwTarget');
+      const box = $('#wrHw');
+      const avail = box && box.clientWidth ? box.clientWidth : 340;
+      const size = Math.max(240, Math.min(360, Math.floor(avail - 4)));
+      W.hwSize = size;
+      let writer;
+      try {
+        writer = window.HanziWriter.create(target, ch, {
+          width: size, height: size,
+          padding: Math.round(size * 0.05),
+          showOutline: true,
+          showCharacter: mode === 'stroke',
+          strokeColor: '#16181D',
+          outlineColor: '#D2D6DD',
+          radicalColor: '#1D3F8F',
+          drawingColor: '#1B7A3D',
+          drawingWidth: Math.max(6, Math.round(size / 46)),
+          highlightColor: '#D98E04',
+          highlightCompleteColor: '#1B7A3D',
+          strokeAnimationSpeed: W.speed,
+          delayBetweenStrokes: Math.max(50, Math.round(220 / W.speed)),
+          charDataLoader: function(char, onLoad, onError){ onLoad(data); }
+        });
+      } catch (err) {
+        hwMsg('획순 화면을 만들지 못했어요. 자유 연습을 이용해 주세요.');
+        return;
+      }
+      W.writer = writer;
+      if (mode === 'stroke') startStrokeView();
+      else startQuiz();
+    });
+  }
+  function setHwStat(html){
+    const el = $('#wrHwStat');
+    if (el) el.innerHTML = html;
+  }
+  function startStrokeView(){
+    const n = (W.data && W.data.strokes) ? W.data.strokes.length : 0;
+    setHwStat('총 <b>' + n + '</b>획 · 속도 <b>' + W.speed + 'x</b>');
+    playStrokeAnim();
+  }
+  function playStrokeAnim(){
+    if (!W.writer || W.mode !== 'stroke' || !W.data) return;
+    const n = W.data.strokes.length;
+    const run = ++W.animRun;
+    setHwStat('재생 중… 총 <b>' + n + '</b>획 · 속도 <b>' + W.speed + 'x</b>');
+    try {
+      W.writer.animateCharacter({
+        strokeAnimationSpeed: W.speed,
+        delayBetweenStrokes: Math.max(50, Math.round(220 / W.speed)),
+        onComplete: function(){
+          if (W.mode === 'stroke' && W.animRun === run) setHwStat('재생 완료 ✓ 총 <b>' + n + '</b>획 · 속도 <b>' + W.speed + 'x</b> — ▶ 다시 보기');
+        }
+      });
+    } catch (e) {}
+  }
+  function updateQuizStat(msg){
+    const el = $('#wrQuizStat');
+    if (!el) return;
+    const q = W.quiz;
+    const attempts = q.correct + q.mistakes;
+    const acc = attempts ? Math.round(q.correct / attempts * 100) : null;
+    el.innerHTML =
+      '<span>획 <b>' + q.correct + '</b> / ' + q.total + '</span>' +
+      '<span>틀린 횟수 <b>' + q.mistakes + '</b></span>' +
+      '<span>정확도 <b>' + (acc === null ? '—' : acc + '%') + '</b></span>' +
+      (msg ? '<span class="wr-msg">' + esc(msg) + '</span>' : '');
+  }
+  function beginQuiz(){
+    if (!W.writer || !W.data) return;
+    W.quiz = { total: W.data.strokes.length, correct: 0, mistakes: 0, done: false, active: true, next: 0 };
+    updateQuizStat('첫 획부터 순서대로 그어 보세요. 틀리면 힌트가 나와요.');
+    W.writer.quiz({
+      showHintAfterMisses: 1,
+      highlightOnComplete: true,
+      highlightCompleteColor: '#1B7A3D',
+      leniency: 1.2,
+      onCorrectStroke: function(strokeData){
+        const remaining = (strokeData && typeof strokeData.strokesRemaining === 'number') ? strokeData.strokesRemaining : 0;
+        W.quiz.correct = W.quiz.total - remaining;
+        W.quiz.next = W.quiz.total - remaining;
+        updateQuizStat();
+      },
+      onMistake: function(){
+        W.quiz.mistakes += 1;
+        updateQuizStat('틀렸어요 — 힌트를 보고 다시 그어 보세요.');
+      },
+      onComplete: function(summary){
+        W.quiz.done = true; W.quiz.active = false;
+        W.quiz.correct = W.quiz.total;
+        if (summary && typeof summary.totalMistakes === 'number') W.quiz.mistakes = summary.totalMistakes;
+        updateQuizStat('🎉 획순 완성! 틀린 횟수 ' + W.quiz.mistakes + '회');
+        setDone(curChar(), true);
+        updateDoneUI();
+        refreshPickCap();
+      }
+    });
+  }
+  function startQuiz(){ beginQuiz(); }
+  function quizHint(){
+    if (!W.writer || !W.quiz.active) return;
+    const n = W.quiz.next;
+    try { W.writer.highlightStroke(n); } catch (e) {}
+    updateQuizStat('힌트: ' + (n + 1) + '번째 획을 강조했어요.');
+  }
+  function restartQuiz(){
+    if (W.mode !== 'quiz') return;
+    if (!W.writer) { setupHw('quiz'); return; }
+    try { W.writer.cancelQuiz(); } catch (e) {}
+    beginQuiz();
+  }
+
+  /* ---------- mode / char loading / open-close ---------- */
+  function syncModeUI(){
+    Array.from(document.querySelectorAll('#wrModes button')).forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.wmode === W.mode ? 'true' : 'false');
+    });
+    const pad = $('#wrPad'), hw = $('#wrHw');
+    if (pad) pad.hidden = W.mode !== 'draw';
+    if (hw) hw.hidden = W.mode === 'draw';
+    const dc = $('#wrDrawCtrls'), sc = $('#wrStrokeCtrls'), qc = $('#wrQuizCtrls');
+    if (dc) dc.hidden = W.mode !== 'draw';
+    if (sc) sc.hidden = W.mode !== 'stroke';
+    if (qc) qc.hidden = W.mode !== 'quiz';
+  }
+  function setMode(mode){
+    if (mode !== 'draw' && mode !== 'stroke' && mode !== 'quiz') mode = 'draw';
+    W.mode = mode;
+    syncModeUI();
+    if (mode === 'draw') {
+      W.token++;
+      killWriter();
+      hwMsg('');
+      requestAnimationFrame(fitCanvas);
+    } else {
+      setupHw(mode);
+    }
+  }
+  function loadChar(opts){
+    opts = opts || {};
+    const it = curItem();
+    if (!it) return;
+    const ch = it.ch;
+    W.token++;
+    killWriter();
+    W.data = null;
+    W.strokes = []; W.cur = null;
+    W.ctx = null;
+    if (opts.word) W.ctx = opts.word;
+    else if (it.word) W.ctx = { hz: it.word, py: it.py, ko: it.ko };
+
+    const info = cfg.describe(it, W.group);
+    const cat = $('#wrCat'); if (cat) cat.textContent = info.cat || '';
+    const title = $('#wrTitle');
+    if (title) { title.textContent = ch; title.setAttribute('lang', cfg.lang); }
+    const sub = $('#wrSub'); if (sub) sub.textContent = info.sub || '';
+    const tip = $('#wrTip');
+    if (tip) { tip.textContent = info.tip || ''; tip.hidden = !info.tip; }
+    const guide = $('#wrGuide');
+    if (guide) { guide.textContent = ch; guide.setAttribute('lang', cfg.lang); }
+    const pos = $('#wrPos');
+    if (pos) pos.textContent = (W.idx + 1) + ' / ' + W.seq.length;
+    const prev = $('#wrPrev'), next = $('#wrNext');
+    if (prev) prev.disabled = W.seq.length < 2;
+    if (next) next.disabled = W.seq.length < 2;
+
+    renderWordChips();
+    markActiveChip();
+    updateDoneUI();
+    updateUndo();
+
+    syncModeUI();
+    fitCanvas();
+    if (W.mode !== 'draw') setupHw(W.mode);
+  }
+  function open(opts){
+    opts = opts || {};
+    ensureGroups();
+    $('#wrWrap').hidden = false;
+    W.open = true;
+    document.body.classList.add('wr-lock');
+
+    let seqId = opts.seqId || W.seqId || cfg.defaultSeq;
+    let g = W.groupsById[seqId] || W.groups[0];
+    let ch = opts.ch || null;
+    if (!ch) ch = null;
+    if (ch && !g.items.some(it => it.ch === ch)) {
+      const alt = W.groups.find(x => x.id !== '__custom' && x.items.some(it => it.ch === ch));
+      if (alt) g = alt; else g = null;
+    }
+    if (!g && ch) {
+      useCustomChar(ch, opts.word || null);
+      g = W.groupsById['__custom'];
+      seqId = '__custom';
+    }
+    if (!g) { g = W.groups[0]; }
+    if (opts.mode) W.mode = opts.mode;
+    setSeq(seqId, ch, { word: opts.word || null });
+    requestAnimationFrame(function(){ if (W.open && W.mode === 'draw') fitCanvas(); });
+    try { $('#wrClose').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function close(){
+    W.open = false;
+    const wrap = $('#wrWrap');
+    if (wrap) wrap.hidden = true;
+    document.body.classList.remove('wr-lock');
+    W.token++;
+    killWriter();
+    hwMsg('');
+    W.strokes = []; W.cur = null;
+  }
+
+  /* ---------- controls binding ---------- */
+  function syncPrefsUI(){
+    Array.from(document.querySelectorAll('#wrGridSel button')).forEach(b => b.setAttribute('aria-pressed', b.dataset.grid === W.grid ? 'true' : 'false'));
+    Array.from(document.querySelectorAll('#wrGuideSel button')).forEach(b => b.setAttribute('aria-pressed', b.dataset.guide === W.guide ? 'true' : 'false'));
+    Array.from(document.querySelectorAll('#wrColorSel button')).forEach(b => b.setAttribute('aria-pressed', b.dataset.color === W.color ? 'true' : 'false'));
+    Array.from(document.querySelectorAll('#wrWidthSel button')).forEach(b => b.setAttribute('aria-pressed', b.dataset.width === W.width ? 'true' : 'false'));
+    Array.from(document.querySelectorAll('#wrSpeedSel button')).forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.speed) === W.speed ? 'true' : 'false'));
+  }
+  function bindPill(id, dataKey, onPick){
+    const box = $('#' + id);
+    if (!box) return;
+    box.addEventListener('click', function(e){
+      const b = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (!b || b.disabled) return;
+      const v = b.dataset[dataKey];
+      if (!v) return;
+      onPick(v);
+      syncPrefsUI();
+      savePrefs();
+    });
+  }
+  function init(){
+    loadPrefs();
+    ensureGroups();
+
+    const closeBtn = $('#wrClose'); if (closeBtn) closeBtn.addEventListener('click', close);
+    const back = $('#wrBackdrop'); if (back) back.addEventListener('click', close);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && W.open) close(); });
+
+    const modes = $('#wrModes');
+    if (modes) modes.addEventListener('click', function(e){
+      const b = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (b && b.dataset.wmode) setMode(b.dataset.wmode);
+    });
+    const prev = $('#wrPrev'); if (prev) prev.addEventListener('click', () => step(-1));
+    const next = $('#wrNext'); if (next) next.addEventListener('click', () => step(1));
+
+    bindPill('wrGridSel', 'grid', v => { W.grid = v; drawGrid(); });
+    bindPill('wrGuideSel', 'guide', v => {
+      W.guide = v;
+      const guide = $('#wrGuide');
+      if (guide) guide.style.opacity = String(GUIDE_ALPHA[W.guide]);
+    });
+    bindPill('wrColorSel', 'color', v => { W.color = v; });
+    bindPill('wrWidthSel', 'width', v => { W.width = v; });
+    bindPill('wrSpeedSel', 'speed', v => {
+      W.speed = Number(v) || 1;
+      if (W.mode === 'stroke') playStrokeAnim();
+    });
+
+    const undo = $('#wrUndo'); if (undo) undo.addEventListener('click', undoStroke);
+    const clr = $('#wrClear'); if (clr) clr.addEventListener('click', clearPad);
+    const done = $('#wrDoneBtn'); if (done) done.addEventListener('click', toggleDone);
+
+    const play = $('#wrPlay'); if (play) play.addEventListener('click', playStrokeAnim);
+    const qb = $('#wrQuizBtn'); if (qb) qb.addEventListener('click', () => setMode('quiz'));
+    const qh = $('#wrQuizHint'); if (qh) qh.addEventListener('click', quizHint);
+    const qr = $('#wrQuizRestart'); if (qr) qr.addEventListener('click', restartQuiz);
+    const qback = $('#wrQuizBack'); if (qback) qback.addEventListener('click', () => setMode('stroke'));
+
+    const groups = $('#wrGroups');
+    if (groups) groups.addEventListener('click', function(e){
+      const b = e.target && e.target.closest ? e.target.closest('.wr-gchip') : null;
+      if (!b) return;
+      const g = W.groupsById[b.dataset.wgroup];
+      if (!g) return;
+      let ch = curChar();
+      if (!g.items.some(it => it.ch === ch)) ch = null;
+      setSeq(g.id, ch);
+    });
+    const chips = $('#wrChips');
+    if (chips) chips.addEventListener('click', function(e){
+      const b = e.target && e.target.closest ? e.target.closest('.wr-chip') : null;
+      if (!b) return;
+      const i = Number(b.dataset.idx);
+      if (!isFinite(i) || i < 0 || i >= W.seq.length) return;
+      W.idx = i;
+      loadChar();
+    });
+    const wchips = $('#wrWordChips');
+    if (wchips) wchips.addEventListener('click', function(e){
+      const b = e.target && e.target.closest ? e.target.closest('.wr-wchip') : null;
+      if (b && b.dataset.wch) goChar(b.dataset.wch);
+    });
+
+    const typeGo = function(){
+      const inp = $('#wrType');
+      if (!inp) return;
+      const v = String(inp.value || '').trim();
+      if (!v) return;
+      const ch = Array.from(v)[0];
+      inp.value = '';
+      goChar(ch);
+    };
+    const tgo = $('#wrTypeGo'); if (tgo) tgo.addEventListener('click', typeGo);
+    const tin = $('#wrType'); if (tin) tin.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); typeGo(); } });
+
+    const cv = $('#wrCv');
+    if (cv) {
+      cv.addEventListener('pointerdown', onDown);
+      cv.addEventListener('pointermove', onMove);
+      cv.addEventListener('pointerup', onUp);
+      cv.addEventListener('pointercancel', onUp);
+      cv.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    }
+    let rt = null;
+    window.addEventListener('resize', function(){
+      clearTimeout(rt);
+      rt = setTimeout(function(){ if (W.open && W.mode === 'draw') fitCanvas(); }, 120);
+    });
+
+    syncPrefsUI();
+    syncModeUI();
+    updateUndo();
+  }
+
+  return {
+    init: init,
+    open: open,
+    close: close,
+    isOpen: function(){ return W.open; },
+    state: function(){ return W; }
+  };
+}
+
+/* ---------- writing practice (한자 쓰기 연습장) ---------- */
+const WRITING = createWritingPractice({
+  app: 'zh',
+  lang: 'zh-Hans',
+  defaultSeq: 'words',
+  strokePath: function(ch){ return 'strokes/' + encodeURIComponent(ch) + '.json'; },
+  availablePath: 'strokes/available.json',
+  doneKey: function(ch){ return 'hsk.write.done.' + ch; },
+  buildGroups: function(){
+    const cjkRe = /[\u4e00-\u9fff]/;
+    const pick = s => String(s == null ? '' : s).split('').filter(c => cjkRe.test(c));
+    function uniq(list, meta){
+      const seen = {}, out = [];
+      list.forEach(w => {
+        pick(w.hz).forEach(c => {
+          if (seen[c]) return;
+          seen[c] = 1;
+          out.push(Object.assign({ ch: c }, meta(w)));
+        });
+      });
+      return out;
+    }
+    const wordMeta = w => ({ lv: w.lv, word: w.hz, py: w.py, ko: w.ko, note: w.note });
+    const groups = [{ id: 'words', label: '어휘 한자', items: uniq(DATA.words, wordMeta) }];
+    ['HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6'].forEach(lv => {
+      groups.push({ id: lv, label: lv.replace('HSK', 'HSK '), items: uniq(DATA.words.filter(w => w.lv === lv), wordMeta) });
+    });
+    groups.push({ id: 'phrases', label: '회화 문장', items: uniq(DATA.phrases, p => ({ lv: '회화', word: p.hz, py: p.py, ko: p.ko, note: p.tip })) });
+    return groups;
+  },
+  describe: function(item, group){
+    if (item.custom) return { cat: '직접 입력', sub: '', tip: '번들에 획순 데이터가 없는 글자는 자유 연습으로 그려 보세요.' };
+    const w = item.word || '';
+    const sub = w ? (w + ' · ' + (item.py || '') + ' · ' + (item.ko || '')) : '';
+    return { cat: (group.id === 'phrases' ? '회화 문장' : (item.lv + ' · 어휘 한자')), sub: sub, tip: item.note || '' };
+  }
+});
+WRITING.init();
+
+/* writing-practice entry points (word cards · phrase cards · general button) */
+(function(){
+  function firstHanzi(s){
+    const arr = Array.from(String(s == null ? '' : s));
+    for (let i = 0; i < arr.length; i++) if (/[\u4e00-\u9fff]/.test(arr[i])) return arr[i];
+    return arr[0] || '';
+  }
+  function seqForFilter(){ return (lvFilter !== 'ALL' && lvFilter !== 'MISS') ? lvFilter : 'words'; }
+  const wg = $('#wordGrid');
+  if (wg) wg.addEventListener('click', function(e){
+    const b = e.target && e.target.closest ? e.target.closest('.write-btn') : null;
+    if (!b || !b.dataset.wword) return;
+    const w = DATA.words.find(x => x.id === b.dataset.wword);
+    if (!w) return;
+    WRITING.open({ seqId: seqForFilter(), ch: firstHanzi(w.hz), word: { hz: w.hz, py: w.py, ko: w.ko } });
+  });
+  const pg = $('#phraseGrid');
+  if (pg) pg.addEventListener('click', function(e){
+    const b = e.target && e.target.closest ? e.target.closest('.write-btn') : null;
+    if (!b || !b.dataset.pword) return;
+    const p = DATA.phrases.find(x => x.id === b.dataset.pword);
+    if (!p) return;
+    WRITING.open({ seqId: 'phrases', ch: firstHanzi(p.hz), word: { hz: p.hz, py: p.py, ko: p.ko } });
+  });
+  const ab = $('#writeAllBtn');
+  if (ab) ab.addEventListener('click', function(){ WRITING.open({ seqId: seqForFilter() }); });
+})();
+
 /* ---------- boot (read-only: never writes defaults to storage) ---------- */
 renderRoadmap();
 renderBasics();
@@ -1305,5 +2343,6 @@ setTab(sess.get(TAB_KEY) || 'roadmap', false);
 </script>
 
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});});}</script>
+<script src="../shared/study-enhancer.js"></script>
 </body>
 </html>

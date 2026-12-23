@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>튀르키예어 품사별 단어장 부록 · 여행·일상 필수</title>
+<meta name="theme-color" content="#8E1219">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --ground:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6;
+  --text:#111214; --quiet:#6B7078; --faint:#9AA0A8;
+  --key:#000000; --on-key:#FFFFFF;
+  --accent:#8E1219; --on-accent:#FFFFFF;
+  --accent-soft:rgba(142,18,25,.10);
+  --ok:#1B7A3D; --ok-bg:rgba(27,122,61,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
+    --key:#F4F5F7; --on-key:#111214;
+    --accent:#F49393; --on-accent:#15171A;
+    --accent-soft:rgba(244,147,147,.16);
+    --ok:#7FD99A; --ok-bg:rgba(127,217,154,.16);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, "Noto Sans KR", "Noto Sans JP", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent; font-variant-numeric:tabular-nums;
+}
+button{font-family:inherit; color:inherit}
+a{color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px}
+
+.top{max-width:1000px; margin:0 auto; padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 0 14px}
+.back, .pdf-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; border-radius:12px; text-decoration:none; font-weight:800; font-size:14px; padding:0 14px; white-space:nowrap}
+.back{background:var(--fill); color:var(--text)}
+.pdf-btn{background:var(--accent); color:var(--on-accent)}
+.pdf-btn svg{width:16px; height:16px}
+.hero{padding:4px 4px 14px}
+.kicker{margin:0 0 4px; font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--accent)}
+.hero h1{margin:0; font-size:26px; line-height:1.2; letter-spacing:-.02em; text-wrap:balance}
+.sub{margin:8px 0 0; color:var(--quiet); font-size:13.5px; line-height:1.6; max-width:780px}
+.stats{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.stat{background:var(--card); border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:700; color:var(--quiet)}
+.stat b{color:var(--accent); font-weight:800}
+
+main{max-width:1000px; margin:0 auto; padding:0 16px calc(80px + env(safe-area-inset-bottom))}
+.controls{background:var(--card); border-radius:20px; padding:14px 14px 12px; margin-bottom:12px}
+.search-wrap{position:relative}
+.search-ico{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--faint); pointer-events:none}
+#search{width:100%; min-height:48px; border:0; border-radius:14px; background:var(--fill); font:inherit; font-size:15px; font-weight:600; color:var(--text); padding:0 46px 0 42px; outline:none}
+#search::placeholder{color:var(--faint); font-weight:600}
+#search:focus{box-shadow:0 0 0 2px var(--accent)}
+.clear{position:absolute; right:7px; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; border:0; background:var(--fill); color:var(--quiet); font-size:18px; line-height:1; cursor:pointer}
+.tools-row{display:flex; align-items:center; justify-content:space-between; gap:10px 14px; flex-wrap:wrap; margin-top:12px}
+.switch{display:inline-flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; font-size:13.5px; font-weight:700}
+.switch input{appearance:none; -webkit-appearance:none; width:44px; height:26px; border-radius:999px; background:var(--fill); box-shadow:inset 0 0 0 1px rgba(127,127,127,.28); position:relative; cursor:pointer; transition:background .15s; margin:0; flex:none}
+.switch input::after{content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .15s}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{transform:translateX(18px)}
+.progress-mini{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--quiet)}
+.bar{width:92px; height:8px; border-radius:999px; background:var(--fill); overflow:hidden; display:inline-block}
+.bar i{display:block; height:100%; width:0; background:var(--accent); transition:width .2s}
+.tiny-note{margin:2px 2px 0; font-size:12px; color:var(--faint); line-height:1.45}
+.filter-group{margin-top:12px}
+.filter-label{margin:0 2px 6px; font-size:12px; font-weight:800; color:var(--faint)}
+.chips{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 6px; margin:0 -2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none; border:0; border-radius:999px; min-height:40px; padding:0 14px; background:var(--fill); color:var(--text); font-size:13px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
+.chip .n{font-weight:800; font-size:11.5px; color:var(--quiet); background:rgba(127,127,127,.14); padding:1px 7px; border-radius:999px}
+.chip[aria-pressed="true"]{background:var(--accent); color:var(--on-accent)}
+.chip[aria-pressed="true"] .n{color:var(--on-accent); background:rgba(255,255,255,.24)}
+
+.list-head{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:4px 4px 8px; font-size:13px; font-weight:700; color:var(--quiet)}
+.link-btn{border:0; background:none; color:var(--accent); font-size:13px; font-weight:800; cursor:pointer; min-height:36px; padding:0 6px}
+.list{display:grid; gap:10px; grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){ .list{grid-template-columns:repeat(2, minmax(0,1fr)); align-items:start} }
+.word-card{background:var(--card); border-radius:18px; padding:14px 12px 14px 16px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:start; min-width:0}
+.word-card.learned{opacity:.62}
+.word-main{min-width:0}
+.word-head{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 10px}
+.w{font-size:22px; font-weight:800; line-height:1.25; letter-spacing:-.01em; overflow-wrap:anywhere}
+.r{font-size:14px; font-weight:700; color:var(--accent); overflow-wrap:anywhere}
+.badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.badge{font-size:11.5px; font-weight:800; border-radius:999px; padding:3px 9px; background:var(--fill); color:var(--quiet); white-space:nowrap}
+.badge.pos{background:var(--accent-soft); color:var(--accent)}
+.badge.lv{color:var(--text)}
+.ko{margin:8px 0 0; font-size:15.5px; font-weight:700; line-height:1.45}
+.ex{margin:8px 0 0; font-size:14px; line-height:1.5}
+.ex-ko{margin:2px 0 0; font-size:12.5px; color:var(--quiet); line-height:1.45}
+.extra-note{margin-top:7px; font-size:12px; color:var(--quiet); font-weight:700}
+.check{flex:none; min-width:72px; min-height:44px; border:0; border-radius:12px; background:var(--fill); color:var(--text); font-size:12px; font-weight:800; cursor:pointer; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:6px 8px; line-height:1.2}
+.check .ic{font-size:16px; line-height:1}
+.check[aria-pressed="true"]{background:var(--ok-bg); color:var(--ok)}
+.more-wrap{display:flex; justify-content:center; padding:16px 0 4px}
+.more{border:0; border-radius:14px; min-height:48px; padding:0 22px; background:var(--card); color:var(--text); font-size:14px; font-weight:800; cursor:pointer; box-shadow:inset 0 0 0 1px rgba(127,127,127,.16)}
+.empty{background:var(--card); border-radius:18px; padding:30px 18px; text-align:center; color:var(--quiet); font-weight:700}
+.empty b{display:block; color:var(--text); font-size:16px; margin-bottom:4px}
+@media (max-width:420px){
+  .hero h1{font-size:23px}
+  .back, .pdf-btn{padding:0 11px; font-size:13px}
+  .badge{font-size:11px; padding:3px 8px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topbar">
+    <a class="back" href="./index.html">← 앱으로 돌아가기</a>
+    <a class="pdf-btn" id="pdfLink" href="./tr_vocab_appendix.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      PDF 다운로드
+    </a>
+  </div>
+  <div class="hero">
+    <p class="kicker">TURKISH VOCABULARY APPENDIX</p>
+    <h1>튀르키예어 품사별 단어장 부록</h1>
+    <p class="sub">여행·일상·기초 회화 필수 어휘 300개를 품사별로 정리했어요. 한글 근사음 발음과 상황(기초·식당·교통·쇼핑·숙박·긴급·관광·일상)을 함께 표시합니다.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<main>
+  <section class="controls" aria-label="검색과 필터">
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="튀르키예어 · 발음 · 뜻 · 예문 검색" aria-label="단어 검색">
+      <button class="clear" id="clearSearch" type="button" aria-label="검색어 지우기" hidden>×</button>
+    </div>
+    <div class="tools-row">
+      <label class="switch"><input id="onlyUnknown" type="checkbox"><span>모르는 단어만 보기</span></label>
+      <div class="progress-mini"><span id="learnCount">외웠음 0 / 0</span><span class="bar"><i id="learnBar"></i></span></div>
+    </div>
+    <p class="tiny-note">외웠음 체크는 이 기기의 브라우저 저장소(localStorage)에 자동 저장됩니다.</p>
+    <div class="filter-group">
+      <div class="filter-label">품사</div>
+      <div class="chips" id="posChips" role="group" aria-label="품사 필터"></div>
+    </div>
+    <div class="filter-group" id="subGroup" hidden>
+      <div class="filter-label" id="subLabel">세부 분류</div>
+      <div class="chips" id="subChips" role="group" aria-label="세부 분류 필터"></div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label" id="levelLabel">상황</div>
+      <div class="chips" id="levelChips" role="group" aria-label="급수·상황 필터"></div>
+    </div>
+  </section>
+  <div class="list-head">
+    <span id="shownCount">0개 표시</span>
+    <button class="link-btn" id="resetAll" type="button" hidden>필터 초기화</button>
+  </div>
+  <div class="list" id="list" aria-live="polite"></div>
+  <div class="empty" id="empty" hidden><b>조건에 맞는 단어가 없어요</b>검색어나 필터를 바꿔 보세요.</div>
+  <div class="more-wrap"><button class="more" id="moreBtn" type="button" hidden>더 보기</button></div>
+</main>
+<script id="app-data" type="application/json">{"meta":{"lang":"tr","kicker":"TURKISH VOCABULARY APPENDIX","title":"튀르키예어 품사별 단어장 부록","docTitle":"튀르키예어 품사별 단어장 부록 · 여행·일상 필수","subtitle":"여행·일상·기초 회화 필수 어휘 300개를 품사별로 정리했어요. 한글 근사음 발음과 상황(기초·식당·교통·쇼핑·숙박·긴급·관광·일상)을 함께 표시합니다.","searchPh":"튀르키예어 · 발음 · 뜻 · 예문 검색","pdf":"tr_vocab_appendix.pdf","levelLabel":"상황","levels":["기초","일상","식당","교통","쇼핑","숙박","긴급","관광"],"poses":["명사","동사","형용사","부사·의문사","후치사·접속사·생활표현"],"subs":{},"pdfCols":{"word":"표제어 · 발음","mean":"뜻","lv":"상황","ex":"예문"},"total":300,"posCounts":{"명사":132,"동사":59,"형용사":46,"부사·의문사":28,"후치사·접속사·생활표현":35},"lvCounts":{"기초":72,"일상":66,"식당":71,"교통":29,"쇼핑":28,"숙박":11,"긴급":12,"관광":11},"subCounts":{}},"words":[{"w":"insan","r":"인산","ko":"사람","lv":"기초","pos":"명사","sub":"","extra":"","ex":"İnsanlar çok yardımsever.","exKo":"사람들이 아주 친절해요.","id":"tr-0001"},{"w":"kadın","r":"카든","ko":"여자","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Bu kadın kim?","exKo":"이 여자는 누구예요?","id":"tr-0002"},{"w":"erkek","r":"에르켁","ko":"남자","lv":"기초","pos":"명사","sub":"","extra":"","ex":"O erkek doktor.","exKo":"저 남자는 의사예요.","id":"tr-0003"},{"w":"çocuk","r":"초주크","ko":"아이","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Çocuk parkta oynuyor.","exKo":"아이가 공원에서 놀고 있어요.","id":"tr-0004"},{"w":"arkadaş","r":"아르카다슈","ko":"친구","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Arkadaşım Türk.","exKo":"제 친구는 튀르키예 사람이에요.","id":"tr-0005"},{"w":"aile","r":"아일레","ko":"가족","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Ailem İstanbul'da yaşıyor.","exKo":"우리 가족은 이스탄불에 살아요.","id":"tr-0006"},{"w":"anne","r":"안네","ko":"어머니","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Annem çok iyi yemek yapar.","exKo":"어머니는 요리를 아주 잘하세요.","id":"tr-0007"},{"w":"baba","r":"바바","ko":"아버지","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Babam öğretmen.","exKo":"아버지는 선생님이세요.","id":"tr-0008"},{"w":"kardeş","r":"카르데슈","ko":"형제·자매","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Kardeşim öğrenci.","exKo":"제 동생은 학생이에요.","id":"tr-0009"},{"w":"eş","r":"에슈","ko":"배우자","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Eşimle İzmir'e gidiyoruz.","exKo":"배우자와 이즈미르에 가요.","id":"tr-0010"},{"w":"öğrenci","r":"외렌지","ko":"학생","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Ben öğrenciyim.","exKo":"저는 학생이에요.","id":"tr-0011"},{"w":"öğretmen","r":"외레트멘","ko":"선생님","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Öğretmen sınıfta.","exKo":"선생님은 교실에 계세요.","id":"tr-0012"},{"w":"doktor","r":"도크토르","ko":"의사","lv":"긴급","pos":"명사","sub":"","extra":"","ex":"Doktor nerede?","exKo":"의사가 어디예요?","id":"tr-0013"},{"w":"ev","r":"에브","ko":"집","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Evimiz küçük.","exKo":"우리 집은 작아요.","id":"tr-0014"},{"w":"oda","r":"오다","ko":"방","lv":"숙박","pos":"명사","sub":"","extra":"","ex":"Odanın anahtarı var mı?","exKo":"방 열쇠 있어요?","id":"tr-0015"},{"w":"kapı","r":"카프","ko":"문","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Kapıyı açar mısınız?","exKo":"문 좀 열어 주시겠어요?","id":"tr-0016"},{"w":"pencere","r":"펜제레","ko":"창문","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Pencereyi açabilir miyim?","exKo":"창문 열어도 돼요?","id":"tr-0017"},{"w":"masa","r":"마사","ko":"테이블","lv":"식당","pos":"명사","sub":"","extra":"","ex":"İki kişilik masa var mı?","exKo":"두 명 자리 있어요?","id":"tr-0018"},{"w":"sandalye","r":"산달예","ko":"의자","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bu sandalye boş mu?","exKo":"이 의자 비어 있어요?","id":"tr-0019"},{"w":"yatak","r":"야탁","ko":"침대","lv":"숙박","pos":"명사","sub":"","extra":"","ex":"Yatak çok rahat.","exKo":"침대가 아주 편해요.","id":"tr-0020"},{"w":"anahtar","r":"아나흐타르","ko":"열쇠","lv":"숙박","pos":"명사","sub":"","extra":"","ex":"Anahtarı resepsiyona bıraktım.","exKo":"열쇠는 리셉션에 놓았어요.","id":"tr-0021"},{"w":"telefon","r":"텔레폰","ko":"전화","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Telefon numaranız nedir?","exKo":"전화번호가 뭐예요?","id":"tr-0022"},{"w":"para","r":"파라","ko":"돈","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Ne kadar para lazım?","exKo":"돈이 얼마나 필요해요?","id":"tr-0023"},{"w":"isim","r":"이심","ko":"이름","lv":"기초","pos":"명사","sub":"","extra":"","ex":"İsminiz nedir?","exKo":"이름이 뭐예요?","id":"tr-0024"},{"w":"dil","r":"딜","ko":"언어","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Türkçe güzel bir dil.","exKo":"튀르키예어는 아름다운 언어예요.","id":"tr-0025"},{"w":"kelime","r":"켈리메","ko":"단어","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Bu kelimenin anlamı ne?","exKo":"이 단어 뜻이 뭐예요?","id":"tr-0026"},{"w":"soru","r":"소루","ko":"질문","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Bir sorum var.","exKo":"질문이 있어요.","id":"tr-0027"},{"w":"cevap","r":"제밥","ko":"대답","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Cevabınız doğru.","exKo":"대답이 맞아요.","id":"tr-0028"},{"w":"gün","r":"귄","ko":"날","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Bugün güzel bir gün.","exKo":"오늘은 좋은 날이에요.","id":"tr-0029"},{"w":"gece","r":"게제","ko":"밤","lv":"일상","pos":"명사","sub":"","extra":"","ex":"İyi geceler!","exKo":"안녕히 주무세요!","id":"tr-0030"},{"w":"sabah","r":"사바흐","ko":"아침","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Yarın sabah görüşürüz.","exKo":"내일 아침에 봐요.","id":"tr-0031"},{"w":"akşam","r":"악솸","ko":"저녁","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Akşam ne yapıyoruz?","exKo":"저녁에 뭐 해요?","id":"tr-0032"},{"w":"öğle","r":"외일레","ko":"점심·낮","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Öğle yemeği yiyelim.","exKo":"점심 먹어요.","id":"tr-0033"},{"w":"hafta","r":"하프타","ko":"주(週)","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Gelecek hafta geliyorum.","exKo":"다음 주에 와요.","id":"tr-0034"},{"w":"ay","r":"아이","ko":"달(月)","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Bu ay hava çok sıcak.","exKo":"이번 달은 날씨가 아주 더워요.","id":"tr-0035"},{"w":"yıl","r":"일","ko":"해·년","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Her yıl Türkiye'ye geliyorum.","exKo":"매년 튀르키예에 와요.","id":"tr-0036"},{"w":"saat","r":"사아트","ko":"시·시간","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Saat kaç?","exKo":"몇 시예요?","id":"tr-0037"},{"w":"dakika","r":"다키카","ko":"분","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Beş dakika lütfen.","exKo":"5분만 기다려 주세요.","id":"tr-0038"},{"w":"zaman","r":"자만","ko":"시간","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Zamanım yok.","exKo":"시간이 없어요.","id":"tr-0039"},{"w":"bugün","r":"부귄","ko":"오늘","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Bugün hava açık.","exKo":"오늘 날씨가 맑아요.","id":"tr-0040"},{"w":"yarın","r":"야른","ko":"내일","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Yarın görüşürüz.","exKo":"내일 봐요.","id":"tr-0041"},{"w":"dün","r":"뒨","ko":"어제","lv":"일상","pos":"명사","sub":"","extra":"","ex":"Dün İstanbul'a geldim.","exKo":"어제 이스탄불에 왔어요.","id":"tr-0042"},{"w":"su","r":"수","ko":"물","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bir bardak su alabilir miyim?","exKo":"물 한 잔 주시겠어요?","id":"tr-0043"},{"w":"çay","r":"차이","ko":"차","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bir çay alabilir miyim?","exKo":"차 한 잔 주시겠어요?","id":"tr-0044"},{"w":"kahve","r":"카흐베","ko":"커피","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Türk kahvesi çok koyu.","exKo":"터키 커피는 아주 진해요.","id":"tr-0045"},{"w":"ayran","r":"아이란","ko":"아이란(요거트 음료)","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bir ayran lütfen.","exKo":"아이란 하나 주세요.","id":"tr-0046"},{"w":"süt","r":"쉬트","ko":"우유","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Süt lazım mı?","exKo":"우유 필요해요?","id":"tr-0047"},{"w":"meyve suyu","r":"메이베 수유","ko":"과일 주스","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Portakal suyu var mı?","exKo":"오렌지 주스 있어요?","id":"tr-0048"},{"w":"ekmek","r":"에크멕","ko":"빵","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Taze ekmek var mı?","exKo":"갓 구운 빵 있어요?","id":"tr-0049"},{"w":"peynir","r":"페이니르","ko":"치즈","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bu peynir çok lezzetli.","exKo":"이 치즈 아주 맛있어요.","id":"tr-0050"},{"w":"yumurta","r":"유무르타","ko":"달걀","lv":"식당","pos":"명사","sub":"","extra":"","ex":"İki yumurta lütfen.","exKo":"달걀 두 개 주세요.","id":"tr-0051"},{"w":"et","r":"에트","ko":"고기","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Et yemiyorum.","exKo":"저는 고기를 안 먹어요.","id":"tr-0052"},{"w":"tavuk","r":"타부크","ko":"닭고기","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Izgara tavuk istiyorum.","exKo":"구운 닭고기 주세요.","id":"tr-0053"},{"w":"balık","r":"발륵","ko":"생선","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bugün balık taze mi?","exKo":"오늘 생선 신선해요?","id":"tr-0054"},{"w":"çorba","r":"초르바","ko":"수프","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Mercimek çorbası alabilir miyim?","exKo":"렌즈콩 수프 주시겠어요?","id":"tr-0055"},{"w":"salata","r":"살라타","ko":"샐러드","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bir salata lütfen.","exKo":"샐러드 하나 주세요.","id":"tr-0056"},{"w":"kebap","r":"케밥","ko":"케밥","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Adana kebap çok acı.","exKo":"아다나 케밥은 아주 매워요.","id":"tr-0057"},{"w":"pilav","r":"필라브","ko":"쌀밥","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Pilav yanında gelir.","exKo":"밥은 곁들여 나와요.","id":"tr-0058"},{"w":"makarna","r":"마카르나","ko":"파스타","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Makarna çok güzel.","exKo":"파스타가 아주 맛있어요.","id":"tr-0059"},{"w":"tatlı","r":"타틀르","ko":"디저트","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Tatlı ne var?","exKo":"디저트 뭐 있어요?","id":"tr-0060"},{"w":"baklava","r":"박라바","ko":"바클라바","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Baklava çok tatlı.","exKo":"바클라바가 아주 달아요.","id":"tr-0061"},{"w":"dondurma","r":"돈두르마","ko":"아이스크림","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Çocuk dondurma istiyor.","exKo":"아이가 아이스크림을 원해요.","id":"tr-0062"},{"w":"sebze","r":"세브제","ko":"채소","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Sebze taze mi?","exKo":"채소 신선해요?","id":"tr-0063"},{"w":"domates","r":"도마테스","ko":"토마토","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Domates çok ucuz.","exKo":"토마토가 아주 싸요.","id":"tr-0064"},{"w":"salatalık","r":"살라탈륵","ko":"오이","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bir salatalık alayım.","exKo":"오이 하나 살게요.","id":"tr-0065"},{"w":"patates","r":"파타테스","ko":"감자","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Patates kızartması lütfen.","exKo":"감자튀김 주세요.","id":"tr-0066"},{"w":"soğan","r":"소안","ko":"양파","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Soğan istemiyorum.","exKo":"양파는 안 넣어 주세요.","id":"tr-0067"},{"w":"biber","r":"비베르","ko":"고추·피망","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Acı biber sever misiniz?","exKo":"매운 고추 좋아하세요?","id":"tr-0068"},{"w":"limon","r":"리몬","ko":"레몬","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Limon var mı?","exKo":"레몬 있어요?","id":"tr-0069"},{"w":"şeker","r":"셰케르","ko":"설탕","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Çayı şekersiz içiyorum.","exKo":"저는 차를 설탕 없이 마셔요.","id":"tr-0070"},{"w":"tuz","r":"투즈","ko":"소금","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Biraz tuz alabilir miyim?","exKo":"소금 조금 주시겠어요?","id":"tr-0071"},{"w":"tereyağı","r":"테레야으","ko":"버터","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Tereyağı taze mi?","exKo":"버터 신선해요?","id":"tr-0072"},{"w":"zeytin","r":"제이틴","ko":"올리브","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Zeytin kahvaltıya gelir.","exKo":"올리브는 아침 식사에 나와요.","id":"tr-0073"},{"w":"bal","r":"발","ko":"꿀","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bal çok güzel.","exKo":"꿀이 아주 맛있어요.","id":"tr-0074"},{"w":"karpuz","r":"카르푸즈","ko":"수박","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Karpuz tatlı mı?","exKo":"수박 달아요?","id":"tr-0075"},{"w":"elma","r":"엘마","ko":"사과","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bir kilo elma lütfen.","exKo":"사과 1킬로 주세요.","id":"tr-0076"},{"w":"portakal","r":"포르타칼","ko":"오렌지","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Portakal suyu taze mi?","exKo":"오렌지 주스 신선해요?","id":"tr-0077"},{"w":"muz","r":"무즈","ko":"바나나","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Muz pahalı mı?","exKo":"바나나 비싸요?","id":"tr-0078"},{"w":"çilek","r":"칠레크","ko":"딸기","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Çilek mevsimi mi?","exKo":"딸기 철이에요?","id":"tr-0079"},{"w":"içecek","r":"이체제크","ko":"음료","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Soğuk içecek var mı?","exKo":"시원한 음료 있어요?","id":"tr-0080"},{"w":"şişe","r":"셰셰","ko":"병","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bir şişe su lütfen.","exKo":"물 한 병 주세요.","id":"tr-0081"},{"w":"bardak","r":"바르닥","ko":"잔","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bir bardak daha alabilir miyim?","exKo":"잔 하나 더 주시겠어요?","id":"tr-0082"},{"w":"tabak","r":"타박","ko":"접시","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Tabak çok sıcak.","exKo":"접시가 아주 뜨거워요.","id":"tr-0083"},{"w":"çatal","r":"차탈","ko":"포크","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Çatalım yok.","exKo":"포크가 없어요.","id":"tr-0084"},{"w":"kaşık","r":"카슥","ko":"숟가락","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bir kaşık lütfen.","exKo":"숟가락 하나 주세요.","id":"tr-0085"},{"w":"bıçak","r":"브차크","ko":"칼","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Bıçak lazım mı?","exKo":"칼 필요해요?","id":"tr-0086"},{"w":"peçete","r":"페체테","ko":"냅킨","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Peçete alabilir miyim?","exKo":"냅킨 주시겠어요?","id":"tr-0087"},{"w":"menü","r":"메뉴","ko":"메뉴","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Menüyü görebilir miyim?","exKo":"메뉴판 볼 수 있을까요?","id":"tr-0088"},{"w":"hesap","r":"헤사브","ko":"계산서","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Hesabı alabilir miyim?","exKo":"계산서 주시겠어요?","id":"tr-0089"},{"w":"sipariş","r":"시파리슈","ko":"주문","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Siparişim ne zaman gelir?","exKo":"제 주문은 언제 와요?","id":"tr-0090"},{"w":"garson","r":"가르손","ko":"웨이터","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Garson, bir çay lütfen.","exKo":"웨이터, 차 한 잔 주세요.","id":"tr-0091"},{"w":"lokanta","r":"로칸타","ko":"식당","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Yakınlarda lokanta var mı?","exKo":"근처에 식당 있어요?","id":"tr-0092"},{"w":"fırın","r":"프른","ko":"빵집","lv":"식당","pos":"명사","sub":"","extra":"","ex":"Fırın nerede?","exKo":"빵집이 어디예요?","id":"tr-0093"},{"w":"market","r":"마르켓","ko":"마트","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Market kaçta kapanıyor?","exKo":"마트 몇 시에 문 닫아요?","id":"tr-0094"},{"w":"fiyat","r":"피야트","ko":"가격","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Fiyatı ne kadar?","exKo":"가격이 얼마예요?","id":"tr-0095"},{"w":"indirim","r":"인디림","ko":"할인","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"İndirim var mı?","exKo":"할인해요?","id":"tr-0096"},{"w":"kasa","r":"카사","ko":"계산대","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Kasa nerede?","exKo":"계산대가 어디예요?","id":"tr-0097"},{"w":"kart","r":"카르트","ko":"카드","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Kartla ödeyebilir miyim?","exKo":"카드로 계산할 수 있어요?","id":"tr-0098"},{"w":"nakit","r":"나킷","ko":"현금","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Nakit alıyor musunuz?","exKo":"현금 받으세요?","id":"tr-0099"},{"w":"çanta","r":"찬타","ko":"가방","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Bu çanta çok güzel.","exKo":"이 가방 아주 예뻐요.","id":"tr-0100"},{"w":"ayakkabı","r":"아야크카브","ko":"신발","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Ayakkabı deneyebilir miyim?","exKo":"신발 신어 봐도 돼요?","id":"tr-0101"},{"w":"gömlek","r":"교믈렉","ko":"셔츠","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Bu gömlek büyük geldi.","exKo":"이 셔츠가 커요.","id":"tr-0102"},{"w":"pantolon","r":"판톨론","ko":"바지","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Pantolonun bedeni var mı?","exKo":"바지 사이즈 있어요?","id":"tr-0103"},{"w":"elbise","r":"엘비세","ko":"드레스·옷","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Bu elbise kaç lira?","exKo":"이 옷 얼마예요?","id":"tr-0104"},{"w":"ceket","r":"제켓","ko":"재킷","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Ceketi deneyebilir miyim?","exKo":"재킷 입어 봐도 돼요?","id":"tr-0105"},{"w":"beden","r":"베덴","ko":"사이즈","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Bedenim kırk iki.","exKo":"제 사이즈는 42예요.","id":"tr-0106"},{"w":"hediye","r":"헤디예","ko":"선물","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Bu bir hediye.","exKo":"이건 선물이에요.","id":"tr-0107"},{"w":"dükkan","r":"뒤칸","ko":"가게","lv":"쇼핑","pos":"명사","sub":"","extra":"","ex":"Dükkan saat kaçta açılıyor?","exKo":"가게 몇 시에 열어요?","id":"tr-0108"},{"w":"havaalanı","r":"하바알라느","ko":"공항","lv":"교통","pos":"명사","sub":"","extra":"","ex":"Havaalanına nasıl gidebilirim?","exKo":"공항에 어떻게 가요?","id":"tr-0109"},{"w":"istasyon","r":"이스타스욘","ko":"역","lv":"교통","pos":"명사","sub":"","extra":"","ex":"Metro istasyonu nerede?","exKo":"지하철역이 어디예요?","id":"tr-0110"},{"w":"otobüs","r":"오토뷔스","ko":"버스","lv":"교통","pos":"명사","sub":"","extra":"","ex":"Bu otobüs merkeze gider mi?","exKo":"이 버스 시내에 가요?","id":"tr-0111"},{"w":"metro","r":"메트로","ko":"지하철","lv":"교통","pos":"명사","sub":"","extra":"","ex":"Metro ile on dakika.","exKo":"지하철로 10분이에요.","id":"tr-0112"},{"w":"tren","r":"트렌","ko":"기차","lv":"교통","pos":"명사","sub":"","extra":"","ex":"Tren ne zaman kalkıyor?","exKo":"기차가 언제 출발해요?","id":"tr-0113"},{"w":"taksi","r":"탁시","ko":"택시","lv":"교통","pos":"명사","sub":"","extra":"","ex":"Taksi çağırabilir misiniz?","exKo":"택시 불러 주시겠어요?","id":"tr-0114"},{"w":"bilet","r":"비레트","ko":"표","lv":"교통","pos":"명사","sub":"","extra":"","ex":"Bir bilet lütfen.","exKo":"표 한 장 주세요.","id":"tr-0115"},{"w":"durak","r":"두락","ko":"정류장","lv":"교통","pos":"명사","sub":"","extra":"","ex":"Durak nerede?","exKo":"정류장이 어디예요?","id":"tr-0116"},{"w":"sokak","r":"소카크","ko":"거리","lv":"교통","pos":"명사","sub":"","extra":"","ex":"Bu sokak çok güzel.","exKo":"이 거리가 아주 예뻐요.","id":"tr-0117"},{"w":"yol","r":"욜","ko":"길","lv":"교통","pos":"명사","sub":"","extra":"","ex":"Yol uzak mı?","exKo":"길이 먼가요?","id":"tr-0118"},{"w":"bavul","r":"바불","ko":"여행 가방","lv":"교통","pos":"명사","sub":"","extra":"","ex":"Bavulum gelmedi.","exKo":"제 짐이 안 나왔어요.","id":"tr-0119"},{"w":"harita","r":"하리타","ko":"지도","lv":"관광","pos":"명사","sub":"","extra":"","ex":"Haritada gösterir misiniz?","exKo":"지도에서 보여 주시겠어요?","id":"tr-0120"},{"w":"müze","r":"뮈제","ko":"박물관","lv":"관광","pos":"명사","sub":"","extra":"","ex":"Müze bugün açık mı?","exKo":"박물관 오늘 열어요?","id":"tr-0121"},{"w":"cami","r":"자미","ko":"모스크","lv":"관광","pos":"명사","sub":"","extra":"","ex":"Cami çok eski.","exKo":"모스크가 아주 오래됐어요.","id":"tr-0122"},{"w":"çarşı","r":"차르슈","ko":"시장","lv":"관광","pos":"명사","sub":"","extra":"","ex":"Çarşıya gitmek istiyorum.","exKo":"시장에 가고 싶어요.","id":"tr-0123"},{"w":"deniz","r":"데니즈","ko":"바다","lv":"관광","pos":"명사","sub":"","extra":"","ex":"Deniz çok güzel.","exKo":"바다가 아주 아름다워요.","id":"tr-0124"},{"w":"plaj","r":"플라즈","ko":"해변","lv":"관광","pos":"명사","sub":"","extra":"","ex":"Plaj yakın mı?","exKo":"해변이 가까워요?","id":"tr-0125"},{"w":"otel","r":"오텔","ko":"호텔","lv":"숙박","pos":"명사","sub":"","extra":"","ex":"Otel nerede?","exKo":"호텔이 어디예요?","id":"tr-0126"},{"w":"banyo","r":"반요","ko":"욕실","lv":"숙박","pos":"명사","sub":"","extra":"","ex":"Banyo çok temiz.","exKo":"욕실이 아주 깨끗해요.","id":"tr-0127"},{"w":"tuvalet","r":"투발레트","ko":"화장실","lv":"기초","pos":"명사","sub":"","extra":"","ex":"Tuvalet nerede?","exKo":"화장실이 어디예요?","id":"tr-0128"},{"w":"hastane","r":"하스타네","ko":"병원","lv":"긴급","pos":"명사","sub":"","extra":"","ex":"En yakın hastane nerede?","exKo":"가장 가까운 병원이 어디예요?","id":"tr-0129"},{"w":"eczane","r":"에자네","ko":"약국","lv":"긴급","pos":"명사","sub":"","extra":"","ex":"Eczane açık mı?","exKo":"약국 열었어요?","id":"tr-0130"},{"w":"polis","r":"폴리스","ko":"경찰","lv":"긴급","pos":"명사","sub":"","extra":"","ex":"Polis çağırın lütfen!","exKo":"경찰 불러 주세요!","id":"tr-0131"},{"w":"pasaport","r":"파사포르트","ko":"여권","lv":"긴급","pos":"명사","sub":"","extra":"","ex":"Pasaportumu kaybettim.","exKo":"여권을 잃어버렸어요.","id":"tr-0132"},{"w":"olmak","r":"올마크","ko":"~이다, 되다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Hava çok güzel olmuş.","exKo":"날씨가 참 좋아졌네요.","id":"tr-0133"},{"w":"gitmek","r":"기트멕","ko":"가다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Merkeze gitmek istiyorum.","exKo":"시내에 가고 싶어요.","id":"tr-0134"},{"w":"gelmek","r":"겔멕","ko":"오다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Buraya gelmek ister misiniz?","exKo":"여기 오고 싶으세요?","id":"tr-0135"},{"w":"yemek","r":"예멕","ko":"먹다","lv":"식당","pos":"동사","sub":"","extra":"","ex":"Ne yemek istersiniz?","exKo":"뭐 드시고 싶으세요?","id":"tr-0136"},{"w":"içmek","r":"이치멕","ko":"마시다","lv":"식당","pos":"동사","sub":"","extra":"","ex":"Su içmek istiyorum.","exKo":"물 마시고 싶어요.","id":"tr-0137"},{"w":"almak","r":"알마크","ko":"사다, 받다","lv":"쇼핑","pos":"동사","sub":"","extra":"","ex":"Bunu almak istiyorum.","exKo":"이거 사고 싶어요.","id":"tr-0138"},{"w":"vermek","r":"베르멕","ko":"주다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Bana bir bardak verir misiniz?","exKo":"잔 하나 주시겠어요?","id":"tr-0139"},{"w":"ödemek","r":"외데멕","ko":"지불하다","lv":"쇼핑","pos":"동사","sub":"","extra":"","ex":"Kartla ödemek istiyorum.","exKo":"카드로 계산하고 싶어요.","id":"tr-0140"},{"w":"sormak","r":"소르마크","ko":"묻다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Bir şey sormak istiyorum.","exKo":"뭐 좀 물어보고 싶어요.","id":"tr-0141"},{"w":"söylemek","r":"쇠일레멕","ko":"말하다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Türkçe söylemeyi deniyorum.","exKo":"튀르키예어로 말해 보려고요.","id":"tr-0142"},{"w":"anlamak","r":"안라마크","ko":"이해하다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Ne demek istediğinizi anlamıyorum.","exKo":"무슨 말씀이신지 이해가 안 돼요.","id":"tr-0143"},{"w":"bilmek","r":"빌멕","ko":"알다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Türkçe bilmiyorum.","exKo":"튀르키예어를 몰라요.","id":"tr-0144"},{"w":"istemek","r":"이스테멕","ko":"원하다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Çocuk dondurma istiyor.","exKo":"아이가 아이스크림을 원해요.","id":"tr-0145"},{"w":"sevmek","r":"세브멕","ko":"좋아하다, 사랑하다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Türk çayını çok seviyorum.","exKo":"터키 차를 아주 좋아해요.","id":"tr-0146"},{"w":"beğenmek","r":"베엔멕","ko":"마음에 들다","lv":"쇼핑","pos":"동사","sub":"","extra":"","ex":"Bunu çok beğendim.","exKo":"이거 아주 마음에 들어요.","id":"tr-0147"},{"w":"bakmak","r":"박마크","ko":"보다, 돌보다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Buna bakabilir miyim?","exKo":"이거 좀 볼 수 있을까요?","id":"tr-0148"},{"w":"görmek","r":"괴르멕","ko":"보다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Burayı görmek istiyorum.","exKo":"여길 보고 싶어요.","id":"tr-0149"},{"w":"duymak","r":"두이마크","ko":"듣다, 들리다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Bir ses duyuyorum.","exKo":"소리가 들려요.","id":"tr-0150"},{"w":"dinlemek","r":"딘레멕","ko":"듣다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Müzik dinlemek istiyorum.","exKo":"음악을 듣고 싶어요.","id":"tr-0151"},{"w":"konuşmak","r":"코누슈마크","ko":"말하다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Türkçe konuşabilir misiniz?","exKo":"튀르키예어 하실 수 있어요?","id":"tr-0152"},{"w":"okumak","r":"오쿠마크","ko":"읽다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Bu kitabı okumak istiyorum.","exKo":"이 책을 읽고 싶어요.","id":"tr-0153"},{"w":"yazmak","r":"야즈마크","ko":"쓰다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Adınızı yazar mısınız?","exKo":"이름을 써 주시겠어요?","id":"tr-0154"},{"w":"açmak","r":"아치마크","ko":"열다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Pencereyi açabilir miyim?","exKo":"창문 열어도 돼요?","id":"tr-0155"},{"w":"kapatmak","r":"카파트마크","ko":"닫다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Kapıyı kapatır mısınız?","exKo":"문 좀 닫아 주시겠어요?","id":"tr-0156"},{"w":"oturmak","r":"오투르마크","ko":"앉다","lv":"식당","pos":"동사","sub":"","extra":"","ex":"Buraya oturabilir miyim?","exKo":"여기 앉아도 돼요?","id":"tr-0157"},{"w":"kalkmak","r":"칼크마크","ko":"일어나다, 출발하다","lv":"교통","pos":"동사","sub":"","extra":"","ex":"Saat kaçta kalkıyor?","exKo":"몇 시에 출발해요?","id":"tr-0158"},{"w":"yürümek","r":"위뤼멕","ko":"걷다","lv":"교통","pos":"동사","sub":"","extra":"","ex":"İstasyona yürüyebilir miyim?","exKo":"역까지 걸어갈 수 있어요?","id":"tr-0159"},{"w":"koşmak","r":"코슈마크","ko":"달리다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Çocuklar parkta koşuyor.","exKo":"아이들이 공원에서 뛰어놀아요.","id":"tr-0160"},{"w":"girmek","r":"기르멕","ko":"들어가다","lv":"관광","pos":"동사","sub":"","extra":"","ex":"İçeri girebilir miyim?","exKo":"안에 들어가도 돼요?","id":"tr-0161"},{"w":"çıkmak","r":"츠크마크","ko":"나가다, 오르다","lv":"교통","pos":"동사","sub":"","extra":"","ex":"Hangi çıkıştan çıkacağım?","exKo":"어느 출구로 나가야 해요?","id":"tr-0162"},{"w":"dönmek","r":"된멕","ko":"돌다, 돌아가다","lv":"교통","pos":"동사","sub":"","extra":"","ex":"Sağa dönün.","exKo":"오른쪽으로 도세요.","id":"tr-0163"},{"w":"durmak","r":"두르마크","ko":"서다, 멈추다","lv":"교통","pos":"동사","sub":"","extra":"","ex":"Otobüs burada duruyor mu?","exKo":"버스 여기 서나요?","id":"tr-0164"},{"w":"beklemek","r":"베크레멕","ko":"기다리다","lv":"교통","pos":"동사","sub":"","extra":"","ex":"Beş dakika bekleyebilir misiniz?","exKo":"5분만 기다려 주시겠어요?","id":"tr-0165"},{"w":"kalmak","r":"칼마크","ko":"묵다, 남다","lv":"숙박","pos":"동사","sub":"","extra":"","ex":"Üç gece kalmak istiyorum.","exKo":"3박 묵고 싶어요.","id":"tr-0166"},{"w":"yaşamak","r":"야샤마크","ko":"살다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"İstanbul'da yaşıyorum.","exKo":"이스탄불에 살아요.","id":"tr-0167"},{"w":"çalışmak","r":"찰르슈마크","ko":"일하다, 작동하다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Burada çalışıyorum.","exKo":"여기서 일해요.","id":"tr-0168"},{"w":"öğrenmek","r":"외렌멕","ko":"배우다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Türkçe öğrenmek istiyorum.","exKo":"튀르키예어를 배우고 싶어요.","id":"tr-0169"},{"w":"anlatmak","r":"안랏마크","ko":"설명하다, 이야기하다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Bunu bana anlatır mısınız?","exKo":"이거 저에게 설명해 주시겠어요?","id":"tr-0170"},{"w":"yardım etmek","r":"야르듬 에트멕","ko":"돕다","lv":"긴급","pos":"동사","sub":"","extra":"","ex":"Yardım eder misiniz?","exKo":"도와주시겠어요?","id":"tr-0171"},{"w":"aramak","r":"아라마크","ko":"찾다, 전화하다","lv":"긴급","pos":"동사","sub":"","extra":"","ex":"Polis arıyorum.","exKo":"경찰을 찾고 있어요.","id":"tr-0172"},{"w":"bulmak","r":"불마크","ko":"찾다, 발견하다","lv":"교통","pos":"동사","sub":"","extra":"","ex":"Oteli bulamıyorum.","exKo":"호텔을 못 찾겠어요.","id":"tr-0173"},{"w":"kaybetmek","r":"카이베트멕","ko":"잃다, 잃어버리다","lv":"긴급","pos":"동사","sub":"","extra":"","ex":"Pasaportumu kaybettim.","exKo":"여권을 잃어버렸어요.","id":"tr-0174"},{"w":"unutmak","r":"우눗마크","ko":"잊다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Adınızı unuttum.","exKo":"성함을 잊었어요.","id":"tr-0175"},{"w":"hatırlamak","r":"하틀라마크","ko":"기억하다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Hatırlıyor musunuz?","exKo":"기억하세요?","id":"tr-0176"},{"w":"düşünmek","r":"뒤쉬운멕","ko":"생각하다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Biraz düşüneyim.","exKo":"좀 생각해 볼게요.","id":"tr-0177"},{"w":"denemek","r":"데네멕","ko":"해 보다, 입어 보다","lv":"쇼핑","pos":"동사","sub":"","extra":"","ex":"Bunu deneyebilir miyim?","exKo":"이거 입어 봐도 돼요?","id":"tr-0178"},{"w":"kullanmak","r":"쿨란마크","ko":"사용하다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Kredi kartı kullanabilir miyim?","exKo":"신용카드 써도 돼요?","id":"tr-0179"},{"w":"çekmek","r":"체크멕","ko":"찍다, 끌다","lv":"관광","pos":"동사","sub":"","extra":"","ex":"Burada fotoğraf çekebilir miyim?","exKo":"여기서 사진 찍어도 돼요?","id":"tr-0180"},{"w":"göstermek","r":"괴스테르멕","ko":"보여 주다","lv":"교통","pos":"동사","sub":"","extra":"","ex":"Haritada gösterir misiniz?","exKo":"지도에서 보여 주시겠어요?","id":"tr-0181"},{"w":"taşımak","r":"타쉬마크","ko":"나르다, 운반하다","lv":"교통","pos":"동사","sub":"","extra":"","ex":"Bagajımı taşımama yardım eder misiniz?","exKo":"짐 나르는 것 좀 도와주시겠어요?","id":"tr-0182"},{"w":"uyumak","r":"우유마크","ko":"자다","lv":"숙박","pos":"동사","sub":"","extra":"","ex":"Dün gece iyi uyudum.","exKo":"어젯밤 푹 잤어요.","id":"tr-0183"},{"w":"uyanmak","r":"우얀마크","ko":"잠에서 깨다","lv":"숙박","pos":"동사","sub":"","extra":"","ex":"Saat yedide uyanıyorum.","exKo":"7시에 일어나요.","id":"tr-0184"},{"w":"başlamak","r":"바슐라마크","ko":"시작하다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Kahvaltı saat kaçta başlıyor?","exKo":"아침 식사 몇 시에 시작해요?","id":"tr-0185"},{"w":"bitmek","r":"비트멕","ko":"끝나다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Oyun ne zaman bitiyor?","exKo":"공연이 언제 끝나요?","id":"tr-0186"},{"w":"yapmak","r":"야프마크","ko":"하다, 만들다","lv":"일상","pos":"동사","sub":"","extra":"","ex":"Ne yapıyorsunuz?","exKo":"뭐 하고 계세요?","id":"tr-0187"},{"w":"pişirmek","r":"피시르멕","ko":"요리하다","lv":"식당","pos":"동사","sub":"","extra":"","ex":"Bunu pişirmek kolay mı?","exKo":"이거 요리하기 쉬워요?","id":"tr-0188"},{"w":"sipariş vermek","r":"시파리슈 베르멕","ko":"주문하다","lv":"식당","pos":"동사","sub":"","extra":"","ex":"Sipariş vermek istiyorum.","exKo":"주문하고 싶어요.","id":"tr-0189"},{"w":"özür dilemek","r":"외쥐르 딜레멕","ko":"사과하다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Özür dilemek istiyorum.","exKo":"사과하고 싶어요.","id":"tr-0190"},{"w":"teşekkür etmek","r":"테셰퀴르 에트멕","ko":"감사하다","lv":"기초","pos":"동사","sub":"","extra":"","ex":"Teşekkür etmek istiyorum.","exKo":"감사 인사를 드리고 싶어요.","id":"tr-0191"},{"w":"iyi","r":"이이","ko":"좋은","lv":"기초","pos":"형용사","sub":"","extra":"","ex":"İyi günler!","exKo":"좋은 하루 보내세요!","id":"tr-0192"},{"w":"kötü","r":"쾨튀","ko":"나쁜","lv":"기초","pos":"형용사","sub":"","extra":"","ex":"Hava kötü.","exKo":"날씨가 나빠요.","id":"tr-0193"},{"w":"büyük","r":"뷔윅","ko":"큰","lv":"기초","pos":"형용사","sub":"","extra":"","ex":"Bu çok büyük.","exKo":"이거 아주 커요.","id":"tr-0194"},{"w":"küçük","r":"췌췈","ko":"작은","lv":"기초","pos":"형용사","sub":"","extra":"","ex":"Küçük bir oda istiyorum.","exKo":"작은 방을 원해요.","id":"tr-0195"},{"w":"yeni","r":"예니","ko":"새로운","lv":"기초","pos":"형용사","sub":"","extra":"","ex":"Bu yeni mi?","exKo":"이거 새거예요?","id":"tr-0196"},{"w":"eski","r":"에스키","ko":"오래된","lv":"기초","pos":"형용사","sub":"","extra":"","ex":"Cami çok eski.","exKo":"모스크가 아주 오래됐어요.","id":"tr-0197"},{"w":"güzel","r":"귀젤","ko":"예쁜, 아름다운","lv":"기초","pos":"형용사","sub":"","extra":"","ex":"İstanbul çok güzel.","exKo":"이스탄불은 아주 아름다워요.","id":"tr-0198"},{"w":"sıcak","r":"스작","ko":"뜨거운, 더운","lv":"식당","pos":"형용사","sub":"","extra":"","ex":"Çorba çok sıcak.","exKo":"수프가 아주 뜨거워요.","id":"tr-0199"},{"w":"soğuk","r":"소욱","ko":"차가운, 추운","lv":"식당","pos":"형용사","sub":"","extra":"","ex":"Su soğuk mu?","exKo":"물 차가워요?","id":"tr-0200"},{"w":"aç","r":"아츠","ko":"배고픈","lv":"기초","pos":"형용사","sub":"","extra":"","ex":"Çok açım.","exKo":"너무 배고파요.","id":"tr-0201"},{"w":"tok","r":"토크","ko":"배부른","lv":"식당","pos":"형용사","sub":"","extra":"","ex":"Teşekkürler, tokum.","exKo":"감사해요, 배불러요.","id":"tr-0202"},{"w":"ucuz","r":"우주즈","ko":"싼","lv":"쇼핑","pos":"형용사","sub":"","extra":"","ex":"Burası ucuz mu?","exKo":"여기 싸요?","id":"tr-0203"},{"w":"pahalı","r":"파할르","ko":"비싼","lv":"쇼핑","pos":"형용사","sub":"","extra":"","ex":"Çok pahalı!","exKo":"너무 비싸요!","id":"tr-0204"},{"w":"taze","r":"타제","ko":"신선한","lv":"식당","pos":"형용사","sub":"","extra":"","ex":"Balık taze mi?","exKo":"생선 신선해요?","id":"tr-0205"},{"w":"lezzetli","r":"레즈제틀리","ko":"맛있는","lv":"식당","pos":"형용사","sub":"","extra":"","ex":"Çok lezzetli!","exKo":"아주 맛있어요!","id":"tr-0206"},{"w":"acı","r":"아즈","ko":"매운","lv":"식당","pos":"형용사","sub":"","extra":"","ex":"Bu çorba acı mı?","exKo":"이 수프 매워요?","id":"tr-0207"},{"w":"tatlı","r":"타틀르","ko":"단","lv":"식당","pos":"형용사","sub":"","extra":"","ex":"Tatlı çok güzel.","exKo":"디저트가 아주 달아요.","id":"tr-0208"},{"w":"uzak","r":"우작","ko":"먼","lv":"교통","pos":"형용사","sub":"","extra":"","ex":"Havaalanı uzak mı?","exKo":"공항이 멀어요?","id":"tr-0209"},{"w":"yakın","r":"야큰","ko":"가까운","lv":"교통","pos":"형용사","sub":"","extra":"","ex":"En yakın eczane nerede?","exKo":"가장 가까운 약국이 어디예요?","id":"tr-0210"},{"w":"hızlı","r":"흐즐르","ko":"빠른","lv":"일상","pos":"형용사","sub":"","extra":"","ex":"Tren çok hızlı.","exKo":"기차가 아주 빨라요.","id":"tr-0211"},{"w":"yavaş","r":"야바쉬","ko":"느린","lv":"일상","pos":"형용사","sub":"","extra":"","ex":"Biraz yavaş konuşur musunuz?","exKo":"조금 천천히 말해 주시겠어요?","id":"tr-0212"},{"w":"boş","r":"보쉬","ko":"빈, 비어 있는","lv":"식당","pos":"형용사","sub":"","extra":"","ex":"Bu masa boş mu?","exKo":"이 자리 비어 있어요?","id":"tr-0213"},{"w":"dolu","r":"돌루","ko":"찬, 가득한","lv":"교통","pos":"형용사","sub":"","extra":"","ex":"Otobüs çok dolu.","exKo":"버스가 아주 만원이에요.","id":"tr-0214"},{"w":"açık","r":"아칙","ko":"열린, 영업 중","lv":"쇼핑","pos":"형용사","sub":"","extra":"","ex":"Dükkan açık mı?","exKo":"가게 열었어요?","id":"tr-0215"},{"w":"kapalı","r":"카팔르","ko":"닫힌","lv":"쇼핑","pos":"형용사","sub":"","extra":"","ex":"Bugün kapalı.","exKo":"오늘은 문 닫았어요.","id":"tr-0216"},{"w":"temiz","r":"테미즈","ko":"깨끗한","lv":"숙박","pos":"형용사","sub":"","extra":"","ex":"Oda temiz mi?","exKo":"방 깨끗해요?","id":"tr-0217"},{"w":"kirli","r":"키를리","ko":"더러운","lv":"숙박","pos":"형용사","sub":"","extra":"","ex":"Banyo biraz kirli.","exKo":"욕실이 좀 더러워요.","id":"tr-0218"},{"w":"sakin","r":"사킨","ko":"조용한, 한적한","lv":"관광","pos":"형용사","sub":"","extra":"","ex":"Burası akşamları sakin.","exKo":"여기는 저녁에 한적해요.","id":"tr-0219"},{"w":"gürültülü","r":"귀륄튈뤼","ko":"시끄러운","lv":"숙박","pos":"형용사","sub":"","extra":"","ex":"Sokak çok gürültülü.","exKo":"거리가 아주 시끄러워요.","id":"tr-0220"},{"w":"güvenli","r":"귀벤리","ko":"안전한","lv":"긴급","pos":"형용사","sub":"","extra":"","ex":"Burası güvenli mi?","exKo":"여기 안전해요?","id":"tr-0221"},{"w":"tehlikeli","r":"테흘리켈리","ko":"위험한","lv":"긴급","pos":"형용사","sub":"","extra":"","ex":"Dikkat, tehlikeli!","exKo":"조심하세요, 위험해요!","id":"tr-0222"},{"w":"kolay","r":"콜라이","ko":"쉬운","lv":"기초","pos":"형용사","sub":"","extra":"","ex":"Bu çok kolay.","exKo":"이거 아주 쉬워요.","id":"tr-0223"},{"w":"zor","r":"조르","ko":"어려운","lv":"기초","pos":"형용사","sub":"","extra":"","ex":"Türkçe zor mu?","exKo":"튀르키예어 어려워요?","id":"tr-0224"},{"w":"gerekli","r":"게레클리","ko":"필요한","lv":"일상","pos":"형용사","sub":"","extra":"","ex":"Bu gerekli mi?","exKo":"이게 필요해요?","id":"tr-0225"},{"w":"önemli","r":"외넴리","ko":"중요한","lv":"일상","pos":"형용사","sub":"","extra":"","ex":"Bu çok önemli.","exKo":"이거 아주 중요해요.","id":"tr-0226"},{"w":"hazır","r":"하즈르","ko":"준비된","lv":"식당","pos":"형용사","sub":"","extra":"","ex":"Hesap hazır mı?","exKo":"계산서 준비됐어요?","id":"tr-0227"},{"w":"meşhur","r":"메슈후르","ko":"유명한","lv":"관광","pos":"형용사","sub":"","extra":"","ex":"Burada meşhur ne var?","exKo":"여기서 유명한 게 뭐예요?","id":"tr-0228"},{"w":"uzun","r":"우준","ko":"긴","lv":"일상","pos":"형용사","sub":"","extra":"","ex":"Bu yol çok uzun.","exKo":"이 길은 아주 길어요.","id":"tr-0229"},{"w":"doğru","r":"도으루","ko":"맞는, 올바른","lv":"교통","pos":"형용사","sub":"","extra":"","ex":"Bu otobüs doğru mu?","exKo":"이 버스 맞아요?","id":"tr-0230"},{"w":"yanlış","r":"얀르쉬","ko":"틀린, 잘못된","lv":"교통","pos":"형용사","sub":"","extra":"","ex":"Yanlış otobüse bindim.","exKo":"잘못된 버스에 탔어요.","id":"tr-0231"},{"w":"ücretsiz","r":"위제트시즈","ko":"무료인","lv":"관광","pos":"형용사","sub":"","extra":"","ex":"Wi-Fi ücretsiz mi?","exKo":"와이파이 무료예요?","id":"tr-0232"},{"w":"kırmızı","r":"크르므즈","ko":"빨간","lv":"일상","pos":"형용사","sub":"","extra":"","ex":"Kırmızı olanı istiyorum.","exKo":"빨간 거 주세요.","id":"tr-0233"},{"w":"mavi","r":"마비","ko":"파란","lv":"일상","pos":"형용사","sub":"","extra":"","ex":"Mavi çok güzel.","exKo":"파란색이 아주 예뻐요.","id":"tr-0234"},{"w":"beyaz","r":"베야즈","ko":"흰","lv":"일상","pos":"형용사","sub":"","extra":"","ex":"Beyaz bir gömlek arıyorum.","exKo":"흰색 셔츠를 찾고 있어요.","id":"tr-0235"},{"w":"siyah","r":"시야흐","ko":"검은","lv":"일상","pos":"형용사","sub":"","extra":"","ex":"Siyahı var mı?","exKo":"검은색 있어요?","id":"tr-0236"},{"w":"yeşil","r":"예실","ko":"초록","lv":"일상","pos":"형용사","sub":"","extra":"","ex":"Yeşil ışığa kadar gidin.","exKo":"초록불까지 가세요.","id":"tr-0237"},{"w":"çok","r":"촉","ko":"매우, 아주","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Çok teşekkür ederim.","exKo":"정말 감사합니다.","id":"tr-0238"},{"w":"az","r":"아즈","ko":"조금, 적게","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Biraz az lütfen.","exKo":"조금만 주세요.","id":"tr-0239"},{"w":"biraz","r":"비라즈","ko":"조금","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Biraz Türkçe biliyorum.","exKo":"튀르키예어를 조금 해요.","id":"tr-0240"},{"w":"daha","r":"다하","ko":"더","lv":"쇼핑","pos":"부사·의문사","sub":"","extra":"","ex":"Daha ucuzu var mı?","exKo":"더 싼 거 있어요?","id":"tr-0241"},{"w":"en","r":"엔","ko":"가장","lv":"쇼핑","pos":"부사·의문사","sub":"","extra":"","ex":"En yakın istasyon nerede?","exKo":"가장 가까운 역이 어디예요?","id":"tr-0242"},{"w":"şimdi","r":"쉼디","ko":"지금","lv":"일상","pos":"부사·의문사","sub":"","extra":"","ex":"Şimdi ne yapıyorsunuz?","exKo":"지금 뭐 하세요?","id":"tr-0243"},{"w":"burada","r":"부라다","ko":"여기","lv":"교통","pos":"부사·의문사","sub":"","extra":"","ex":"Burada durur musunuz?","exKo":"여기서 세워 주시겠어요?","id":"tr-0244"},{"w":"orada","r":"오라다","ko":"거기","lv":"교통","pos":"부사·의문사","sub":"","extra":"","ex":"Orada inebilir miyim?","exKo":"거기서 내려도 돼요?","id":"tr-0245"},{"w":"nerede","r":"네레데","ko":"어디","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Tuvalet nerede?","exKo":"화장실이 어디예요?","id":"tr-0246"},{"w":"nereye","r":"네레예","ko":"어디로","lv":"교통","pos":"부사·의문사","sub":"","extra":"","ex":"Nereye gidiyorsunuz?","exKo":"어디에 가세요?","id":"tr-0247"},{"w":"ne","r":"네","ko":"무엇","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Ne istersiniz?","exKo":"뭐 드시겠어요?","id":"tr-0248"},{"w":"kim","r":"킴","ko":"누구","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Bu kim?","exKo":"이분은 누구예요?","id":"tr-0249"},{"w":"kaç","r":"카츠","ko":"얼마, 몇","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Saat kaç?","exKo":"몇 시예요?","id":"tr-0250"},{"w":"nasıl","r":"나슬","ko":"어떻게, 어때","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Nasılsınız?","exKo":"어떻게 지내세요?","id":"tr-0251"},{"w":"neden","r":"네덴","ko":"왜","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Neden?","exKo":"왜요?","id":"tr-0252"},{"w":"ne zaman","r":"네 자만","ko":"언제","lv":"일상","pos":"부사·의문사","sub":"","extra":"","ex":"Ne zaman açılıyor?","exKo":"언제 열어요?","id":"tr-0253"},{"w":"hangi","r":"한기","ko":"어느","lv":"쇼핑","pos":"부사·의문사","sub":"","extra":"","ex":"Hangi beden?","exKo":"어느 사이즈요?","id":"tr-0254"},{"w":"evet","r":"에베트","ko":"네","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Evet, lütfen.","exKo":"네, 부탁해요.","id":"tr-0255"},{"w":"hayır","r":"하이르","ko":"아니요","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Hayır, teşekkürler.","exKo":"아니요, 괜찮아요.","id":"tr-0256"},{"w":"belki","r":"벨키","ko":"아마도","lv":"일상","pos":"부사·의문사","sub":"","extra":"","ex":"Belki yarın gelirim.","exKo":"아마 내일 갈게요.","id":"tr-0257"},{"w":"hemen","r":"헤멘","ko":"바로, 즉시","lv":"긴급","pos":"부사·의문사","sub":"","extra":"","ex":"Hemen geliyorum.","exKo":"바로 갈게요.","id":"tr-0258"},{"w":"yine","r":"예네","ko":"다시, 또","lv":"일상","pos":"부사·의문사","sub":"","extra":"","ex":"Yine gelir misiniz?","exKo":"다시 와 주시겠어요?","id":"tr-0259"},{"w":"tekrar","r":"테크라르","ko":"다시","lv":"기초","pos":"부사·의문사","sub":"","extra":"","ex":"Tekrar eder misiniz?","exKo":"다시 한 번 말해 주시겠어요?","id":"tr-0260"},{"w":"birlikte","r":"비를릭테","ko":"함께","lv":"일상","pos":"부사·의문사","sub":"","extra":"","ex":"Birlikte gidelim.","exKo":"같이 가요.","id":"tr-0261"},{"w":"ayrı","r":"아이르","ko":"따로","lv":"식당","pos":"부사·의문사","sub":"","extra":"","ex":"Ayrı, lütfen.","exKo":"따로 계산해 주세요.","id":"tr-0262"},{"w":"gerçekten","r":"게르체크텐","ko":"정말로","lv":"일상","pos":"부사·의문사","sub":"","extra":"","ex":"Gerçekten çok güzel.","exKo":"정말 아주 아름다워요.","id":"tr-0263"},{"w":"oldukça","r":"올두크차","ko":"꽤","lv":"일상","pos":"부사·의문사","sub":"","extra":"","ex":"Oldukça iyi.","exKo":"꽤 괜찮아요.","id":"tr-0264"},{"w":"artık","r":"아르틱","ko":"이제, 더 이상","lv":"일상","pos":"부사·의문사","sub":"","extra":"","ex":"Artık anladım.","exKo":"이제 이해했어요.","id":"tr-0265"},{"w":"ile","r":"일레","ko":"~와/과, ~로","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Arkadaşım ile geldim.","exKo":"친구와 왔어요.","id":"tr-0266"},{"w":"için","r":"이친","ko":"~을 위해, ~에 대해","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Senin için aldım.","exKo":"너를 위해 샀어요.","id":"tr-0267"},{"w":"gibi","r":"기비","ko":"~처럼, ~같은","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"İstanbul çok güzel, cennet gibi.","exKo":"이스탄불은 아주 아름다워요, 천국 같아요.","id":"tr-0268"},{"w":"kadar","r":"카다르","ko":"~까지, ~만큼","lv":"쇼핑","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Ne kadar?","exKo":"얼마예요?","id":"tr-0269"},{"w":"sonra","r":"손라","ko":"~후에","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Yemekten sonra gelirim.","exKo":"식사 후에 갈게요.","id":"tr-0270"},{"w":"önce","r":"온제","ko":"~전에","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Saat üçten önce gelin.","exKo":"3시 전에 오세요.","id":"tr-0271"},{"w":"ama","r":"아마","ko":"하지만","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Güzel ama pahalı.","exKo":"예쁘지만 비싸요.","id":"tr-0272"},{"w":"ve","r":"베","ko":"그리고, ~와","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Çay ve kahve var.","exKo":"차와 커피 있어요.","id":"tr-0273"},{"w":"veya","r":"베야","ko":"또는","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Çay veya kahve?","exKo":"차 아니면 커피?","id":"tr-0274"},{"w":"çünkü","r":"춘퀴","ko":"왜냐하면","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Gelemem, çünkü işim var.","exKo":"못 가요, 일이 있거든요.","id":"tr-0275"},{"w":"fakat","r":"파캇","ko":"그러나","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Fakat biraz pahalı.","exKo":"그런데 조금 비싸요.","id":"tr-0276"},{"w":"yani","r":"야니","ko":"즉, 그러니까","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Yani anlamadım.","exKo":"그러니까 이해가 안 돼요.","id":"tr-0277"},{"w":"o yüzden","r":"오 유즈덴","ko":"그래서","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"O yüzden geç kaldım.","exKo":"그래서 늦었어요.","id":"tr-0278"},{"w":"merhaba","r":"메르하바","ko":"안녕하세요","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Merhaba, nasılsınız?","exKo":"안녕하세요, 어떻게 지내세요?","id":"tr-0279"},{"w":"günaydın","r":"귀나이든","ko":"좋은 아침","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Günaydın, iyi günler.","exKo":"좋은 아침이에요, 좋은 하루 보내세요.","id":"tr-0280"},{"w":"iyi akşamlar","r":"이이 악솸라르","ko":"좋은 저녁이에요","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"İyi akşamlar!","exKo":"좋은 저녁 보내세요!","id":"tr-0281"},{"w":"iyi geceler","r":"이이 게젤레르","ko":"안녕히 주무세요","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"İyi geceler.","exKo":"안녕히 주무세요.","id":"tr-0282"},{"w":"hoşça kalın","r":"호슈차 칼른","ko":"안녕히 계세요","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Hoşça kalın, görüşürüz!","exKo":"안녕히 계세요, 또 봐요!","id":"tr-0283"},{"w":"görüşürüz","r":"괴뤼쉬뤼즈","ko":"또 만나요","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Yarın görüşürüz.","exKo":"내일 봐요.","id":"tr-0284"},{"w":"teşekkür ederim","r":"테셰퀴르 에데림","ko":"감사합니다","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Teşekkür ederim.","exKo":"감사합니다.","id":"tr-0285"},{"w":"sağ olun","r":"사올룬","ko":"고마워요","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Sağ olun, çok naziksiniz.","exKo":"고마워요, 아주 친절하시네요.","id":"tr-0286"},{"w":"özür dilerim","r":"외쥐르 딜레림","ko":"미안해요","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Özür dilerim, geç kaldım.","exKo":"미안해요, 늦었어요.","id":"tr-0287"},{"w":"affedersiniz","r":"아페데르시니즈","ko":"실례합니다","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Affedersiniz, otobüs nerede?","exKo":"실례지만, 버스가 어디예요?","id":"tr-0288"},{"w":"lütfen","r":"뤼트펜","ko":"부탁합니다, 제발","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Bir çay lütfen.","exKo":"차 한 잔 부탁해요.","id":"tr-0289"},{"w":"buyurun","r":"부유룬","ko":"여기요, 어서 오세요","lv":"식당","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Buyurun, buyurun!","exKo":"어서 오세요!","id":"tr-0290"},{"w":"tamam","r":"타맘","ko":"좋아요, 알겠어요","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Tamam, anladım.","exKo":"좋아요, 알겠어요.","id":"tr-0291"},{"w":"efendim","r":"에펜딤","ko":"네? 말씀하세요","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Efendim? Anlamadım.","exKo":"네? 못 알아들었어요.","id":"tr-0292"},{"w":"tabii","r":"타비","ko":"물론이죠","lv":"기초","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Tabii, yardım ederim.","exKo":"물론이죠, 도와드릴게요.","id":"tr-0293"},{"w":"inşallah","r":"인샬라","ko":"신의 뜻대로, 아마도","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"İnşallah yarın görüşürüz.","exKo":"되면 내일 봐요.","id":"tr-0294"},{"w":"maşallah","r":"마샬라","ko":"와, 멋지다","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Maşallah, çok güzel!","exKo":"와, 정말 예쁘네요!","id":"tr-0295"},{"w":"kolay gelsin","r":"콜라이 겔신","ko":"수고하세요","lv":"일상","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Kolay gelsin!","exKo":"수고하세요!","id":"tr-0296"},{"w":"afiyet olsun","r":"아피옛 올슨","ko":"맛있게 드세요","lv":"식당","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Afiyet olsun!","exKo":"맛있게 드세요!","id":"tr-0297"},{"w":"hoş geldiniz","r":"호슈 겔디니즈","ko":"환영합니다","lv":"식당","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Hoş geldiniz!","exKo":"어서 오세요!","id":"tr-0298"},{"w":"geçmiş olsun","r":"게치미쉬 올슨","ko":"쾌유하세요","lv":"긴급","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"Geçmiş olsun!","exKo":"빨리 나으세요!","id":"tr-0299"},{"w":"iyi yolculuklar","r":"이이 욜주루크라르","ko":"좋은 여행 되세요","lv":"교통","pos":"후치사·접속사·생활표현","sub":"","extra":"","ex":"İyi yolculuklar!","exKo":"좋은 여행 되세요!","id":"tr-0300"}]}</script>
+<script>
+(function(){
+  'use strict';
+  var D = JSON.parse(document.getElementById('app-data').textContent);
+  var M = D.meta, WORDS = D.words;
+  var LS_KEY = 'vocabAppendix:' + M.lang + ':learned:v1';
+  var CHUNK = 80;
+  var learned = new Set();
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw) { JSON.parse(raw).forEach(function(id){ learned.add(id); }); }
+  } catch (e) {}
+  function $(s){ return document.querySelector(s); }
+  var state = { pos: '전체', sub: '전체', lv: '전체', q: '', onlyUnknown: false, shown: CHUNK };
+  var el = {
+    search: $('#search'), clear: $('#clearSearch'), onlyUnknown: $('#onlyUnknown'),
+    posChips: $('#posChips'), subGroup: $('#subGroup'), subLabel: $('#subLabel'), subChips: $('#subChips'),
+    levelChips: $('#levelChips'), shownCount: $('#shownCount'), resetAll: $('#resetAll'),
+    list: $('#list'), empty: $('#empty'), moreBtn: $('#moreBtn'), learnCount: $('#learnCount'), learnBar: $('#learnBar'),
+    stats: $('#stats')
+  };
+  var posOrder = ['전체'].concat(M.poses);
+  var lvOrder = ['전체'].concat(M.levels);
+  var subCfg = (M.subs && M.subs[state.pos]) ? M.subs[state.pos] : null;
+  var subOrder = subCfg ? ['전체'].concat(subCfg.order) : null;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function norm(s){
+    s = String(s || '').toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    return s;
+  }
+  WORDS.forEach(function(w){
+    w._hay = norm([w.w, w.r, w.ko, w.extra, w.ex, w.exKo].join(' '));
+  });
+  function matchesQuery(w, tokens){
+    for (var i = 0; i < tokens.length; i++) {
+      if (w._hay.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+  function filtered(){
+    var tokens = norm(state.q).split(/\s+/).filter(Boolean);
+    return WORDS.filter(function(w){
+      if (state.pos !== '전체' && w.pos !== state.pos) return false;
+      if (state.sub !== '전체' && w.sub !== state.sub) return false;
+      if (state.lv !== '전체' && w.lv !== state.lv) return false;
+      if (state.onlyUnknown && learned.has(w.id)) return false;
+      if (tokens.length && !matchesQuery(w, tokens)) return false;
+      return true;
+    });
+  }
+  function renderPosChips(){
+    var html = '';
+    posOrder.forEach(function(p){
+      var count = p === '전체' ? WORDS.length : (M.posCounts[p] || 0);
+      html += '<button type="button" class="chip" data-val="' + esc(p) + '" aria-pressed="' + (p === state.pos ? 'true' : 'false') + '">' +
+        esc(p) + '<span class="n">' + count + '</span></button>';
+    });
+    el.posChips.innerHTML = html;
+  }
+  function renderSubChips(){
+    var cfg = (M.subs && M.subs[state.pos]) ? M.subs[state.pos] : null;
+    if (!cfg) { el.subGroup.hidden = true; el.subChips.innerHTML = ''; return; }
+    el.subGroup.hidden = false;
+    el.subLabel.textContent = cfg.label || '세부 분류';
+    var counts = (M.subCounts && M.subCounts[state.pos]) || {};
+    var total = M.posCounts[state.pos] || 0;
+    var html = '<button type="button" class="chip" data-val="전체" aria-pressed="' + (state.sub === '전체' ? 'true' : 'false') + '">전체<span class="n">' + total + '</span></button>';
+    cfg.order.forEach(function(s){
+      html += '<button type="button" class="chip" data-val="' + esc(s) + '" aria-pressed="' + (state.sub === s ? 'true' : 'false') + '">' +
+        esc(s) + '<span class="n">' + (counts[s] || 0) + '</span></button>';
+    });
+    el.subChips.innerHTML = html;
+  }
+  function renderLevelChips(){
+    var html = '';
+    lvOrder.forEach(function(l){
+      var count = l === '전체' ? WORDS.length : (M.lvCounts[l] || 0);
+      html += '<button type="button" class="chip" data-val="' + esc(l) + '" aria-pressed="' + (l === state.lv ? 'true' : 'false') + '">' +
+        esc(l) + '<span class="n">' + count + '</span></button>';
+    });
+    el.levelChips.innerHTML = html;
+  }
+  function cardHtml(w){
+    var isLearned = learned.has(w.id);
+    var badges = '<span class="badge pos">' + esc(w.pos) + '</span>' +
+      '<span class="badge lv">' + esc(w.lv) + '</span>' +
+      (w.sub ? '<span class="badge sub">' + esc(w.sub) + '</span>' : '');
+    return '<article class="word-card' + (isLearned ? ' learned' : '') + '" data-id="' + esc(w.id) + '">' +
+      '<div class="word-main">' +
+        '<div class="word-head"><span class="w">' + esc(w.w) + '</span><span class="r">' + esc(w.r) + '</span></div>' +
+        '<div class="badges">' + badges + '</div>' +
+        '<p class="ko">' + esc(w.ko) + '</p>' +
+        '<p class="ex">' + esc(w.ex) + '</p>' +
+        '<p class="ex-ko">' + esc(w.exKo) + '</p>' +
+        (w.extra ? '<p class="extra-note">' + esc(w.extra) + '</p>' : '') +
+      '</div>' +
+      '<button type="button" class="check" aria-pressed="' + (isLearned ? 'true' : 'false') + '" aria-label="' + esc(w.w) + ' 외웠음 표시">' +
+        '<span class="ic">' + (isLearned ? '✓' : '○') + '</span><span>외웠음</span></button>' +
+    '</article>';
+  }
+  function activeFilter(){
+    return state.pos !== '전체' || state.sub !== '전체' || state.lv !== '전체' || state.q !== '' || state.onlyUnknown;
+  }
+  function render(){
+    var list = filtered();
+    var shown = list.slice(0, state.shown);
+    el.list.innerHTML = shown.map(cardHtml).join('');
+    el.shownCount.textContent = list.length === 0 ? '0개 표시' : (list.length > shown.length
+      ? '전체 ' + list.length + '개 중 ' + shown.length + '개 표시'
+      : list.length + '개 표시');
+    el.empty.hidden = list.length !== 0;
+    if (list.length > shown.length) {
+      el.moreBtn.hidden = false;
+      el.moreBtn.textContent = '더 보기 (' + (list.length - shown.length) + '개 남음)';
+    } else {
+      el.moreBtn.hidden = true;
+    }
+    el.resetAll.hidden = !activeFilter();
+  }
+  function updateProgress(){
+    var c = 0;
+    WORDS.forEach(function(w){ if (learned.has(w.id)) c++; });
+    el.learnCount.textContent = '외웠음 ' + c + ' / ' + WORDS.length;
+    el.learnBar.style.width = (WORDS.length ? Math.round(c / WORDS.length * 100) : 0) + '%';
+  }
+  function save(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(Array.from(learned))); } catch (e) {}
+  }
+  function setChipPressed(container, val){
+    Array.prototype.forEach.call(container.querySelectorAll('.chip'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-val') === val ? 'true' : 'false');
+    });
+  }
+  el.posChips.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    state.pos = b.getAttribute('data-val'); state.sub = '전체'; state.shown = CHUNK;
+    setChipPressed(el.posChips, state.pos);
+    renderSubChips(); render();
+  });
+  el.subChips.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    state.sub = b.getAttribute('data-val'); state.shown = CHUNK;
+    setChipPressed(el.subChips, state.sub); render();
+  });
+  el.levelChips.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    state.lv = b.getAttribute('data-val'); state.shown = CHUNK;
+    setChipPressed(el.levelChips, state.lv); render();
+  });
+  el.search.addEventListener('input', function(){
+    state.q = el.search.value.trim(); state.shown = CHUNK;
+    el.clear.hidden = el.search.value === '';
+    render();
+  });
+  el.clear.addEventListener('click', function(){
+    el.search.value = ''; state.q = ''; state.shown = CHUNK; el.clear.hidden = true; render(); el.search.focus();
+  });
+  el.onlyUnknown.addEventListener('change', function(){
+    state.onlyUnknown = el.onlyUnknown.checked; state.shown = CHUNK; render();
+  });
+  el.moreBtn.addEventListener('click', function(){ state.shown += CHUNK; render(); });
+  el.resetAll.addEventListener('click', function(){
+    state.pos = '전체'; state.sub = '전체'; state.lv = '전체'; state.q = ''; state.onlyUnknown = false; state.shown = CHUNK;
+    el.search.value = ''; el.clear.hidden = true; el.onlyUnknown.checked = false;
+    setChipPressed(el.posChips, '전체'); renderSubChips(); setChipPressed(el.levelChips, '전체'); render();
+  });
+  el.list.addEventListener('click', function(e){
+    var btn = e.target.closest('.check'); if (!btn) return;
+    var card = btn.closest('.word-card'); if (!card) return;
+    var id = card.getAttribute('data-id');
+    var on = !learned.has(id);
+    if (on) learned.add(id); else learned.delete(id);
+    save(); updateProgress();
+    if (state.onlyUnknown) { render(); return; }
+    card.classList.toggle('learned', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.querySelector('.ic').textContent = on ? '✓' : '○';
+  });
+
+  // header stats
+  el.stats.innerHTML =
+    '<span class="stat">총 <b>' + WORDS.length + '</b>단어</span>' +
+    '<span class="stat">품사 <b>' + M.poses.length + '</b>종</span>' +
+    '<span class="stat">' + esc(M.levelLabel) + ' <b>' + M.levels.length + '</b>단계</span>' +
+    '<span class="stat">예문 <b>' + WORDS.length + '</b>개</span>';
+
+  renderPosChips(); renderSubChips(); renderLevelChips(); updateProgress(); render();
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});});}</script>
+<script src="../shared/study-enhancer.js"></script>
+</body>
+</html>

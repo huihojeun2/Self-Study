@@ -493,6 +493,114 @@ a.btn{margin-top:12px}
   .kanji-rows{grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:28px}
   .dday-card{padding:24px 22px 20px}
 }
+
+/* ============ writing practice (tablet handwriting + stroke order) ============ */
+body.wr-lock{overflow:hidden}
+.wr-wrap{position:fixed; inset:0; z-index:90; display:flex; align-items:stretch; justify-content:center}
+.wr-backdrop{position:absolute; inset:0; background:rgb(0 0 0 / .5)}
+.wr-panel{position:relative; width:100%; max-width:620px; margin:0 auto; background:var(--ground); color:var(--text);
+  display:flex; flex-direction:column; gap:10px; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 18px 60px rgb(0 0 0 / .28)}
+@media (min-width:680px){
+  .wr-wrap{align-items:center; padding:18px}
+  .wr-panel{max-height:calc(100dvh - 36px); border-radius:22px; padding:18px 20px 20px}
+}
+.wr-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.wr-cat{font-size:12px; font-weight:700; color:var(--quiet)}
+.wr-titlerow{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-top:2px}
+.wr-title{font-size:36px; font-weight:700; line-height:1.1}
+.wr-sub{font-size:13px; font-weight:600; color:var(--quiet); line-height:1.45}
+.wr-tip{margin:0; font-size:12.5px; color:var(--quiet); line-height:1.5}
+.wr-close{appearance:none; border:0; width:44px; height:44px; flex:none; border-radius:50%; background:var(--fill); color:var(--text);
+  font-size:17px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center}
+.wr-close:active{transform:scale(.95)}
+.wr-nav{display:flex; align-items:center; gap:8px}
+.wr-navbtn{appearance:none; border:0; background:var(--fill); color:var(--text); font-family:inherit; font-size:13.5px; font-weight:700;
+  min-height:40px; padding:0 14px; border-radius:11px; cursor:pointer; flex:none}
+.wr-navbtn:active{transform:scale(.96)}
+.wr-navbtn:disabled{opacity:.4; cursor:default}
+.wr-pos{flex:1; text-align:center; font-size:12.5px; font-weight:700; color:var(--quiet); font-variant-numeric:tabular-nums}
+.wr-modes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; background:var(--fill); border-radius:14px; padding:4px}
+.wr-modes button{appearance:none; border:0; background:transparent; color:var(--quiet); font-family:inherit; font-size:12.5px; font-weight:700;
+  min-height:44px; padding:4px 2px; border-radius:11px; cursor:pointer; transition:background .12s ease-out, color .12s ease-out}
+.wr-modes button[aria-pressed="true"]{background:var(--card); color:var(--text); box-shadow:0 1px 4px rgb(0 0 0 / .08)}
+.wr-modes button:active{transform:scale(.97)}
+.wr-stage{display:flex; justify-content:center}
+.wr-pad{position:relative; width:100%; max-width:380px; aspect-ratio:1 / 1; background:#fff; border-radius:16px; overflow:hidden;
+  box-shadow:0 0 0 1.5px rgb(0 0 0 / .10); touch-action:none; -webkit-user-select:none; user-select:none}
+.wr-gridcv, .wr-cv{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none}
+.wr-guide{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;
+  color:#16181D; font-weight:600; line-height:1; opacity:.16; transition:opacity .15s ease-out; -webkit-user-select:none; user-select:none}
+.wr-hw{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; width:100%; max-width:380px; min-height:240px}
+.wr-hw-target{width:100%; display:flex; justify-content:center}
+.wr-hw-target svg{display:block; border-radius:16px; background:#fff; box-shadow:0 0 0 1.5px rgb(0 0 0 / .10)}
+.wr-hw-msg{font-size:13px; font-weight:600; color:var(--quiet); text-align:center; line-height:1.5; padding:14px 16px; background:var(--card); border-radius:12px}
+.wr-ctrl{display:flex; flex-direction:column; gap:8px; background:var(--card); border-radius:16px; padding:12px}
+.wr-optrow{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.wr-lab{font-size:11.5px; font-weight:700; color:var(--quiet); min-width:44px; flex:none}
+.wr-pill{display:flex; gap:2px; background:var(--fill); border-radius:11px; padding:3px; flex-wrap:wrap}
+.wr-pill button{appearance:none; border:0; background:transparent; color:var(--quiet); font-family:inherit; font-size:12.5px; font-weight:700;
+  min-height:38px; padding:0 11px; border-radius:9px; cursor:pointer; display:flex; align-items:center; gap:5px; white-space:nowrap}
+.wr-pill button[aria-pressed="true"]{background:var(--card); color:var(--text); box-shadow:0 1px 4px rgb(0 0 0 / .12)}
+.wr-pill button:disabled{opacity:.4; cursor:default}
+.wr-pill .dot{width:10px; height:10px; border-radius:50%; display:inline-block; box-shadow:inset 0 0 0 1px rgb(0 0 0 / .18)}
+.wr-pill .dot.ink{background:#16181D}
+.wr-pill .dot.navy{background:#1D3F8F}
+.wr-pill .dot.red{background:#C0281C}
+.wr-tools{display:flex; gap:8px; flex-wrap:wrap}
+.wr-tool{appearance:none; border:0; background:var(--fill); color:var(--text); font-family:inherit; font-size:13px; font-weight:700;
+  min-height:44px; padding:0 13px; border-radius:11px; cursor:pointer; flex:1 1 auto}
+.wr-tool:active{transform:scale(.97)}
+.wr-tool:disabled{opacity:.4; cursor:default}
+.wr-tool.wr-primary{background:var(--key); color:var(--on-key)}
+.wr-tool.wr-done[aria-pressed="true"]{background:var(--green-bg); color:var(--green)}
+.wr-tool.wr-mini{flex:none; min-height:40px; font-size:12.5px; padding:0 12px}
+.wr-stat{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12.5px; color:var(--quiet); font-weight:600; line-height:1.5}
+.wr-stat b{color:var(--text); font-weight:800}
+.wr-stat .wr-msg{flex-basis:100%; color:var(--text); font-weight:700}
+.wr-wordchips{display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:var(--card); border-radius:14px; padding:8px 10px}
+.wr-wordchips .wr-wlab{font-size:11.5px; font-weight:700; color:var(--quiet); margin-right:2px}
+.wr-wchip{appearance:none; border:0; background:var(--fill); color:var(--text); font-family:inherit; font-size:22px; font-weight:700;
+  min-width:44px; min-height:44px; padding:2px 8px; border-radius:11px; cursor:pointer; line-height:1.1}
+.wr-wchip[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.wr-wordinfo{font-size:12px; color:var(--quiet); font-weight:600; margin-left:2px}
+.wr-picker{display:flex; flex-direction:column; gap:8px}
+.wr-pickhead{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.wr-picklab{font-size:13px; font-weight:700}
+.wr-pickcap{font-size:11.5px; font-weight:600; color:var(--quiet)}
+.wr-groups{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px}
+.wr-groups::-webkit-scrollbar{display:none}
+.wr-gchip{flex:none; appearance:none; border:0; background:var(--fill); color:var(--text); font-family:inherit; font-size:12px; font-weight:700;
+  min-height:40px; padding:0 12px; border-radius:999px; cursor:pointer; white-space:nowrap}
+.wr-gchip[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.wr-chips{display:flex; flex-wrap:wrap; gap:5px; max-height:168px; overflow-y:auto; padding:2px; -webkit-overflow-scrolling:touch}
+.wr-chip{position:relative; appearance:none; border:0; background:var(--card); color:var(--text); font-family:inherit; font-size:21px; font-weight:600;
+  width:44px; height:44px; border-radius:10px; cursor:pointer; line-height:1; flex:none}
+.wr-chip[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.wr-chip.done::after{content:'✓'; position:absolute; top:1px; right:3px; font-size:10px; font-weight:800; color:var(--green)}
+.wr-chip[aria-pressed="true"].done::after{color:#9BE7B0}
+.wr-typebox{display:flex; align-items:center; gap:6px}
+.wr-input{flex:1; min-width:0; height:40px; border:0; border-radius:10px; background:var(--card); color:var(--text); font-family:inherit;
+  font-size:16px; font-weight:600; padding:0 12px; text-align:center}
+.wr-input::placeholder{color:var(--faint); font-size:12.5px; font-weight:600}
+
+/* entry points */
+.wr-entries{display:flex; gap:8px; flex-wrap:wrap}
+.wr-entries .btn{flex:1 1 140px; min-height:46px; font-size:13.5px; padding:0 12px}
+.kwrite{appearance:none; border:0; flex:none; width:40px; height:40px; border-radius:11px; background:var(--fill); color:var(--text);
+  font-size:16px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; margin-top:2px}
+.kwrite:active{transform:scale(.94)}
+.write-btn{appearance:none; border:0; background:var(--fill); color:var(--text); font-family:inherit; font-size:11.5px; font-weight:700;
+  min-height:34px; padding:0 12px; border-radius:999px; cursor:pointer; flex:none}
+.write-btn:active{transform:scale(.96)}
+.phrase-foot{display:flex; gap:8px; margin-top:8px}
+.wr-entry{appearance:none; border:0; width:100%; display:flex; align-items:center; gap:10px; margin-top:10px; padding:12px 15px;
+  border-radius:16px; background:var(--card); color:var(--text); font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer;
+  text-align:left; line-height:1.45}
+.wr-entry:active{transform:scale(.99)}
+.wr-entry .wr-entry-ic{font-size:20px; flex:none}
+.wr-entry small{display:block; font-size:11.5px; font-weight:600; color:var(--quiet)}
 </style>
 </head>
 <body>
@@ -571,6 +679,15 @@ a.btn{margin-top:12px}
       <p>오십음도 46자 · 탁음·요음 · 가나 퀴즈</p>
     </div>
 
+    <div class="card">
+      <h3 class="card-title">✍️ 가나 쓰기 연습장</h3>
+      <p class="card-cap">태블릿 펜·애플펜슬·손가락으로 직접 따라 쓰고, 획순 애니메이션과 한 획씩 테스트로 확인해요.</p>
+      <div class="wr-entries">
+        <button type="button" class="btn key" id="kanaWriteHira">히라가나 쓰기 연습</button>
+        <button type="button" class="btn fill" id="kanaWriteKata">가타카나 쓰기 연습</button>
+      </div>
+    </div>
+
     <div class="kana-cards">
       <div class="card">
         <h3 class="card-title">히라가나 46자</h3>
@@ -637,6 +754,7 @@ a.btn{margin-top:12px}
     </div>
 
     <div class="card">
+      <button type="button" class="btn fill block" id="kanjiWriteAll" style="margin-bottom:10px">✍️ 현재 주제 한자 쓰기 연습</button>
       <div class="seg" id="kanjiMode" role="group" aria-label="한자 학습 모드">
         <button type="button" data-kmode="list" aria-pressed="true">목록</button>
         <button type="button" data-kmode="card" aria-pressed="false">플래시카드</button>
@@ -917,9 +1035,121 @@ a.btn{margin-top:12px}
       <div class="sheet-ex-jp" id="sheetExJp" lang="ja"></div>
       <div class="sheet-ex-kr" id="sheetExKr"></div>
     </div>
+    <button type="button" class="btn key block" id="sheetWrite" style="margin-top:12px">✍️ 이 글자 쓰기 연습</button>
   </div>
 </div>
 
+<!-- ============ 쓰기 연습 (태블릿 필기 + 획순) ============ -->
+<div class="wr-wrap" id="wrWrap" hidden>
+  <div class="wr-backdrop" id="wrBackdrop"></div>
+  <section class="wr-panel" role="dialog" aria-modal="true" aria-labelledby="wrTitle">
+    <header class="wr-head">
+      <div class="wr-head-txt">
+        <div class="wr-cat" id="wrCat"></div>
+        <div class="wr-titlerow"><span class="wr-title" id="wrTitle" lang="ja">あ</span><span class="wr-sub" id="wrSub"></span></div>
+        <p class="wr-tip" id="wrTip" hidden></p>
+      </div>
+      <button type="button" class="wr-close" id="wrClose" aria-label="쓰기 연습 닫기">✕</button>
+    </header>
+
+    <div class="wr-wordchips" id="wrWordChips" hidden></div>
+
+    <div class="wr-nav">
+      <button type="button" class="wr-navbtn" id="wrPrev">← 이전</button>
+      <span class="wr-pos" id="wrPos">1 / 1</span>
+      <button type="button" class="wr-navbtn" id="wrNext">다음 →</button>
+    </div>
+
+    <div class="wr-modes" id="wrModes" role="group" aria-label="쓰기 연습 모드">
+      <button type="button" data-wmode="draw" aria-pressed="true">🖊 자유 연습</button>
+      <button type="button" data-wmode="stroke" aria-pressed="false">▶ 획순 보기</button>
+      <button type="button" data-wmode="quiz" aria-pressed="false">✍️ 획순 테스트</button>
+    </div>
+
+    <div class="wr-stage">
+      <div class="wr-pad" id="wrPad">
+        <canvas class="wr-gridcv" id="wrGridCv" aria-hidden="true"></canvas>
+        <div class="wr-guide" id="wrGuide" lang="ja" aria-hidden="true">あ</div>
+        <canvas class="wr-cv" id="wrCv" aria-label="따라 쓰는 캔버스"></canvas>
+      </div>
+      <div class="wr-hw" id="wrHw" hidden>
+        <div class="wr-hw-target" id="wrHwTarget"></div>
+        <div class="wr-hw-msg" id="wrHwMsg" hidden></div>
+      </div>
+    </div>
+
+    <div class="wr-ctrl" id="wrDrawCtrls">
+      <div class="wr-optrow">
+        <span class="wr-lab">격자</span>
+        <div class="wr-pill" id="wrGridSel" role="group" aria-label="원고지 격자">
+          <button type="button" data-grid="tian" aria-pressed="true">田자</button>
+          <button type="button" data-grid="mi" aria-pressed="false">米자</button>
+          <button type="button" data-grid="none" aria-pressed="false">없음</button>
+        </div>
+      </div>
+      <div class="wr-optrow">
+        <span class="wr-lab">본보기</span>
+        <div class="wr-pill" id="wrGuideSel" role="group" aria-label="본보기 글자 투명도">
+          <button type="button" data-guide="strong" aria-pressed="false">진하게</button>
+          <button type="button" data-guide="soft" aria-pressed="true">연하게</button>
+          <button type="button" data-guide="off" aria-pressed="false">숨기기</button>
+        </div>
+      </div>
+      <div class="wr-optrow">
+        <span class="wr-lab">펜</span>
+        <div class="wr-pill" id="wrColorSel" role="group" aria-label="펜 색상">
+          <button type="button" data-color="ink" aria-pressed="true"><i class="dot ink"></i>검정</button>
+          <button type="button" data-color="navy" aria-pressed="false"><i class="dot navy"></i>남색</button>
+          <button type="button" data-color="red" aria-pressed="false"><i class="dot red"></i>빨강</button>
+        </div>
+        <div class="wr-pill" id="wrWidthSel" role="group" aria-label="펜 굵기">
+          <button type="button" data-width="thin" aria-pressed="false">얇게</button>
+          <button type="button" data-width="normal" aria-pressed="true">보통</button>
+          <button type="button" data-width="thick" aria-pressed="false">굵게</button>
+        </div>
+      </div>
+      <div class="wr-tools">
+        <button type="button" class="wr-tool" id="wrUndo" disabled>↶ 실행 취소</button>
+        <button type="button" class="wr-tool" id="wrClear" disabled>전체 지우기</button>
+        <button type="button" class="wr-tool wr-done" id="wrDoneBtn" aria-pressed="false">연습 완료 ✓</button>
+      </div>
+    </div>
+
+    <div class="wr-ctrl" id="wrStrokeCtrls" hidden>
+      <div class="wr-tools">
+        <button type="button" class="wr-tool wr-primary" id="wrPlay">▶ 획순 보기</button>
+        <div class="wr-pill" id="wrSpeedSel" role="group" aria-label="애니메이션 속도">
+          <button type="button" data-speed="0.5" aria-pressed="false">0.5x</button>
+          <button type="button" data-speed="1" aria-pressed="true">1x</button>
+          <button type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
+        </div>
+        <button type="button" class="wr-tool wr-primary" id="wrQuizBtn">✍️ 획순 테스트</button>
+      </div>
+      <div class="wr-stat" id="wrHwStat"></div>
+    </div>
+
+    <div class="wr-ctrl" id="wrQuizCtrls" hidden>
+      <div class="wr-stat" id="wrQuizStat"></div>
+      <div class="wr-tools">
+        <button type="button" class="wr-tool" id="wrQuizHint">💡 힌트</button>
+        <button type="button" class="wr-tool" id="wrQuizRestart">↺ 다시 풀기</button>
+        <button type="button" class="wr-tool" id="wrQuizBack">▶ 획순 보기로</button>
+      </div>
+    </div>
+
+    <div class="wr-picker">
+      <div class="wr-pickhead"><span class="wr-picklab">글자 선택</span><span class="wr-pickcap" id="wrPickCap"></span></div>
+      <div class="wr-groups" id="wrGroups" role="group" aria-label="글자 묶음"></div>
+      <div class="wr-chips" id="wrChips"></div>
+      <div class="wr-typebox">
+        <span class="wr-lab">다른 글자</span>
+        <input id="wrType" class="wr-input" type="text" maxlength="1" placeholder="한 글자 입력해 열기" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button type="button" class="wr-tool wr-mini" id="wrTypeGo">열기</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="../vendor/hanzi-writer.min.js"></script>
 <script type="application/json" id="app-data">{"exam":{"date":"2027-12-05","title":"2027년 12월 5일 (일) · 제2회 JLPT N2","midTitle":"중간 목표 · 2027년 9~10월 일본 여행","midDesc":"여행 전까지 N4~N3 수준 현지인 기본 소통 완성"},"roadmap":[{"n":1,"months":"12~1월","title":"가나 완전 암기 + 기초 어순","desc":"히라가나·가타카나 46자와 탁음·요음, 그리고 기본 어순까지.","tab":"kana","items":[["s1-1","히라가나 46자 읽고 쓰기"],["s1-2","가타카나 46자 읽고 쓰기"],["s1-3","탁음·반탁음·요음 익히기"],["s1-4","헷갈리는 가나(シ/ツ·ソ/ン) 완벽 구분"],["s1-5","기본 어순(A は B です)과 です 문형 익히기"]]},{"n":2,"months":"2~4월","title":"N5·N4 기초 문법 + 기본 동사·형용사 활용","desc":"조사, 동사 ます형·て형, 형용사 활용과 N5·N4 어휘.","tab":"grammar","items":[["s2-1","조사 6개(は·が·を·に·で·へ) 구분해서 쓰기"],["s2-2","동사 3그룹 구분 + ます형 변환"],["s2-3","て형 변형 공식(음편 규칙 포함) 익히기"],["s2-4","い형용사 vs な형용사 활용"],["s2-5","N5·N4 핵심 어휘 1,000개 암기"]]},{"n":3,"months":"5~7월","title":"필수 상용한자 + N3 핵심 문법·어휘","desc":"상용한자 음독·훈독을 잡고 N3 문법·어휘로 올라가요.","tab":"kanji","items":[["s3-1","한자 탭 상용한자 221자 훈·음독 익히기"],["s3-2","한자암기박사 1권으로 상용한자 기초 1,000자 1회독"],["s3-3","Anki 설치 + JLPT 덱으로 간격 반복 시작"],["s3-4","N3 핵심 문법 정리"],["s3-5","N3 핵심 어휘 암기"]]},{"n":4,"months":"8~9월","title":"9~10월 일본 여행 대비 실전 회화·청해","desc":"여행 전까지 N4~N3 수준 현지인 기본 소통 완성.","tab":"travel","items":[["s4-1","여행 회화 탭 문장 33개 통암기"],["s4-2","식당·카페 롤플레이 (예약·주문·계산)"],["s4-3","쇼핑·편의점·길 찾기 롤플레이"],["s4-4","N3~N2 청해 집중 훈련"],["s4-5","자기소개·스몰토크 실전 연습"]]},{"n":5,"months":"10~12월","title":"N2 종합 · 독해 직독직해 · 기출 모의고사","desc":"시험 전까지 N2 기본서와 실전 모의고사로 마무리.","tab":"books","items":[["s5-1","N2 종합 기본서(해커스 한권합격) 1회독"],["s5-2","N2 필수 어휘·빈출 문법 정리"],["s5-3","N2 독해 지문 직독직해 반복"],["s5-4","실전 탭 승급 시험(N5→N4→N3→N2) 통과 + 모의고사 3회 이상"],["s5-5","취약 파트 오답 정리 + 시험 전날 준비물 체크"]]}],"rowLabels":["","k","s","t","n","h","m","y","r","w",""],"hiraRows":[["あ","い","う","え","お"],["か","き","く","け","こ"],["さ","し","す","せ","そ"],["た","ち","つ","て","と"],["な","に","ぬ","ね","の"],["は","ひ","ふ","へ","ほ"],["ま","み","む","め","も"],["や","","ゆ","","よ"],["ら","り","る","れ","ろ"],["わ","","","","を"],["ん","","","",""]],"kataRows":[["ア","イ","ウ","エ","オ"],["カ","キ","ク","ケ","コ"],["サ","シ","ス","セ","ソ"],["タ","チ","ツ","テ","ト"],["ナ","ニ","ヌ","ネ","ノ"],["ハ","ヒ","フ","ヘ","ホ"],["マ","ミ","ム","メ","モ"],["ヤ","","ユ","","ヨ"],["ラ","リ","ル","レ","ロ"],["ワ","","","","ヲ"],["ン","","","",""]],"hira":{"あ":["a","입을 크게 벌리고 ‘아’. 가로 → 세로 → 둥근 획 순서로 써요.","あめ","비"],"い":["i","왼쪽 짧은 획과 오른쪽 긴 획이 마주 봐요. ‘이’.","いぬ","개"],"う":["u","위의 짧은 점을 빼먹지 마세요. ‘우’.","うみ","바다"],"え":["e","‘에’. 아래 획이 꺾여 올라가는 모양에 주의해요.","えき","역"],"お":["o","‘오’. 오른쪽 위 점을 따로 찍어요.","おにぎり","주먹밥"],"か":["ka","‘카’. 오른쪽 위에 점(゛)이 붙으면 が(ga)예요.","かさ","우산"],"き":["ki","‘키’. 가로획 두 개가 특징이에요.","きのう","어제"],"く":["ku","‘쿠’. 한 획으로 꺾는 모양.","くも","구름"],"け":["ke","‘케’. 왼쪽 세로획에서 오른쪽으로 가로획이 나와요.","けいたい","휴대폰"],"こ":["ko","‘코’. 짧은 가로획 두 개.","こども","아이"],"さ":["sa","‘사’. 가로획과 아래 곡선을 구분해요.","さかな","생선"],"し":["shi","‘시’. 영어 she의 sh 소리. 한 획을 아래로 쭉 내렸다 올려요.","しお","소금"],"す":["su","‘스’. 가운데 세로획을 아래로 뻗어요.","すし","초밥"],"せ":["se","‘세’. 세로획 두 개를 가로획이 이어 줘요.","せんせい","선생님"],"そ":["so","‘소’. 위 짧은 획과 아래 곡선을 또박또박.","そら","하늘"],"た":["ta","‘타’. 왼쪽 획과 오른쪽 こ 모양을 구분해요.","たまご","계란"],"ち":["chi","‘치’. 숫자 5와 닮은 모양.","ちず","지도"],"つ":["tsu","‘쓰’. 작은 っ는 촉음이에요.","つくえ","책상"],"て":["te","‘테’. 한 획을 접어 내리는 모양.","て","손"],"と":["to","‘토’. 짧은 세로획과 아래로 감싸는 획.","とり","새"],"な":["na","‘나’. た와 비슷하지만 오른쪽 아래가 달라요.","なつ","여름"],"に":["ni","‘니’. 세로획 두 개와 가로획 두 개.","にく","고기"],"ぬ":["nu","‘누’. め에 꼬리를 더한 모양이에요.","ぬの","천(옷감)"],"ね":["ne","‘네’. ぬ보다 오른쪽 끝이 둥글게 돌아가요.","ねこ","고양이"],"の":["no","‘노’. 한 붓으로 도는 나선 모양.","のみもの","음료"],"は":["ha","‘하’. 왼쪽 세로획과 오른쪽 둥근 부분.","はな","꽃"],"ひ":["hi","‘히’. 부드러운 곡선 하나로 이뤄져요.","ひと","사람"],"ふ":["fu","‘후’. 한국어 ㅎ·ㅍ 사이의 가벼운 소리(양순음).","ふね","배(선박)"],"へ":["he","‘헤’. 지붕처럼 위로 올라갔다 내려와요.","へや","방"],"ほ":["ho","‘호’. は와 비슷하되 위에 가로획이 하나 더.","ほん","책"],"ま":["ma","‘마’. 가로획 두 개를 위아래로 그어요.","まち","동네"],"み":["mi","‘미’. 위 가로획과 아래 곡선의 연결.","みみ","귀"],"む":["mu","‘무’. 가운데 가로획을 잊지 마세요.","むし","벌레"],"め":["me","‘메’. ぬ에서 꼬리를 뺀 모양이에요.","め","눈"],"も":["mo","‘모’. 세로획을 가로획 두 개가 관통해요.","もの","물건"],"や":["ya","‘야’. 가로획 뒤로 둥글게 감아 내려요.","やま","산"],"ゆ":["yu","‘유’. 세로획과 둥근 원 부분.","ゆき","눈(날씨)"],"よ":["yo","‘요’. 가로획과 아래로 내려가는 획.","よる","밤"],"ら":["ra","‘라’. 위 가로획과 아래 둥근 획이 떨어져 있어요.","らいねん","내년"],"り":["ri","‘리’. 세로획 두 개, 왼쪽이 짧아요.","りんご","사과"],"る":["ru","‘루’. ろ에 작은 고리를 더한 모양.","るす","부재(집 비움)"],"れ":["re","‘레’. ね와 비슷하지만 오른쪽이 꺾여 있어요.","れんしゅう","연습"],"ろ":["ro","‘로’. る에서 끝 고리만 뺀 모양.","ろうか","복도"],"わ":["wa","‘와’. ね·れ와 닮은 곡선, 끝이 둥글어요.","わたし","나"],"を":["o","조사로만 써요. ‘오’로 읽으며 목적어 뒤에 붙어요. (로마자로는 wo로 적기도 해요)","みずを のむ","물을 마시다"],"ん":["n","받침 ㄴ·ㅇ처럼 ‘응’. 단어 중간이나 끝에 와요.","ほん","책"]},"kata":{"ア":["a","히라가나 あ의 앞부분만 남긴 모양.","アイス","아이스크림"],"イ":["i","히라가나 い의 왼쪽 부분.","イタリア","이탈리아"],"ウ":["u","히라가나 う의 위쪽 점을 크게 쓴 느낌.","ウイスキー","위스키"],"エ":["e","한자 工(공)처럼 생겼어요.","エレベーター","엘리베이터"],"オ":["o","히라가나 お의 왼쪽 부분.","オレンジ","오렌지"],"カ":["ka","히라가나 か의 왼쪽 부분을 떼어낸 모양.","カメラ","카메라"],"キ":["ki","가로획 두 개와 세로획. き의 윗부분과 비슷.","キロ","킬로"],"ク":["ku","한 획으로 꺾이는 모양. ケ와 헷갈리지 않게.","クラス","클래스"],"ケ":["ke","첫 획이 짧게 왼쪽 아래로 내려와요.","ケーキ","케이크"],"コ":["ko","가로획 두 개와 오른쪽 세로획.","コーヒー","커피"],"サ":["sa","세로획 두 개를 가로획이 관통해요.","サッカー","축구"],"シ":["shi","점 2개가 세로 방향(왼쪽 위→아래), 마지막 획은 아래→위로 올려요. ツ와 비교!","シャツ","셔츠"],"ス":["su","가로획에서 대각선으로 내려 꺾어요.","スープ","수프"],"セ":["se","가로획과 꺾여 내려가는 세로획.","セーター","스웨터"],"ソ":["so","점이 위에 하나, 마지막 획이 위→아래로 내려와요. ン과 비교!","ソファ","소파"],"タ":["ta","ク에 가로획 하나를 더했어요.","タクシー","택시"],"チ":["chi","가로획이 비스듬하고 세로획이 휘어져요.","チケット","티켓"],"ツ":["tsu","점 2개가 가로 방향(위에 나란히), 마지막 획은 위→아래로 크게 내려요. シ와 비교!","ツアー","투어"],"テ":["te","가로획 아래 세로획이 옆으로 꺾여요.","テレビ","텔레비전"],"ト":["to","세로획 하나와 짧은 삐침.","トマト","토마토"],"ナ":["na","가로획과 대각선 내려침.","ナイフ","나이프"],"ニ":["ni","가로획 두 개. 히라가나 に의 오른쪽과 비슷.","ニュース","뉴스"],"ヌ":["nu","ㄱ자처럼 꺾이는 모양, 끝에 짧은 삐침.","ヌードル","누들"],"ネ":["ne","ㅈ 모양에 짧은 삐침이 있어요.","ネット","인터넷·넷"],"ノ":["no","대각선 한 획.","ノート","노트"],"ハ":["ha","한 획을 좌우로 벌려 그은 모양.","ハンバーガー","햄버거"],"ヒ":["hi","가로획과 위로 꺾이는 획.","ヒーター","히터"],"フ":["fu","한 획을 오른쪽 위에서 꺾어 내려요.","フルーツ","과일"],"ヘ":["he","히라가나 へ와 거의 같은 모양.","ヘルメット","헬멧"],"ホ":["ho","세로획 양옆에 짧은 획 두 개. 木(나무)과 비슷.","ホテル","호텔"],"マ":["ma","가로획에서 대각선으로 내려와 위로 튀어요.","マンガ","만화"],"ミ":["mi","가로획 세 개가 점점 짧아져요.","ミルク","우유"],"ム":["mu","대각선 꺾임과 아래 짧은 획.","ムード","무드"],"メ":["me","두 대각선이 교차해요.","メール","메일"],"モ":["mo","가로획 두 개와 세로획, 위 가로획이 길어요.","モデル","모델"],"ヤ":["ya","가로획에서 오른쪽 아래로 꺾여요.","ダイヤ","다이아몬드"],"ユ":["yu","가로획과 세로획이 U자처럼 이어져요.","ユーザー","사용자"],"ヨ":["yo","가로획 세 개와 왼쪽 세로획.","ヨーグルト","요거트"],"ラ":["ra","위 짧은 획과 아래 꺾임.","ラーメン","라면"],"リ":["ri","세로획 두 개, 왼쪽이 짧고 오른쪽이 길어요.","リスト","리스트"],"ル":["ru","두 획이 벌어지고 끝이 위로 꺾여요.","ルール","규칙"],"レ":["re","한 획이 L자처럼 꺾여요.","レストラン","레스토랑"],"ロ":["ro","네모 박스 모양.","ロボット","로봇"],"ワ":["wa","세로획과 아래를 감싸는 획. フ와 비교해요.","ワイン","와인"],"ヲ":["o","조사 を의 가타카나꼴. 실전에서는 거의 쓰지 않아요.","ヲ","조사 を의 가타카나꼴"],"ン":["n","점이 아래에 하나, 마지막 획이 왼쪽 아래→오른쪽 위로 올라가요. ソ와 비교!","パン","빵"]},"dakuon":[{"label":"が행","base":"か행 + ゛","cells":[["が","ga"],["ぎ","gi"],["ぐ","gu"],["げ","ge"],["ご","go"]]},{"label":"ざ행","base":"さ행 + ゛","cells":[["ざ","za"],["じ","ji"],["ず","zu"],["ぜ","ze"],["ぞ","zo"]]},{"label":"だ행","base":"た행 + ゛ · ぢ·づ 드묾","cells":[["だ","da"],["ぢ","ji"],["づ","zu"],["で","de"],["ど","do"]]},{"label":"ば행","base":"は행 + ゛","cells":[["ば","ba"],["び","bi"],["ぶ","bu"],["べ","be"],["ぼ","bo"]]},{"label":"ぱ행","base":"は행 + ゜ (반탁음)","cells":[["ぱ","pa"],["ぴ","pi"],["ぷ","pu"],["ぺ","pe"],["ぽ","po"]]}],"yoon":[["きゃ","kya"],["きゅ","kyu"],["きょ","kyo"],["しゃ","sha"],["しゅ","shu"],["しょ","sho"],["ちゃ","cha"],["ちゅ","chu"],["ちょ","cho"],["にゃ","nya"],["にゅ","nyu"],["にょ","nyo"],["ひゃ","hya"],["ひゅ","hyu"],["ひょ","hyo"],["みゃ","mya"],["みゅ","myu"],["みょ","myo"],["りゃ","rya"],["りゅ","ryu"],["りょ","ryo"],["ぎゃ","gya"],["ぎゅ","gyu"],["ぎょ","gyo"],["じゃ","ja"],["じゅ","ju"],["じょ","jo"],["びゃ","bya"],["びゅ","byu"],["びょ","byo"],["ぴゃ","pya"],["ぴゅ","pyu"],["ぴょ","pyo"]],"kanji":[{"id":"num","name":"숫자","list":[{"k":"一","kr":"한 일","on":"イチ","kun":"ひと(つ)","words":[["一つ","ひとつ","하나"],["一月","いちがつ","1월"]]},{"k":"二","kr":"두 이","on":"ニ","kun":"ふた(つ)","words":[["二つ","ふたつ","둘"],["二時","にじ","2시"]]},{"k":"三","kr":"석 삼","on":"サン","kun":"みっ(つ)","words":[["三つ","みっつ","셋"],["三時","さんじ","3시"]]},{"k":"四","kr":"넉 사","on":"シ","kun":"よん·よっ(つ)","words":[["四時","よじ","4시"],["四つ","よっつ","넷"]]},{"k":"五","kr":"다섯 오","on":"ゴ","kun":"いつ(つ)","words":[["五時","ごじ","5시"],["五つ","いつつ","다섯"]]},{"k":"六","kr":"여섯 륙","on":"ロク","kun":"むっ(つ)","words":[["六時","ろくじ","6시"],["六つ","むっつ","여섯"]]},{"k":"七","kr":"일곱 칠","on":"シチ","kun":"なな(つ)","words":[["七時","しちじ","7시"],["七つ","ななつ","일곱"]]},{"k":"八","kr":"여덟 팔","on":"ハチ","kun":"やっ(つ)","words":[["八時","はちじ","8시"],["八つ","やっつ","여덟"]]},{"k":"九","kr":"아홉 구","on":"キュウ","kun":"ここの(つ)","words":[["九時","くじ","9시"],["九つ","ここのつ","아홉"]]},{"k":"十","kr":"열 십","on":"ジュウ","kun":"とお","words":[["十時","じゅうじ","10시"],["十日","とおか","10일"]]},{"k":"百","kr":"일백 백","on":"ヒャク","kun":"—","words":[["百円","ひゃくえん","100엔"],["三百","さんびゃく","300"]]},{"k":"千","kr":"일천 천","on":"セン","kun":"ち","words":[["千円","せんえん","1,000엔"],["三千","さんぜん","3,000"]]}]},{"id":"time","name":"시간·달력","list":[{"k":"年","kr":"해 년","on":"ネン","kun":"とし","words":[["今年","ことし","올해"],["来年","らいねん","내년"]]},{"k":"月","kr":"달 월","on":"ゲツ·ガツ","kun":"つき","words":[["月曜日","げつようび","월요일"],["一月","いちがつ","1월"]]},{"k":"日","kr":"날 일","on":"ニチ·ジツ","kun":"ひ·か","words":[["日曜日","にちようび","일요일"],["今日","きょう","오늘"]]},{"k":"時","kr":"때 시","on":"ジ","kun":"とき","words":[["時間","じかん","시간"],["何時","なんじ","몇 시"]]},{"k":"分","kr":"나눌 분","on":"フン·ブン","kun":"わ(ける)","words":[["五分","ごふん","5분"],["分かる","わかる","알다"]]},{"k":"半","kr":"반 반","on":"ハン","kun":"なか(ば)","words":[["三時半","さんじはん","3시 반"],["半分","はんぶん","절반"]]},{"k":"今","kr":"이제 금","on":"コン","kun":"いま","words":[["今","いま","지금"],["今日","きょう","오늘"]]},{"k":"毎","kr":"매양 매","on":"マイ","kun":"—","words":[["毎日","まいにち","매일"],["毎朝","まいあさ","매일 아침"]]},{"k":"曜","kr":"요일 요","on":"ヨウ","kun":"—","words":[["曜日","ようび","요일"],["日曜日","にちようび","일요일"]]}]},{"id":"people","name":"사람·가족","list":[{"k":"人","kr":"사람 인","on":"ジン·ニン","kun":"ひと","words":[["日本人","にほんじん","일본인"],["一人","ひとり","혼자"]]},{"k":"私","kr":"나 사","on":"シ","kun":"わたし","words":[["私","わたし","나"],["私立","しりつ","사립"]]},{"k":"友","kr":"벗 우","on":"ユウ","kun":"とも","words":[["友達","ともだち","친구"],["友人","ゆうじん","친구"]]},{"k":"先","kr":"먼저 선","on":"セン","kun":"さき","words":[["先生","せんせい","선생님"],["先週","せんしゅう","지난주"]]},{"k":"生","kr":"날 생","on":"セイ","kun":"い(きる)·う(まれる)","words":[["学生","がくせい","학생"],["生まれる","うまれる","태어나다"]]},{"k":"名","kr":"이름 명","on":"メイ","kun":"な","words":[["名前","なまえ","이름"],["有名","ゆうめい","유명함"]]},{"k":"女","kr":"여자 녀","on":"ジョ","kun":"おんな","words":[["女の子","おんなのこ","여자아이"],["女性","じょせい","여성"]]},{"k":"男","kr":"남자 남","on":"ダン","kun":"おとこ","words":[["男の子","おとこのこ","남자아이"],["男性","だんせい","남성"]]},{"k":"子","kr":"아들 자","on":"シ","kun":"こ","words":[["子ども","こども","아이"],["お菓子","おかし","과자"]]},{"k":"家","kr":"집 가","on":"カ","kun":"いえ","words":[["家族","かぞく","가족"],["家","いえ","집"]]},{"k":"韓","kr":"나라 한","on":"カン","kun":"—","words":[["韓国","かんこく","한국"],["韓国人","かんこくじん","한국인"]]}]},{"id":"nature","name":"자연·날씨","list":[{"k":"天","kr":"하늘 천","on":"テン","kun":"あま·あめ","words":[["天気","てんき","날씨"],["天国","てんごく","천국"]]},{"k":"気","kr":"기운 기","on":"キ","kun":"—","words":[["元気","げんき","기운·건강"],["天気","てんき","날씨"]]},{"k":"雨","kr":"비 우","on":"ウ","kun":"あめ","words":[["雨","あめ","비"],["大雨","おおあめ","큰비"]]},{"k":"雪","kr":"눈 설","on":"セツ","kun":"ゆき","words":[["雪","ゆき","눈"],["雪山","ゆきやま","설산"]]},{"k":"風","kr":"바람 풍","on":"フウ","kun":"かぜ","words":[["風","かぜ","바람"],["台風","たいふう","태풍"]]},{"k":"山","kr":"뫼 산","on":"サン","kun":"やま","words":[["山","やま","산"],["富士山","ふじさん","후지산"]]},{"k":"川","kr":"내 천","on":"セン","kun":"かわ","words":[["川","かわ","강·개울"],["小川","おがわ","개울"]]},{"k":"水","kr":"물 수","on":"スイ","kun":"みず","words":[["水","みず","물"],["水曜日","すいようび","수요일"]]},{"k":"火","kr":"불 화","on":"カ","kun":"ひ","words":[["火曜日","かようび","화요일"],["花火","はなび","불꽃놀이"]]},{"k":"花","kr":"꽃 화","on":"カ","kun":"はな","words":[["花","はな","꽃"],["花見","はなみ","꽃놀이"]]},{"k":"木","kr":"나무 목","on":"モク","kun":"き","words":[["木","き","나무"],["木曜日","もくようび","목요일"]]},{"k":"空","kr":"빈 하늘 공","on":"クウ","kun":"そら·あ(く)","words":[["空","そら","하늘"],["空港","くうこう","공항"]]}]},{"id":"dir","name":"방향·위치","list":[{"k":"上","kr":"위 상","on":"ジョウ","kun":"うえ·あ(がる)","words":[["上","うえ","위"],["上手","じょうず","잘함"]]},{"k":"下","kr":"아래 하","on":"カ·ゲ","kun":"した·さ(がる)","words":[["下","した","아래"],["地下鉄","ちかてつ","지하철"]]},{"k":"中","kr":"가운데 중","on":"チュウ","kun":"なか","words":[["中","なか","안"],["中国","ちゅうごく","중국"]]},{"k":"外","kr":"바깥 외","on":"ガイ","kun":"そと","words":[["外国人","がいこくじん","외국인"],["外","そと","밖"]]},{"k":"左","kr":"왼 좌","on":"サ","kun":"ひだり","words":[["左","ひだり","왼쪽"],["左手","ひだりて","왼손"]]},{"k":"右","kr":"오른 우","on":"ウ·ユウ","kun":"みぎ","words":[["右","みぎ","오른쪽"],["右手","みぎて","오른손"]]},{"k":"前","kr":"앞 전","on":"ゼン","kun":"まえ","words":[["前","まえ","앞"],["午前","ごぜん","오전"]]},{"k":"後","kr":"뒤 후","on":"ゴ·コウ","kun":"あと·うし(ろ)","words":[["後ろ","うしろ","뒤"],["午後","ごご","오후"]]},{"k":"東","kr":"동녘 동","on":"トウ","kun":"ひがし","words":[["東京","とうきょう","도쿄"],["東口","ひがしぐち","동쪽 출구"]]},{"k":"西","kr":"서녘 서","on":"セイ·サイ","kun":"にし","words":[["西口","にしぐち","서쪽 출구"],["西日本","にしにほん","서일본"]]},{"k":"南","kr":"남녘 남","on":"ナン","kun":"みなみ","words":[["南口","みなみぐち","남쪽 출구"],["南","みなみ","남쪽"]]},{"k":"北","kr":"북녘 북","on":"ホク","kun":"きた","words":[["北口","きたぐち","북쪽 출구"],["北海道","ほっかいどう","홋카이도"]]}]},{"id":"action","name":"동작","list":[{"k":"行","kr":"갈 행","on":"コウ","kun":"い(く)","words":[["行く","いく","가다"],["旅行","りょこう","여행"]]},{"k":"来","kr":"올 래","on":"ライ","kun":"く(る)","words":[["来る","くる","오다"],["来週","らいしゅう","다음 주"]]},{"k":"見","kr":"볼 견","on":"ケン","kun":"み(る)","words":[["見る","みる","보다"],["見学","けんがく","견학"]]},{"k":"聞","kr":"들을 문","on":"ブン·モン","kun":"き(く)","words":[["聞く","きく","듣다·묻다"],["新聞","しんぶん","신문"]]},{"k":"食","kr":"밥 식","on":"ショク","kun":"た(べる)","words":[["食べる","たべる","먹다"],["食堂","しょくどう","식당"]]},{"k":"飲","kr":"마실 음","on":"イン","kun":"の(む)","words":[["飲む","のむ","마시다"],["飲み物","のみもの","음료"]]},{"k":"買","kr":"살 매","on":"バイ","kun":"か(う)","words":[["買う","かう","사다"],["買い物","かいもの","쇼핑"]]},{"k":"書","kr":"글 서","on":"ショ","kun":"か(く)","words":[["書く","かく","쓰다"],["図書館","としょかん","도서관"]]},{"k":"読","kr":"읽을 독","on":"ドク","kun":"よ(む)","words":[["読む","よむ","읽다"],["読書","どくしょ","독서"]]},{"k":"話","kr":"말할 화","on":"ワ","kun":"はな(す)","words":[["話す","はなす","말하다"],["電話","でんわ","전화"]]},{"k":"出","kr":"날 출","on":"シュツ","kun":"で(る)·だ(す)","words":[["出る","でる","나가다"],["出口","でぐち","출구"]]},{"k":"入","kr":"들 입","on":"ニュウ","kun":"はい(る)·い(れる)","words":[["入る","はいる","들어가다"],["入口","いりぐち","입구"]]},{"k":"休","kr":"쉴 휴","on":"キュウ","kun":"やす(む)","words":[["休む","やすむ","쉬다"],["休み","やすみ","휴일"]]}]},{"id":"life","name":"생활·기초","list":[{"k":"大","kr":"큰 대","on":"ダイ·タイ","kun":"おお(きい)","words":[["大きい","おおきい","크다"],["大学","だいがく","대학"]]},{"k":"小","kr":"작을 소","on":"ショウ","kun":"ちい(さい)·こ","words":[["小さい","ちいさい","작다"],["小学校","しょうがっこう","초등학교"]]},{"k":"高","kr":"높을 고","on":"コウ","kun":"たか(い)","words":[["高い","たかい","비싸다·높다"],["高校","こうこう","고등학교"]]},{"k":"安","kr":"편안 안","on":"アン","kun":"やす(い)","words":[["安い","やすい","싸다"],["安心","あんしん","안심"]]},{"k":"新","kr":"새 신","on":"シン","kun":"あたら(しい)·あら(た)","words":[["新しい","あたらしい","새롭다"],["新幹線","しんかんせん","신칸센"]]},{"k":"長","kr":"길 장","on":"チョウ","kun":"なが(い)","words":[["長い","ながい","길다"],["社長","しゃちょう","사장"]]},{"k":"白","kr":"흰 백","on":"ハク","kun":"しろ(い)","words":[["白い","しろい","하얗다"],["面白い","おもしろい","재미있다"]]},{"k":"学","kr":"배울 학","on":"ガク","kun":"まな(ぶ)","words":[["学校","がっこう","학교"],["学生","がくせい","학생"]]},{"k":"電","kr":"번개 전","on":"デン","kun":"—","words":[["電車","でんしゃ","전철"],["電話","でんわ","전화"]]},{"k":"車","kr":"수레 차","on":"シャ","kun":"くるま","words":[["車","くるま","자동차"],["電車","でんしゃ","전철"]]},{"k":"店","kr":"가게 점","on":"テン","kun":"みせ","words":[["店","みせ","가게"],["店員","てんいん","점원"]]},{"k":"駅","kr":"역 역","on":"エキ","kun":"—","words":[["駅","えき","역"],["駅前","えきまえ","역 앞"]]}]},{"id":"action2","name":"동작·감각 II","list":[{"k":"走","kr":"달릴 주","on":"ソウ","kun":"はし(る)","words":[["走る","はしる","달리다"],["競走","きょうそう","경주"]]},{"k":"歩","kr":"걸을 보","on":"ホ・ブ","kun":"ある(く)","words":[["歩く","あるく","걷다"],["散歩","さんぽ","산책"]]},{"k":"泳","kr":"헤엄칠 영","on":"エイ","kun":"およ(ぐ)","words":[["泳ぐ","およぐ","헤엄치다"],["水泳","すいえい","수영"]]},{"k":"飛","kr":"날 비","on":"ヒ","kun":"と(ぶ)","words":[["飛ぶ","とぶ","날다"],["飛行機","ひこうき","비행기"]]},{"k":"乗","kr":"탈 승","on":"ジョウ","kun":"の(る)","words":[["乗る","のる","타다"],["乗り物","のりもの","탈것"]]},{"k":"降","kr":"내릴 강","on":"コウ","kun":"ふ(る)·お(りる)","words":[["降る","ふる","내리다"],["降りる","おりる","내리다"]]},{"k":"立","kr":"설 립","on":"リツ","kun":"た(つ)","words":[["立つ","たつ","서다"],["立場","たちば","입장"]]},{"k":"座","kr":"앉을 좌","on":"ザ","kun":"すわ(る)","words":[["座る","すわる","앉다"],["座席","ざせき","좌석"]]},{"k":"待","kr":"기다릴 대","on":"タイ","kun":"ま(つ)","words":[["待つ","まつ","기다리다"],["期待","きたい","기대"]]},{"k":"持","kr":"가질 지","on":"ジ","kun":"も(つ)","words":[["持つ","もつ","들다·가지다"],["気持ち","きもち","기분"]]},{"k":"貸","kr":"빌릴 대","on":"タイ","kun":"か(す)","words":[["貸す","かす","빌려주다"],["貸出","かしだし","대출"]]},{"k":"借","kr":"빌릴 차","on":"シャク","kun":"か(りる)","words":[["借りる","かりる","빌리다"],["借金","しゃっきん","빚"]]},{"k":"送","kr":"보낼 송","on":"ソウ","kun":"おく(る)","words":[["送る","おくる","보내다"],["放送","ほうそう","방송"]]},{"k":"届","kr":"이를 계","on":"—","kun":"とど(く)·とど(ける)","words":[["届く","とどく","도착하다"],["届ける","とどける","전달하다"]]},{"k":"開","kr":"열 개","on":"カイ","kun":"あ(ける)·ひら(く)","words":[["開ける","あける","열다"],["開始","かいし","개시"]]},{"k":"閉","kr":"닫을 폐","on":"ヘイ","kun":"し(める)·と(じる)","words":[["閉める","しめる","닫다"],["閉店","へいてん","폐점"]]},{"k":"押","kr":"누를 압","on":"オウ","kun":"お(す)","words":[["押す","おす","누르다"],["押し入れ","おしいれ","벽장"]]},{"k":"引","kr":"당길 인","on":"イン","kun":"ひ(く)","words":[["引く","ひく","당기다"],["引っ越し","ひっこし","이사"]]},{"k":"渡","kr":"건널 도","on":"ト","kun":"わた(る)·わた(す)","words":[["渡る","わたる","건너다"],["渡す","わたす","건네다"]]},{"k":"投","kr":"던질 투","on":"トウ","kun":"な(げる)","words":[["投げる","なげる","던지다"],["投票","とうひょう","투표"]]}]},{"id":"feel","name":"감정·성격","list":[{"k":"好","kr":"좋을 호","on":"コウ","kun":"この(む)·す(く)","words":[["好き","すき","좋아함"],["好物","こうぶつ","좋아하는 음식"]]},{"k":"嫌","kr":"싫을 혐","on":"ケン","kun":"きら(い)·いや","words":[["嫌い","きらい","싫어함"],["嫌な","いやな","싫은"]]},{"k":"楽","kr":"즐길 락","on":"ガク・ラク","kun":"たの(しい)","words":[["楽しい","たのしい","즐겁다"],["音楽","おんがく","음악"]]},{"k":"悲","kr":"슬플 비","on":"ヒ","kun":"かな(しい)","words":[["悲しい","かなしい","슬프다"],["悲劇","ひげき","비극"]]},{"k":"苦","kr":"쓸 고","on":"ク","kun":"にが(い)·くる(しい)","words":[["苦い","にがい","쓰다"],["苦手","にがて","서툼"]]},{"k":"痛","kr":"아플 통","on":"ツウ","kun":"いた(い)","words":[["痛い","いたい","아프다"],["頭痛","ずつう","두통"]]},{"k":"怖","kr":"두려울 포","on":"フ","kun":"こわ(い)","words":[["怖い","こわい","무섭다"],["恐怖","きょうふ","공포"]]},{"k":"恥","kr":"부끄러울 치","on":"チ","kun":"はずか(しい)","words":[["恥ずかしい","はずかしい","부끄럽다"],["恥","はじ","수치"]]},{"k":"喜","kr":"기쁠 희","on":"キ","kun":"よろこ(ぶ)","words":[["喜ぶ","よろこぶ","기뻐하다"],["喜び","よろこび","기쁨"]]},{"k":"怒","kr":"성낼 노","on":"ド","kun":"おこ(る)·いか(る)","words":[["怒る","おこる","화내다"],["怒り","いかり","분노"]]},{"k":"忙","kr":"바쁠 망","on":"ボウ","kun":"いそが(しい)","words":[["忙しい","いそがしい","바쁘다"],["多忙","たぼう","다망"]]},{"k":"優","kr":"넉넉할 우","on":"ユウ","kun":"やさ(しい)","words":[["優しい","やさしい","다정하다"],["優勝","ゆうしょう","우승"]]},{"k":"親","kr":"친할 친","on":"シン","kun":"おや·した(しい)","words":[["親","おや","부모"],["親切","しんせつ","친절"]]},{"k":"真","kr":"참 진","on":"シン","kun":"まこと","words":[["真面目","まじめ","성실함"],["写真","しゃしん","사진"]]},{"k":"熱","kr":"더울 열","on":"ネツ","kun":"あつ(い)","words":[["熱い","あつい","뜨겁다"],["熱心","ねっしん","열심"]]},{"k":"冷","kr":"찰 랭","on":"レイ","kun":"つめ(たい)·さ(める)","words":[["冷たい","つめたい","차갑다"],["冷蔵庫","れいぞうこ","냉장고"]]},{"k":"暖","kr":"따뜻할 난","on":"ダン","kun":"あたた(かい)","words":[["暖かい","あたたかい","따뜻하다"],["暖房","だんぼう","난방"]]},{"k":"静","kr":"고요할 정","on":"セイ","kun":"しず(か)","words":[["静か","しずか","조용함"],["安静","あんせい","안정"]]},{"k":"明","kr":"밝을 명","on":"メイ","kun":"あか(るい)·あ(ける)","words":[["明るい","あかるい","밝다"],["説明","せつめい","설명"]]},{"k":"暗","kr":"어두울 암","on":"アン","kun":"くら(い)","words":[["暗い","くらい","어둡다"],["暗記","あんき","암기"]]}]},{"id":"society","name":"사회·직업","list":[{"k":"仕","kr":"섬길 사","on":"シ","kun":"つか(える)","words":[["仕事","しごと","일"],["仕方","しかた","방법"]]},{"k":"事","kr":"일 사","on":"ジ","kun":"こと","words":[["事故","じこ","사고"],["用事","ようじ","볼일"]]},{"k":"会","kr":"모일 회","on":"カイ","kun":"あ(う)","words":[["会う","あう","만나다"],["会社","かいしゃ","회사"]]},{"k":"社","kr":"모일 사","on":"シャ","kun":"—","words":[["会社","かいしゃ","회사"],["社会","しゃかい","사회"]]},{"k":"員","kr":"인원 원","on":"イン","kun":"—","words":[["会社員","かいしゃいん","회사원"],["店員","てんいん","점원"]]},{"k":"医","kr":"의원 의","on":"イ","kun":"—","words":[["医者","いしゃ","의사"],["医学","いがく","의학"]]},{"k":"者","kr":"놈 자","on":"シャ","kun":"もの","words":[["医者","いしゃ","의사"],["参加者","さんかしゃ","참가자"]]},{"k":"客","kr":"손님 객","on":"キャク","kun":"きゃく","words":[["お客さん","おきゃくさん","손님"],["客席","きゃくせき","객석"]]},{"k":"語","kr":"말씀 어","on":"ゴ","kun":"かた(る)","words":[["日本語","にほんご","일본어"],["英語","えいご","영어"]]},{"k":"教","kr":"가르칠 교","on":"キョウ","kun":"おし(える)·おそ(わる)","words":[["教える","おしえる","가르치다"],["教室","きょうしつ","교실"]]},{"k":"育","kr":"기를 육","on":"イク","kun":"そだ(てる)·そだ(つ)","words":[["育てる","そだてる","기르다"],["教育","きょういく","교육"]]},{"k":"習","kr":"익힐 습","on":"シュウ","kun":"なら(う)","words":[["習う","ならう","배우다"],["復習","ふくしゅう","복습"]]},{"k":"練","kr":"익힐 련","on":"レン","kun":"ね(る)","words":[["練習","れんしゅう","연습"],["訓練","くんれん","훈련"]]},{"k":"研","kr":"갈 연","on":"ケン","kun":"と(ぐ)","words":[["研究","けんきゅう","연구"],["研修","けんしゅう","연수"]]},{"k":"政","kr":"정사 정","on":"セイ","kun":"まつりごと","words":[["政治","せいじ","정치"],["政府","せいふ","정부"]]},{"k":"治","kr":"다스릴 치","on":"チ","kun":"なお(る)·おさ(める)","words":[["治る","なおる","낫다"],["政治","せいじ","정치"]]},{"k":"経","kr":"지날 경","on":"ケイ","kun":"へ(る)","words":[["経験","けいけん","경험"],["経済","けいざい","경제"]]},{"k":"済","kr":"건널 제","on":"サイ","kun":"す(む)","words":[["済む","すむ","끝나다"],["経済","けいざい","경제"]]},{"k":"費","kr":"쓸 비","on":"ヒ","kun":"つい(やす)","words":[["費用","ひよう","비용"],["学費","がくひ","학비"]]},{"k":"易","kr":"쉬울 역","on":"エキ・イ","kun":"やさ(しい)","words":[["易しい","やさしい","쉽다"],["貿易","ぼうえき","무역"]]}]},{"id":"geo","name":"교통·지리","list":[{"k":"鉄","kr":"쇠 철","on":"テツ","kun":"くろがね","words":[["鉄道","てつどう","철도"],["地下鉄","ちかてつ","지하철"]]},{"k":"道","kr":"길 도","on":"ドウ","kun":"みち","words":[["道","みち","길"],["北海道","ほっかいどう","홋카이도"]]},{"k":"路","kr":"길 로","on":"ロ","kun":"じ","words":[["道路","どうろ","도로"],["路線","ろせん","노선"]]},{"k":"線","kr":"줄 선","on":"セン","kun":"すじ","words":[["線","せん","선"],["新幹線","しんかんせん","신칸센"]]},{"k":"港","kr":"항구 항","on":"コウ","kun":"みなと","words":[["港","みなと","항구"],["空港","くうこう","공항"]]},{"k":"島","kr":"섬 도","on":"トウ","kun":"しま","words":[["島","しま","섬"],["半島","はんとう","반도"]]},{"k":"村","kr":"마을 촌","on":"ソン","kun":"むら","words":[["村","むら","마을"],["農村","のうそん","농촌"]]},{"k":"町","kr":"동네 정","on":"チョウ","kun":"まち","words":[["町","まち","동네"],["港町","みなとまち","항구 마을"]]},{"k":"市","kr":"저자 시","on":"シ","kun":"いち","words":[["市場","いちば","시장"],["市民","しみん","시민"]]},{"k":"区","kr":"구분 구","on":"ク","kun":"—","words":[["区","く","구"],["地区","ちく","지구"]]},{"k":"県","kr":"고을 현","on":"ケン","kun":"—","words":[["県","けん","현"],["県立","けんりつ","현립"]]},{"k":"京","kr":"수도 경","on":"キョウ・ケイ","kun":"—","words":[["東京","とうきょう","도쿄"],["京都","きょうと","교토"]]},{"k":"都","kr":"도읍 도","on":"ト・ツ","kun":"みやこ","words":[["都","と","도"],["京都","きょうと","교토"]]},{"k":"橋","kr":"다리 교","on":"キョウ","kun":"はし","words":[["橋","はし","다리"],["歩道橋","ほどうきょう","육교"]]},{"k":"船","kr":"배 선","on":"セン","kun":"ふね","words":[["船","ふね","배"],["客船","きゃくせん","여객선"]]},{"k":"陸","kr":"뭍 륙","on":"リク","kun":"りく","words":[["陸","りく","육지"],["着陸","ちゃくりく","착륙"]]},{"k":"海","kr":"바다 해","on":"カイ","kun":"うみ","words":[["海","うみ","바다"],["海岸","かいがん","해안"]]},{"k":"岸","kr":"언덕 안","on":"ガン","kun":"きし","words":[["岸","きし","기슭"],["海岸","かいがん","해안"]]},{"k":"林","kr":"수풀 림","on":"リン","kun":"はやし","words":[["林","はやし","숲"],["森林","しんりん","삼림"]]},{"k":"池","kr":"못 지","on":"チ","kun":"いけ","words":[["池","いけ","연못"],["電池","でんち","전지"]]}]},{"id":"body","name":"몸·건강","list":[{"k":"体","kr":"몸 체","on":"タイ","kun":"からだ","words":[["体","からだ","몸"],["体育","たいいく","체육"]]},{"k":"頭","kr":"머리 두","on":"トウ・ズ","kun":"あたま","words":[["頭","あたま","머리"],["頭痛","ずつう","두통"]]},{"k":"顔","kr":"얼굴 안","on":"ガン","kun":"かお","words":[["顔","かお","얼굴"],["顔色","かおいろ","안색"]]},{"k":"目","kr":"눈 목","on":"モク","kun":"め","words":[["目","め","눈"],["目的","もくてき","목적"]]},{"k":"耳","kr":"귀 이","on":"ジ","kun":"みみ","words":[["耳","みみ","귀"],["耳鼻科","じびか","이비인후과"]]},{"k":"口","kr":"입 구","on":"コウ","kun":"くち","words":[["口","くち","입"],["入口","いりぐち","입구"]]},{"k":"手","kr":"손 수","on":"シュ","kun":"て","words":[["手","て","손"],["歌手","かしゅ","가수"]]},{"k":"足","kr":"발 족","on":"ソク","kun":"あし·た(りる)","words":[["足","あし","발"],["足りる","たりる","충분하다"]]},{"k":"心","kr":"마음 심","on":"シン","kun":"こころ","words":[["心","こころ","마음"],["安心","あんしん","안심"]]},{"k":"身","kr":"몸 신","on":"シン","kun":"み","words":[["身長","しんちょう","신장"],["独身","どくしん","독신"]]},{"k":"病","kr":"병 병","on":"ビョウ","kun":"やまい","words":[["病気","びょうき","병"],["病院","びょういん","병원"]]},{"k":"院","kr":"집 원","on":"イン","kun":"—","words":[["病院","びょういん","병원"],["大学院","だいがくいん","대학원"]]},{"k":"薬","kr":"약 약","on":"ヤク","kun":"くすり","words":[["薬","くすり","약"],["薬局","やっきょく","약국"]]},{"k":"歯","kr":"이 치","on":"シ","kun":"は","words":[["歯","は","이"],["歯医者","はいしゃ","치과의사"]]},{"k":"血","kr":"피 혈","on":"ケツ","kun":"ち","words":[["血","ち","피"],["血液","けつえき","혈액"]]},{"k":"肉","kr":"고기 육","on":"ニク","kun":"にく","words":[["肉","にく","고기"],["筋肉","きんにく","근육"]]},{"k":"骨","kr":"뼈 골","on":"コツ","kun":"ほね","words":[["骨","ほね","뼈"],["骨折","こっせつ","골절"]]},{"k":"皮","kr":"가죽 피","on":"ヒ","kun":"かわ","words":[["皮","かわ","껍질·가죽"],["皮膚","ひふ","피부"]]},{"k":"息","kr":"숨 쉴 식","on":"ソク","kun":"いき","words":[["息","いき","숨"],["息子","むすこ","아들"]]},{"k":"汗","kr":"땀 한","on":"カン","kun":"あせ","words":[["汗","あせ","땀"],["発汗","はっかん","발한"]]}]},{"id":"abstract","name":"추상·개념","list":[{"k":"意","kr":"뜻 의","on":"イ","kun":"—","words":[["意味","いみ","의미"],["注意","ちゅうい","주의"]]},{"k":"味","kr":"맛 미","on":"ミ","kun":"あじ","words":[["味","あじ","맛"],["意味","いみ","의미"]]},{"k":"思","kr":"생각 사","on":"シ","kun":"おも(う)","words":[["思う","おもう","생각하다"],["思い出","おもいで","추억"]]},{"k":"考","kr":"생각할 고","on":"コウ","kun":"かんが(える)","words":[["考える","かんがえる","생각하다"],["考え方","かんがえかた","사고방식"]]},{"k":"知","kr":"알 지","on":"チ","kun":"し(る)","words":[["知る","しる","알다"],["知識","ちしき","지식"]]},{"k":"感","kr":"느낄 감","on":"カン","kun":"かん(じる)","words":[["感じる","かんじる","느끼다"],["感想","かんそう","감상"]]},{"k":"情","kr":"뜻 정","on":"ジョウ","kun":"なさ(け)","words":[["感情","かんじょう","감정"],["情報","じょうほう","정보"]]},{"k":"理","kr":"다스릴 리","on":"リ","kun":"—","words":[["料理","りょうり","요리"],["理解","りかい","이해"]]},{"k":"由","kr":"말미암을 유","on":"ユ・ユウ","kun":"よし","words":[["理由","りゆう","이유"],["自由","じゆう","자유"]]},{"k":"必","kr":"반드시 필","on":"ヒツ","kun":"かなら(ず)","words":[["必要","ひつよう","필요"],["必ず","かならず","반드시"]]},{"k":"要","kr":"요할 요","on":"ヨウ","kun":"い(る)","words":[["必要","ひつよう","필요"],["要約","ようやく","요약"]]},{"k":"特","kr":"특별할 특","on":"トク","kun":"—","words":[["特別","とくべつ","특별"],["特急","とっきゅう","특급"]]},{"k":"別","kr":"다를 별","on":"ベツ","kun":"わか(れる)","words":[["別","べつ","따로"],["特別","とくべつ","특별"]]},{"k":"類","kr":"무리 류","on":"ルイ","kun":"たぐ(い)","words":[["種類","しゅるい","종류"],["分類","ぶんるい","분류"]]},{"k":"型","kr":"모양 형","on":"ケイ","kun":"かた","words":[["型","かた","틀·모양"],["血液型","けつえきがた","혈액형"]]},{"k":"式","kr":"법 식","on":"シキ","kun":"—","words":[["式","しき","의식·방식"],["入学式","にゅうがくしき","입학식"]]},{"k":"制","kr":"절제할 제","on":"セイ","kun":"—","words":[["制限","せいげん","제한"],["制服","せいふく","제복"]]},{"k":"度","kr":"법도 도","on":"ド","kun":"たび","words":[["度","ど","도·정도"],["今度","こんど","이번"]]},{"k":"的","kr":"과녁 적","on":"テキ","kun":"まと","words":[["目的","もくてき","목적"],["具体的","ぐたいてき","구체적"]]},{"k":"化","kr":"될 화","on":"カ","kun":"ば(ける)","words":[["変化","へんか","변화"],["文化","ぶんか","문화"]]}]},{"id":"advanced","name":"N2 심화","list":[{"k":"性","kr":"성품 성","on":"セイ","kun":"—","words":[["性格","せいかく","성격"],["男性","だんせい","남성"]]},{"k":"相","kr":"서로 상","on":"ソウ","kun":"あい","words":[["相談","そうだん","상담"],["相手","あいて","상대"]]},{"k":"関","kr":"관계할 관","on":"カン","kun":"せき","words":[["関係","かんけい","관계"],["関心","かんしん","관심"]]},{"k":"係","kr":"맬 계","on":"ケイ","kun":"かか(わる)","words":[["関係","かんけい","관계"],["係員","かかりいん","담당자"]]},{"k":"現","kr":"나타날 현","on":"ゲン","kun":"あらわ(れる)","words":[["現在","げんざい","현재"],["現金","げんきん","현금"]]},{"k":"実","kr":"열매 실","on":"ジツ","kun":"み·じつ","words":[["実は","じつは","실은"],["現実","げんじつ","현실"]]},{"k":"際","kr":"사이 제","on":"サイ","kun":"きわ","words":[["国際","こくさい","국제"],["実際","じっさい","실제"]]},{"k":"象","kr":"코끼리 상","on":"ショウ","kun":"—","words":[["印象","いんしょう","인상"],["象徴","しょうちょう","상징"]]},{"k":"判","kr":"판단할 판","on":"ハン","kun":"わか(る)","words":[["判断","はんだん","판단"],["裁判","さいばん","재판"]]},{"k":"断","kr":"끊을 단","on":"ダン","kun":"ことわ(る)·た(つ)","words":[["判断","はんだん","판단"],["断る","ことわる","거절하다"]]},{"k":"評","kr":"평할 평","on":"ヒョウ","kun":"—","words":[["評価","ひょうか","평가"],["評判","ひょうばん","평판"]]},{"k":"価","kr":"값 가","on":"カ","kun":"あたい","words":[["価格","かかく","가격"],["価値","かち","가치"]]},{"k":"値","kr":"값 치","on":"チ","kun":"ね·あたい","words":[["値段","ねだん","가격"],["価値","かち","가치"]]},{"k":"資","kr":"재물 자","on":"シ","kun":"—","words":[["資料","しりょう","자료"],["資金","しきん","자금"]]},{"k":"源","kr":"근원 원","on":"ゲン","kun":"みなもと","words":[["資源","しげん","자원"],["原因","げんいん","원인"]]},{"k":"環","kr":"고리 환","on":"カン","kun":"—","words":[["環境","かんきょう","환경"],["循環","じゅんかん","순환"]]},{"k":"境","kr":"지경 경","on":"キョウ","kun":"さかい","words":[["環境","かんきょう","환경"],["境界","きょうかい","경계"]]},{"k":"影","kr":"그림자 영","on":"エイ","kun":"かげ","words":[["影","かげ","그림자"],["影響","えいきょう","영향"]]},{"k":"響","kr":"울릴 향","on":"キョウ","kun":"ひび(く)","words":[["影響","えいきょう","영향"],["響き","ひびき","울림"]]},{"k":"提","kr":"끌 제","on":"テイ","kun":"さ(げる)","words":[["提案","ていあん","제안"],["提出","ていしゅつ","제출"]]}]}],"grammar":[{"n":1,"title":"어순과 기본 문장","lead":"일본어는 **서술어(동사·형용사·명사+です)가 문장 맨 끝**에 와요. 조사가 ‘누가·무엇을·어디에’를 알려 줘요.","blocks":[{"t":"formula","main":"A は B です","sub":"A는 B입니다"},{"t":"pts","items":["**は**는 조사로 쓰일 때 ‘와’로 읽어요. 문장의 주제를 소개해요.","부정: **Aは Bじゃありません** (더 정중한 말투: ではありません)","의문: 문장 끝에 **か**를 붙여요. 대답은 はい、そうです / いいえ、ちがいます.","**です**는 명사·형용사 뒤의 정중한 서술어이고, 동사 뒤에는 **ます**를 써요."]},{"t":"ex","rows":[["わたしは 学生です。","저는 학생입니다."],["田中さんは 先生じゃありません。","다나카 씨는 선생님이 아닙니다."],["あなたは 学生ですか。","당신은 학생입니까?"],["はい、そうです。 / いいえ、ちがいます。","네, 그렇습니다. / 아니요, 아닙니다."]]}]},{"n":2,"title":"꼭 알아야 할 핵심 조사 6개","lead":"조사는 단어 뒤에 붙어 문장 속 역할을 표시해요. **は·が·を·に·で·へ** 여섯 개면 기본 문장이 다 만들어져요.","blocks":[{"t":"particles","rows":[{"k":"は","read":"와","role":"주제 · ~은/는","ex":[["わたしは 学生です。","저는 학생입니다."]]},{"k":"が","read":"가","role":"주어 · ~이/가 (새 정보·강조)","ex":[["猫が います。","고양이가 있어요."]]},{"k":"を","read":"오","role":"목적어 · ~을/를","ex":[["ご飯を 食べます。","밥을 먹어요."]]},{"k":"に","read":"니","role":"장소·시간·대상 · ~에/~에게","ex":[["学校に 行きます。","학교에 가요."],["7時に 起きます。","7시에 일어나요."]]},{"k":"で","read":"데","role":"동작의 장소·수단 · ~에서/~로","ex":[["図書館で 勉強します。","도서관에서 공부해요."],["電車で 行きます。","전철로 가요."]]},{"k":"へ","read":"에","role":"방향 · ~쪽으로","ex":[["日本へ 行きます。","일본에 가요."]]}]},{"t":"tip","text":"**장소 に vs で** — に는 도착점·머무는 곳(学校に 行く), で는 동작이 벌어지는 곳(学校で 勉強する)."}]},{"n":3,"title":"동사의 3가지 그룹 구분법과 ます형","lead":"동사는 변하는 방식이 세 그룹으로 나뉘어요. 그룹만 알면 ます형·て형이 저절로 풀려요.","blocks":[{"t":"groups","rows":[{"title":"1그룹 (5단 동사)","desc":"어미가 う·く·ぐ·す·つ·ぬ·ぶ·む·る. る로 끝나도 る 앞이 あ·う·お단이면 1그룹(帰る·入る·走る·分かる).","form":"ます형: 어미를 い단으로 → 書く→書きます · 飲む→飲みます · 話す→話します · 買う→買います"},{"title":"2그룹 (1단 동사)","desc":"る로 끝나고 る 앞이 い단·え단 (食べる·見る·起きる·教える).","form":"ます형: る를 떼고 ます → 食べる→食べます · 見る→見ます"},{"title":"3그룹 (불규칙)","desc":"두 개뿐이에요.","form":"する→します · 来る(くる)→来ます(きます)"}]},{"t":"tip","text":"**ます형 활용** — 긍정 ます / 부정 ません / 과거 ました / 과거부정 ませんでした: 食べます · 食べません · 食べました · 食べませんでした"},{"t":"ex","rows":[["毎朝 パンを 食べます。","매일 아침 빵을 먹어요."],["今日は 学校に 行きません。","오늘은 학교에 안 가요."]]}]},{"n":4,"title":"가장 중요한 て형 변형 공식","lead":"て형은 ‘~하고, ~해서’로 문장을 이어 주고, ～てください·～ています 같은 표현의 바탕이 돼요.","blocks":[{"t":"groups","rows":[{"title":"2그룹 (1단 동사)","desc":"","form":"る → て : 食べる→食べて · 見る→見て"},{"title":"3그룹 (불규칙)","desc":"","form":"する→して · 来る→来て(きて)"}]},{"t":"terules","rows":[{"head":"う·つ·る → って","ex":"買う→買って · 待つ→待って · 帰る→帰って"},{"head":"む·ぶ·ぬ → んで","ex":"飲む→飲んで · 遊ぶ→遊んで · 死ぬ→死んで"},{"head":"く → いて  (※ 行く→行って)","ex":"書く→書いて"},{"head":"ぐ → いで","ex":"泳ぐ→泳いで"},{"head":"す → して","ex":"話す→話して"}]},{"t":"tip","text":"**외우는 소리** — “うつる って / むぶぬ んで / く いて / ぐ いで / す して”. 소리 내어 외우면 안 헷갈려요.\n**て형 쓰임** — ～てください(해 주세요) · ～ています(하고 있어요) · ～てから(하고 나서) · ～て、～(하고)"},{"t":"ex","rows":[["ここに 名前を 書いて ください。","여기에 이름을 써 주세요."],["今、ご飯を 食べています。","지금 밥을 먹고 있어요."]]}]},{"n":5,"title":"い형용사 vs な형용사 활용법","lead":"일본어 형용사는 두 종류예요. 명사 앞에 올 때 い형용사는 그대로, な형용사는 な를 붙여요.","blocks":[{"t":"groups","rows":[{"title":"い형용사 — 高い · おいしい · 安い · 難しい","desc":"어미가 い. 그 자체로 서술어이자 수식어예요.","form":"긍정 高いです / 부정 高くないです(高くありません) / 과거 高かったです / 과거부정 高くなかったです\n명사 수식: 高い ビル (높은 빌딩)"},{"title":"な형용사 — 静か · 便利 · きれい · 有名 · 好き","desc":"명사 앞에 な를 붙여요.","form":"긍정 静かです / 부정 静かじゃありません / 과거 静かでした / 과거부정 静かじゃありませんでした\n명사 수식: 静かな 部屋 (조용한 방)"}]},{"t":"tip","text":"**주의 1** — きれい·嫌い·有名은 い로 끝나도 な형용사! 예: きれいな 町 (예쁜 동네)\n**주의 2** — 好き·嫌い·上手·下手는 대상에 が: 日本料理が 好きです。(일본 음식을 좋아해요.)"},{"t":"ex","rows":[["この 部屋は 静かです。","이 방은 조용해요."],["この 本は おもしろくないです。","이 책은 재미없어요."]]}]},{"n":6,"level":"N4","title":"ない형(부정형) — 만능 부정의 기본형","lead":"동사의 **ない형**은 ‘~하지 않다’라는 뜻이면서, **～ないでください·～なければならない·～なくてもいい** 같은 문형의 재료가 돼요. ます형과 함께 꼭 외워 두세요.","blocks":[{"t":"groups","rows":[{"title":"1그룹 (5단 동사) — 어미를 あ단으로 바꾸고 + ない","desc":"う로 끝나면 わ단으로 바뀌어요(買う→買わない). ある는 특별히 ない.","form":"書く→書かない · 飲む→飲まない · 話す→話さない · 待つ→待たない · 遊ぶ→遊ばない · 帰る→帰らない · 買う→買わない · ある→ない"},{"title":"2그룹 (1단 동사) — る를 떼고 + ない","desc":"る 앞이 い단·え단이면 2그룹(食べる·見る·起きる).","form":"食べる→食べない · 見る→見ない · 起きる→起きない"},{"title":"3그룹 (불규칙)","desc":"두 개뿐.","form":"する→しない · 来る(くる)→来ない(こない)"}]},{"t":"tip","text":"**외우는 소리** — “あ단 + ない / う는 わ로 / 2그룹은 る 떼고 ない / する→しない · くる→こない”\n**な형용사·명사 부정** — 静かじゃない · 学生じゃない (보통형) / 静かじゃありません · 学生じゃありません (정중형)"},{"t":"terules","rows":[{"head":"～ないでください","ex":"ここで写真を撮らないでください。(여기서 사진을 찍지 마세요.)"},{"head":"～なければならない","ex":"薬を飲まなければなりません。(약을 먹어야 해요.)"},{"head":"～なくてもいい","ex":"明日は来なくてもいいです。(내일은 안 와도 돼요.)"},{"head":"～なくちゃ / ～なきゃ (회화)","ex":"早く行かなきゃ。(빨리 가야 해.)"}]},{"t":"ex","rows":[["今日はお酒を飲まない。","오늘은 술을 마시지 않는다."],["明日は学校に来なくてもいいです。","내일은 학교에 오지 않아도 돼요."],["ここに車を止めないでください。","여기에 차를 세우지 마세요."]]}]},{"n":7,"level":"N4","title":"た형(과거형) — て형 규칙 그대로, て→た","lead":"**た형**은 과거·완료를 나타내고, **～たことがある(경험)·～たり～たり(열거)·～た後で(후에)** 같은 문형에 쓰여요. 변형 규칙은 て형과 똑같아요: て·で를 た·だ로 바꾸면 끝!","blocks":[{"t":"groups","rows":[{"title":"2그룹 (1단 동사) — る → た","desc":"","form":"食べる→食べた · 見る→見た · 起きる→起きた"},{"title":"3그룹 (불규칙)","desc":"","form":"する→した · 来る(くる)→来た(きた)"}]},{"t":"terules","rows":[{"head":"う·つ·る → った","ex":"買う→買った · 待つ→待った · 帰る→帰った"},{"head":"む·ぶ·ぬ → んだ","ex":"飲む→飲んだ · 遊ぶ→遊んだ · 死ぬ→死んだ"},{"head":"く → いた  (※ 行く→行った)","ex":"書く→書いた"},{"head":"ぐ → いだ","ex":"泳ぐ→泳いだ"},{"head":"す → した","ex":"話す→話した"}]},{"t":"terules","rows":[{"head":"～たことがある","ex":"日本に行ったことがあります。(일본에 가 본 적이 있어요.)"},{"head":"～たり～たりする","ex":"本を読んだり、音楽を聞いたりします。(책을 읽거나 음악을 듣거나 해요.)"},{"head":"～た後で","ex":"ご飯を食べた後で、散歩します。(밥을 먹은 후에 산책해요.)"},{"head":"～たばかり","ex":"さっき着いたばかりです。(방금 도착했어요.)"}]},{"t":"tip","text":"**い형용사 た형** — い를 떼고 かった: 高い→高かった · おいしい→おいしかった (부정 과거: 高くなかった).\n**な형용사·명사 た형** — だった: 静かだった · 学生だった (정중형: 静かでした · 学生でした)."},{"t":"ex","rows":[["昨日、友達と映画を見た。","어제 친구와 영화를 봤다."],["日本のお祭りに行ったことがあります。","일본 마츠리에 간 적이 있어요."],["宿題をした後で、ゲームをします。","숙제를 한 후에 게임을 해요."]]}]},{"n":8,"level":"N4","title":"보통형(반말) — 회화·독해의 기본 문체","lead":"**보통형**은 친구끼리 말할 때와 **독해·일기·뉴스의 문체**예요. 정중형(です·ます)의 재료를 떼어 낸 형태라고 생각하면 쉬워요. 보통형 뒤에 と思う·から·けど를 붙여 문장을 만들어요.","blocks":[{"t":"groups","rows":[{"title":"동사 보통형 — 4가지 형태","desc":"정중형 → 보통형","form":"行きます→行く(긍정) · 行きません→行かない(부정) · 行きました→行った(과거) · 行きませんでした→行かなかった(과거부정)"},{"title":"い형용사 보통형","desc":"","form":"高い(긍정) · 高くない(부정) · 高かった(과거) · 高くなかった(과거부정)"},{"title":"な형용사·명사 보통형","desc":"정중형 です를 떼고 だ / じゃない / だった / じゃなかった","form":"静かだ · 静かじゃない · 静かだった · 静かじゃなかった / 学生だ · 学生じゃない · 学生だった · 学生じゃなかった"}]},{"t":"terules","rows":[{"head":"～と思う (～라고 생각하다)","ex":"明日は雨が降ると思います。(내일 비가 온다고 생각해요.)"},{"head":"～と言う (～라고 말하다)","ex":"彼は行かないと言いました。(그는 안 간다고 말했어요.)"},{"head":"～から / ～けど (이유·역접)","ex":"時間がないから、早く帰る。(시간이 없으니까 빨리 돌아가.)"},{"head":"名詞 수식 (연체형)","ex":"昨日買った本 · 静かな部屋 · きれいな花 (어제 산 책 · 조용한 방 · 예쁜 꽃)"}]},{"t":"tip","text":"**な형용사 수식은 な** — 静かな部屋(조용한 방). 보통형 だ는 명사 앞에서 な로 바뀌어요.\n**名詞 + の** — 日本の料理 · 友達の本 (일본의 요리 · 친구의 책).\n**독해 포인트** — 지문이 ～だ·～である로 끝나면 보통형 문체예요. です·ます를 빼고 읽으면 빠르게 이해돼요."},{"t":"ex","rows":[["明日は雨が降ると思う。","내일 비가 올 것 같아."],["この店の料理はおいしいと言われています。","이 가게 요리는 맛있다고 합니다."],["時間がないから、タクシーで行こう。","시간이 없으니까 택시로 가자."]]}]},{"n":9,"level":"N4","title":"가능형 — ‘~할 수 있다’의 기본형","lead":"**가능형**은 ‘~할 수 있다’는 뜻으로, 1그룹은 어미를 **え단+る**, 2그룹은 **られる**, する→**できる**, 来る→**来られる**로 변해요. ～ことができる보다 회화에서 훨씬 자주 쓰여요.","blocks":[{"t":"groups","rows":[{"title":"1그룹 (5단) — 어미 う단 → え단 + る","desc":"書く→書ける · 飲む→飲める · 話す→話せる · 買う→買える · 帰る→帰れる","form":"行く→行ける · 待つ→待てる · 遊ぶ→遊べる"},{"title":"2그룹 (1단) — る → られる","desc":"食べる→食べられる · 見る→見られる · 起きる→起きられる","form":"教える→教えられる"},{"title":"3그룹 (불규칙)","desc":"する→できる · 来る(くる)→来られる(こられる)","form":"名詞+できる: 運転できる · 料理できる"}]},{"t":"tip","text":"**가능형 활용** — 긍정 話せる / 부정 話せない / 과거 話せた / 정중 話せます.\n**대상에는 が** — 日本語が話せる (일본어를 말할 수 있다). 목적어 を보다 が를 써요.\n**見える·聞こえる** — 가능형과 다른 ‘저절로 보이다·들리다’: ここから海が見える(여기서 바다가 보인다)."},{"t":"terules","rows":[{"head":"～ことができる","ex":"ここでカードを使うことができます。(여기서 카드를 쓸 수 있어요.)"},{"head":"가능형 부정","ex":"納豆が食べられません。(낫토를 못 먹어요.)"},{"head":"가능형 과거","ex":"昨日はよく眠れました。(어제는 잘 잤어요.)"}]},{"t":"ex","rows":[["私は英語と日本語が話せます。","저는 영어와 일본어를 말할 수 있어요."],["明日は早く起きられますか。","내일 일찍 일어날 수 있어요?"],["このお酒は飲めません。","이 술은 못 마셔요."]]}]},{"n":10,"level":"N4","title":"의지형(권유형) — ‘~하자 / ~하겠다’","lead":"**의지형**은 ‘~하자’는 권유(～ましょう의 반말)와 ‘~하겠다’는 의지를 나타내요. 1그룹은 어미를 **お단+う**, 2그룹은 **る→よう**, する→**しよう**, 来る→**来よう**.","blocks":[{"t":"groups","rows":[{"title":"1그룹 (5단) — 어미 う단 → お단 + う","desc":"書く→書こう · 飲む→飲もう · 話す→話そう · 買う→買おう · 帰る→帰ろう · 行く→行こう","form":"待つ→待とう · 遊ぶ→遊ぼう"},{"title":"2그룹 (1단) — る → よう","desc":"食べる→食べよう · 見る→見よう · 起きる→起きよう","form":"教える→教えよう"},{"title":"3그룹 (불규칙)","desc":"する→しよう · 来る(くる)→来よう(こよう)","form":""}]},{"t":"terules","rows":[{"head":"～ましょう (정중한 권유)","ex":"一緒に昼ご飯を食べましょう。(같이 점심 먹어요.)"},{"head":"～よう (반말 권유·의지)","ex":"そろそろ帰ろう。(슬슬 돌아가자.)"},{"head":"～ようと思う (～하려고 생각하다)","ex":"来年、日本へ行こうと思っています。(내년에 일본에 가려고 생각하고 있어요.)"},{"head":"～つもりだ (～할 작정이다)","ex":"来月、新しい仕事を始めるつもりです。(다음 달에 새 일을 시작할 작정이에요.)"}]},{"t":"tip","text":"**의지형 vs 可能형** — 行こう(가자) vs 行ける(갈 수 있다). 둘 다 え단/お단이 나와서 헷갈리니 소리로 외우세요.\n**～ようとする** — 막 ~하려 하다: 家を出ようとしたとき、電話が鳴った(집을 나가려 할 때 전화가 울렸다)."},{"t":"ex","rows":[["明日の会議には必ず行こう。","내일 회의에는 꼭 가자."],["夏休みに国へ帰ろうと思っています。","여름방학에 고향에 돌아가려고 생각하고 있어요."],["寒いから、窓を閉めましょう。","추우니까 창문을 닫아요."]]}]},{"n":11,"level":"N4","title":"수수동사 — あげる·くれる·もらう 완전 정리","lead":"일본어는 **누가 누구에게 주고받는지**를 동사로 구분해요. **あげる(주다)·くれる(주다)·もらう(받다)**는 화자 기준의 방향이 달라요. て형과 붙으면 ‘~해 주다 / ~해 받다’가 돼요.","blocks":[{"t":"groups","rows":[{"title":"あげる — 내가 남에게 (또는 남이 제3자에게) 주다","desc":"주는 쪽이 주체: 私は田中さんに花をあげた.(나는 다나카 씨에게 꽃을 주었다.)","form":"물건 を あげる · 동사 て형 + あげる(～해 주다)"},{"title":"くれる — 남이 나(내 편)에게 주다","desc":"받는 쪽이 나·내 가족·내 편일 때! 田中さんが私に花をくれた.(다나카 씨가 나에게 꽃을 주었다.)","form":"물건 を くれる · 동사 て형 + くれる(～해 주다)"},{"title":"もらう — 내가 남에게서 받다 (또는 남이 제3자에게서)","desc":"받는 쪽이 주체: 私は田中さんに花をもらった.(나는 다나카 씨에게 꽃을 받았다.)","form":"물건 を もらう · 동사 て형 + もらう(～해 받다)"}]},{"t":"terules","rows":[{"head":"～てあげる","ex":"友達に本を貸してあげました。(친구에게 책을 빌려 줬어요.)"},{"head":"～てくれる","ex":"母が料理を作ってくれました。(어머니가 요리를 만들어 주셨어요.)"},{"head":"～てもらう","ex":"先生に説明してもらいました。(선생님께 설명을 받았어요 / 설명해 주셨어요.)"},{"head":"존경·겸양","ex":"先生が書いてくださった(존경) · 先生に書いていただいた(겸양) · 差し上げる(겸양 주다)"}]},{"t":"tip","text":"**방향 공식** — あげる → (나 → 남) · くれる → (남 → 나) · もらう → (나 ← 남)\n**헷갈림 방지** — ‘다나카 씨가 나에게 주었다’는 반드시 **くれた**. もらった는 ‘내가 받았다’가 주어일 때.\n**사람 표시** — 주는 상대에게는 に, 받는 상대에게서는 に(또는 から): 田中さんに(から) もらう."},{"t":"ex","rows":[["私は弟に本を読んであげました。","나는 남동생에게 책을 읽어 줬어요."],["友達が引っ越しを手伝ってくれました。","친구가 이사를 도와줬어요."],["駅で駅員さんに道を教えてもらいました。","역에서 역무원에게 길을 알려 받았어요."]]}]},{"n":12,"level":"N3","title":"수동·사역·사역수동 — 변형 원리와 의미","lead":"**수동(受身)**은 ‘~를 당하다/남에게 ~되다’, **사역(使役)**은 ‘~시키다’, **사역수동**은 ‘억지로 ~하게 되다’예요. 변형은 あ단+れる / あ단+せる로 시작해 규칙이 단순해요.","blocks":[{"t":"groups","rows":[{"title":"수동형 (受身) — 1그룹: あ단 + れる / 2그룹: る→られる / する→される / 来る→来られる","desc":"書く→書かれる · 飲む→飲まれる · 食べる→食べられる · 見る→見られる","form":"意味: ①남에게 ~되다(직접 수동) ②~해서 곤란하다(피해의 수동) ③일반적 사실(자연 수동): 雨に降られた"},{"title":"사역형 (使役) — 1그룹: あ단 + せる / 2그룹: る→させる / する→させる / 来る→来させる","desc":"書く→書かせる · 飲む→飲ませる · 食べる→食べさせる · する→させる","form":"意味: ~하게 하다 · ~시키다(강제·허락·유도). 子供に野菜を食べさせる"},{"title":"사역수동형 (使役受身) — 1그룹: あ단 + せられる(→される 축약) / 2그룹: る→させられる / する→させられる / 来る→来させられる","desc":"書く→書かせられる(書かされる) · 飲む→飲まされる · 食べる→食べさせられる","form":"意味: 억지로 ~하게 되다(싫은 일을 강요당함). 2그룹 사역수동은 사역형+られる와 형태가 같아요(食べさせられる)."}]},{"t":"terules","rows":[{"head":"直接 수동","ex":"私は先生に褒められました。(나는 선생님께 칭찬받았어요.)"},{"head":"피해의 수동","ex":"電車で足を踏まれました。(전철에서 발을 밟혔어요.)"},{"head":"사역 (허락·유도)","ex":"子供を遊ばせてやりました。(아이를 놀게 해 줬어요.)"},{"head":"사역수동","ex":"私は毎日母に野菜を食べさせられます。(매일 어머니에게 채소를 먹게 됩니다-억지로.)"}]},{"t":"tip","text":"**원리 한 줄** — あ단(ない형과 같은 어미) + れる(수동) / + せる(사역) / + せられる(사역수동).\n**「에」と「을」** — 수동 전환 시 원래 목적어 を가 が로 바뀌어요: 先生が学生を褒める → 学生が先生に褒められる.\n**자주 쓰는 표현** — 生まれました(I was born) · 知られています(it is known) · されました(was done, 정중한 비즈니스 표현)."},{"t":"ex","rows":[["この歌は世界中で歌われています。","이 노래는 전 세계에서 불리고 있어요."],["先生に作文を直してもらいました。","선생님께 작문을 고쳐 받았어요."],["私は子供のとき、毎日ピアノを弾かされました。","어릴 때 매일 피아노를 치게 되었어요(억지로)."]]}]},{"n":13,"level":"N4","title":"가정형 — と·ば·たら·なら 4종 비교","lead":"가정형 네 가지는 모두 ‘~하면’이지만 **쓰임이 달라요**. と=자연스러운 귀결·습관, ば=일반 조건, たら=가장 두루 쓰임(완료 후 조건), なら=상대 말을 받아 조건.","blocks":[{"t":"groups","rows":[{"title":"と — 자연 귀결·습관·기계 조작","desc":"동사 辞書형/ない형 + と. ‘~하면 반드시 ~한다’ (뒤에 의지·명령·권유는 못 와요)","form":"春になると、桜が咲く。(봄이 되면 벚꽃이 핀다) / ボタンを押すと、ドアが開く。"},{"title":"ば — 일반 조건 (～えば)","desc":"1그룹: 어미 う→え + ば / 2그룹: る→れば / する→すれば / 来る→来れば","form":"時間があれば、行きます。(시간이 있으면 가요) / 安ければ買います。"},{"title":"たら — 완료 후 조건 (가장 두루 사용)","desc":"동사 た형 + ら. ‘~한 후에 / ~하면’","form":"駅に着いたら、電話してください。(역에 도착하면 전화해 주세요) / 雨が降ったら、中止です。"},{"title":"なら — 상대 말·상황을 받아서","desc":"명사·동사 辞書형 + なら","form":"日本へ行くなら、パスポートが必要です。(일본에 갈 거라면 여권이 필요해요) / 寒いなら、コートを着たほうがいい。"}]},{"t":"tip","text":"**뒤 문장 제한** — と 뒤에는 ～たい·～てください 같은 의지·명령이 못 와요. 그럴 때는 たら·ば를 써요: 駅に着いたら、電話してください(✕ 着くと、電話してください).\n**～ば～ほど** — ~하면 ~할수록: 勉強すればするほど面白くなります.\n**～たらどうですか** — ~하는 게 어때요?(부드러운 권유)."},{"t":"ex","rows":[["お金があれば、日本へ旅行に行きます。","돈이 있으면 일본에 여행 가요."],["時間があったら、一緒に映画を見ませんか。","시간이 있으면 같이 영화 보지 않을래요?"],["明日雨が降るなら、家にいましょう。","내일 비가 온다면 집에 있어요."]]}]},{"n":14,"level":"N3","title":"경어 — 존경어·겸양어·정중어 핵심 원리","lead":"일본어 경어는 **누구를 높이는가**가 전부예요. **존경어**는 상대의 동작을 높이고, **겸양어**는 내(또는 우리 쪽) 동작을 낮춰요. **정중어**는 です·ます·ございます로 말투만 정중하게 해요.","blocks":[{"t":"groups","rows":[{"title":"존경어 — 상대(또는 제3자)의 동작을 높임","desc":"①お～になる: お読みになる ②수동형: 書かれる ③특수 동사","form":"いらっしゃる(いる·行く·来る) · おっしゃる(言う) · なさる(する) · 召し上がる(食べる·飲む) · ご覧になる(見る)"},{"title":"겸양어 — 내(우리 쪽) 동작을 낮춤","desc":"①お～する/いたす: お届けする ②특수 동사","form":"参る(行く·来る) · 申す(言う) · いただく(食べる·もらう) · 伺う(行く·聞く) · 拝見する(見る)"},{"title":"정중어 — 말투를 정중하게","desc":"です·ます·でございます·お～ください","form":"あります→ございます · です→でございます · 知っています→存じています"}]},{"t":"terules","rows":[{"head":"お～ください (바람)","ex":"少々お待ちください。(잠시만 기다려 주세요.)"},{"head":"～ていただく (겸양의 수수)","ex":"ご説明していただき、ありがとうございます。(설명해 주셔서 감사합니다.)"},{"head":"～させていただく (겸양의 허락)","ex":"明日、休ませていただきます。(내일 쉬도록 하겠습니다.)"},{"head":"경어의 요령","ex":"自分の動作 → 겸양어 / 相手の動作 → 존경어. 私は先生に本を差し上げました。"}]},{"t":"tip","text":"**자주 틀리는 것** — 내가 먹어요는 겸양어 いただきます(존경어 召し上がる ✕). 상대가 먹어요는 召し上がります.\n**「伺う」** — ‘여쭙다’(聞く)와 ‘찾아뵙다’(行く·来る) 둘 다 가능: 明日、伺います.(내일 찾아뵙겠습니다.)\n**이메일 첫머리** — お世話になっております · よろしくお願いいたします."},{"t":"ex","rows":[["先生はもう来られましたか。","선생님은 벌써 오셨어요?"],["社長に明日のスケジュールをご説明しました。","사장님께 내일 일정을 설명드렸어요."],["どうぞ召し上がってください。","편하게 드세요."]]}]}],"patterns":[{"level":"N4","pat":"～てしまう","mean":"～해 버리다 / ～해 버렸다(후회)","conn":"동사 て형 + しまう (회화: ちゃう / じゃう)","nuance":"① 동작이 완전히 끝났다(～해 버리다) ② 후회·아쉬움(～해 버렸다). 말투에 따라 아쉬움이 강해져요.","ex":[["宿題はもう全部やってしまいました。","しゅくだいは もう ぜんぶ やってしまいました。","숙제는 이미 전부 다 해 버렸어요."],["電車に傘を忘れてしまいました。","でんしゃに かさを わすれてしまいました。","전철에 우산을 두고 내려 버렸어요."]],"cmp":[{"with":"～ておく","diff":"てしまう는 ‘다 끝냈다·아쉽게 ~해 버렸다’, ておく는 ‘미리 ~해 두다’. 宿題をやっておく(미리 해 두다) vs 宿題をやってしまう(다 해 버리다)."}]},{"level":"N4","pat":"～ておく","mean":"～해 두다(준비·상태 유지)","conn":"동사 て형 + おく (회화: とく)","nuance":"① 앞일을 위해 미리 ~해 두다 ② 그대로 ~해 두다(상태를 유지하다).","ex":[["旅行の前にホテルを予約しておきます。","りょこうの まえに ホテルを よやくして おきます。","여행 전에 호텔을 예약해 둘게요."],["そのままにしておいてください。","そのままに して おいて ください。","그대로 놔 두세요."]],"cmp":[{"with":"～てある","diff":"ておく는 사람이 미리 하는 ‘동작’, てある는 동작의 결과가 남은 ‘상태’. 予約しておいた(예약해 두었다) vs 予約してある(예약되어 있다)."}]},{"level":"N4","pat":"～てみる","mean":"～해 보다(시험 삼아)","conn":"동사 て형 + みる","nuance":"결과를 확인하려고 시험 삼아 ~해 보다. みる(보다)에서 온 말이라 ‘해 보고 판단하다’는 뉘앙스예요.","ex":[["この料理を食べてみてください。","この りょうりを たべて みて ください。","이 요리를 먹어 보세요."],["日本語で書いてみましたが、難しいです。","にほんごで かいて みましたが、むずかしいです。","일본어로 써 봤는데 어려워요."]],"cmp":[{"with":"～ようとする","diff":"てみる는 실제로 해 본 것, ようとする는 지금 막 ~하려는 것. 食べてみた(먹어 봤다) vs 食べようとした(먹으려 했다)."}]},{"level":"N4","pat":"～てある","mean":"～되어 있다(동작 결과의 상태)","conn":"타동사 て형 + ある (※ 자동사는 붙지 않아요)","nuance":"누군가 의도적으로 한 동작의 결과가 아직 남아 있는 상태. ‘누가 ~해 둔 상태’라는 느낌이에요.","ex":[["テーブルに花が飾ってあります。","テーブルに はなが かざって あります。","테이블에 꽃이 장식되어 있어요."],["窓が開けてあります。","まどが あけて あります。","창문이 열려 있어요."]],"cmp":[{"with":"～ている","diff":"ている는 동작 진행(～하고 있다)이나 자동사 상태, てある는 타동사 결과 상태. 窓が開いている(창이 열려 있다) vs 窓が開けてある(누가 열어 둔 상태다)."}]},{"level":"N4","pat":"～てくる・～ていく","mean":"～해 오다 / ～해 가다(변화의 방향)","conn":"동사 て형 + くる / いく","nuance":"てくる는 말하는 시점 쪽으로 다가오는 변화(과거→현재), ていく는 앞으로 멀어지는 변화(현재→미래).","ex":[["だんだん暖かくなってきました。","だんだん あたたかく なって きました。","점점 따뜻해져 왔어요."],["これからも日本語を勉強していきます。","これからも にほんごを べんきょうして いきます。","앞으로도 일본어를 공부해 나갈 거예요."]],"cmp":[{"with":"～てくる vs ～ていく","diff":"시점 기준: 과거→현재(てきた) / 현재→미래(ていく). 持ってくる(가지고 오다) vs 持っていく(가지고 가다)."}]},{"level":"N4","pat":"～ながら","mean":"～하면서(동시 동작)","conn":"동사 ます형(연용형) + ながら","nuance":"두 동작을 동시에 해요. 뒤 문장이 주된 동작이고 앞은 곁들이는 동작이에요.","ex":[["音楽を聞きながら勉強します。","おんがくを ききながら べんきょうします。","음악을 들으면서 공부해요."],["歩きながら話しましょう。","あるきながら はなしましょう。","걸으면서 이야기해요."]],"cmp":[{"with":"～て","diff":"て는 순서대로(먹고 나서), ながら는 동시(먹으면서). ご飯を食べて出かける(먹고 나서 나간다) vs ご飯を食べながらテレビを見る(먹으면서 TV를 본다)."}]},{"level":"N4","pat":"～たり～たりする","mean":"～하거나 ～하거나 하다(열거)","conn":"동사 た형 + り + 동사 た형 + り + する","nuance":"여러 동작 중 몇 가지를 예로 들어 열거해요. ‘그런 것들을 한다’는 느낌이라 모든 걸 다 한 건 아니에요.","ex":[["休みの日は本を読んだり、映画を見たりします。","やすみの ひは ほんを よんだり、えいがを みたり します。","쉬는 날은 책을 읽거나 영화를 보거나 해요."],["部屋を掃除したり、洗濯したりしました。","へやを そうじしたり、せんたくしたり しました。","방을 청소하거나 빨래를 하거나 했어요."]],"cmp":[{"with":"～て","diff":"て는 전부 순서대로, たり는 예를 들어 몇 가지만. 掃除して洗濯した(둘 다 했다) vs 掃除したり洗濯したりした(그런 것들을 했다)."}]},{"level":"N4","pat":"～たことがある","mean":"～한 적이 있다(경험)","conn":"동사 た형 + ことがある","nuance":"과거의 경험 유무를 말해요. ‘지금 막 ~했다’는 ～たばかり와 헷갈리지 않게!","ex":[["日本に行ったことがありますか。","にほんに いった ことが ありますか。","일본에 가 본 적이 있어요?"],["一度も富士山に登ったことがありません。","いちども ふじさんに のぼった ことが ありません。","한 번도 후지산에 올라간 적이 없어요."]],"cmp":[{"with":"～たばかり","diff":"たことがある는 경험 유무, たばかり는 방금 ~한 지 얼마 안 됨. 日本に来たことがある(가 본 적 있다) vs 日本に来たばかりだ(일본에 온 지 얼마 안 됐다)."}]},{"level":"N4","pat":"～たほうがいい・～ないほうがいい","mean":"～하는 게 좋아요 / ～하지 않는 게 좋아요","conn":"동사 た형 + ほうがいい / 동사 ない형 + ほうがいい","nuance":"충고·권유를 부드럽게 전해요. ～ないほうがいい는 ‘~하지 않는 편이 좋다’는 금지에 가까운 조언이에요.","ex":[["早く病院に行ったほうがいいですよ。","はやく びょういに いった ほうが いいですよ。","빨리 병원에 가는 게 좋아요."],["今日は無理をしないほうがいいです。","きょうは むりを しない ほうが いいです。","오늘은 무리하지 않는 게 좋아요."]],"cmp":[{"with":"～べきだ","diff":"ほうがいい는 부드러운 충고, べきだ(N3)는 도덕·규율상 마땅히 해야 한다는 강한 말. 病院に行ったほうがいい(가는 게 좋아요) vs 約束は守るべきだ(약속은 지켜야 한다)."}]},{"level":"N4","pat":"～てもいい・～なくてもいい","mean":"～해도 된다 / ～하지 않아도 된다","conn":"동사 て형 + もいい / 동사 ない형(い 빼고) + くてもいい","nuance":"てもいい는 허가(～해도 된다), なくてもいい는 불필요(～하지 않아도 된다).","ex":[["ここで写真を撮ってもいいですか。","ここで しゃしんを とっても いいですか。","여기서 사진을 찍어도 돼요?"],["明日は来なくてもいいです。","あしたは こなくても いいです。","내일은 안 와도 돼요."]],"cmp":[{"with":"～てはいけない","diff":"てもいい는 허가(해도 된다), てはいけない는 금지(하면 안 된다). アイスを食べてもいい(먹어도 된다) vs アイスを食べてはいけない(먹으면 안 된다)."}]},{"level":"N4","pat":"～なければならない・～ないといけない","mean":"～해야 한다(의무)","conn":"동사 ない형(い 빼고) + ければならない / 동사 ない형 + といけない","nuance":"의무·필요를 나타내요. 회화에서는 なきゃ / なくちゃ / ないと로 줄어요.","ex":[["明日までにレポートを出さなければなりません。","あしたまでに レポートを ださなければ なりません。","내일까지 리포트를 내야 해요."],["薬を飲まないといけません。","くすりを のまないと いけません。","약을 먹어야 해요."]],"cmp":[{"with":"～なくてもいい","diff":"なければならない=해야 한다(의무), なくてもいい=안 해도 된다(불필요). 行かなければならない(가야 한다) vs 行かなくてもいい(안 가도 된다)."}]},{"level":"N4","pat":"～ことができる","mean":"～할 수 있다(가능·능력)","conn":"동사 辞書형 + ことができる (가능형과 바꿔 쓸 수 있어요)","nuance":"능력·가능을 격식 있게 말해요. する는 名詞+できる로도 써요: 運転できる · 料理できる.","ex":[["私は少し日本語を話すことができます。","わたしは すこし にほんごを はなす ことが できます。","저는 일본어를 조금 말할 수 있어요."],["ここから駅まで歩くことができますか。","ここから えきまで あるく ことが できますか。","여기서 역까지 걸어갈 수 있어요?"]],"cmp":[{"with":"가능형(～られる・～える)","diff":"意味はほぼ同じ. ことができる는 격식·문어, 가능형(話せる)은 회화에서 더 자연스러워요."}]},{"level":"N4","pat":"～ようになる・～ようにする","mean":"～하게 되다 / ～하도록 하다","conn":"동사 辞書형·ない형 + ようになる / ようにする","nuance":"ようになる는 상태·습관의 변화(～하게 되다), ようにする는 의식적으로 노력해서 ~하도록 하다.","ex":[["日本語が話せるようになりました。","にほんごが はなせる ように なりました。","일본어를 말할 수 있게 됐어요."],["毎日復習するようにしています。","まいにち ふくしゅうする ように して います。","매일 복습하도록 하고 있어요."]],"cmp":[{"with":"～ことにする","diff":"ようになる는 자연스러운 변화, ことにする는 스스로 결정(～하기로 하다). 泳げるようになった(수영할 수 있게 됐다) vs 泳ぐことにした(수영하기로 했다)."}]},{"level":"N4","pat":"～ために","mean":"～하기 위해 / ～ 때문에","conn":"동사 辞書형·名詞+の + ために(목적) / 보통형 + ために(원인)","nuance":"목적(～하기 위해)과 격식 있는 원인(～ 때문에) 둘 다 가능해요. 회화 원인에는 から·ので가 자연스러워요.","ex":[["日本に留学するために、貯金しています。","にほんに りゅうがくする ために、ちょきんして います。","일본에 유학하기 위해 저축하고 있어요."],["大雨のために、電車が遅れました。","おおあめの ために、でんしゃが おくれました。","큰비 때문에 전철이 늦었어요."]],"cmp":[{"with":"～ように","diff":"ために=의도한 목적(내가 하려고), ように=바라는 상태가 되도록. 合格するために勉強する(합격하려고 공부한다) vs 見えるように大きい字で書く(보이도록 큰 글씨로 쓴다)."}]},{"level":"N4","pat":"～ので・～のに","mean":"～니까(이유) / ～는데도(역접)","conn":"보통형 + ので / 보통형 + のに (名詞·な형용사는 なので / なのに)","nuance":"ので는 이유를 부드럽게, のに는 기대와 어긋난 결과·불만·아쉬움을 강하게 나타내요.","ex":[["熱があるので、今日は休みます。","ねつが あるので、きょうは やすみます。","열이 있으니까 오늘은 쉴게요."],["一生懸命勉強したのに、不合格でした。","いっしょうけんめい べんきょうしたのに、ふごうかくでした。","열심히 공부했는데도 불합격이었어요."]],"cmp":[{"with":"～が・～けど","diff":"が/けど는 단순 연결·역접, のに는 예상 밖 결과에 대한 아쉬움·불만. 勉強したが、難しかった(공부했지만 어려웠다) vs 勉強したのに、できなかった(공부했는데도 못 봤다-아쉬움)."}]},{"level":"N4","pat":"～すぎる","mean":"너무 ～하다(과도)","conn":"동사 ます형 + すぎる / い형용사(い 빼고) + すぎる / な형용사 + すぎる","nuance":"정도를 넘어섰다는 뜻(너무 ~하다). 좋은 것에도 써요: おいしすぎる.","ex":[["昨日は食べすぎました。","きのうは たべすぎました。","어제는 너무 많이 먹었어요."],["この問題は難しすぎます。","この もんだいは むずかしすぎます。","이 문제는 너무 어려워요."]],"cmp":[{"with":"～やすい・～にくい","diff":"すぎる는 정도가 지나침, やすい/にくい는 하기 쉬움·어려움. 食べすぎる(너무 먹는다) vs 食べやすい(먹기 쉽다)."}]},{"level":"N4","pat":"～やすい・～にくい","mean":"～하기 쉽다 / ～하기 어렵다","conn":"동사 ます형 + やすい / にくい","nuance":"성질·경향을 말해요. い형용사처럼 활용해요: 使いやすかった.","ex":[["この辞書は調べやすいです。","この じしょは しらべやすいです。","이 사전은 찾아보기 쉬워요."],["この字は小さくて読みにくいです。","この じは ちいさくて よみにくいです。","이 글자는 작아서 읽기 어려워요."]],"cmp":[{"with":"～がちだ","diff":"やすい는 성질(하기 쉽다), がちだ(N2)는 자주 그렇게 되는 경향(～하기 쉽다·～하는 일이 많다). 忘れやすい(잊기 쉽다-성질) vs 忘れがちだ(잊곤 한다-빈도)."}]},{"level":"N4","pat":"～そうだ（様態・伝聞）","mean":"～해 보인다 / ～라고 한다(전문)","conn":"様態: 동사 ます형·い형용사 어간·な형용사 어간 + そうだ / 伝聞: 보통형 + そうだ","nuance":"様態のそうだ는 ‘눈으로 봐서 ~해 보인다’(おいしそう), 伝聞のそうだ는 ‘들어서 ~라고 한다’(雨が降るそうだ).","ex":[["このケーキはおいしそうですね。","この ケーキは おいしそうですね。","이 케이크 맛있어 보이네요."],["天気予報によると、明日は雨が降るそうです。","てんきよほうに よると、あしたは あめが ふる そうです。","일기예보에 따르면 내일 비가 온다고 해요."]],"cmp":[{"with":"～ようだ・～らしい","diff":"そうだ(様態)=눈으로 본 인상, ようだ=근거 있는 추측, らしい=전해 들은 정보·전형적. おいしそう(맛있어 보인다) / おいしいようだ(맛있는 모양이다) / おいしいらしい(맛있다고 한다)."}]},{"level":"N3","pat":"～わけだ","mean":"그럴 만하다 / 당연히 ～인 셈이다","conn":"보통형 + わけだ (名詞·な형용사 + なわけだ / であるわけだ)","nuance":"앞의 사실에서 논리적으로 당연한 결론이 나온다는 뜻. ‘그럴 리야 있겠다’는 납득의 느낌이에요.","ex":[["10年日本に住んでいたのか。日本語が上手なわけだ。","じゅうねん にほんに すんでいたのか。にほんごが じょうずな わけだ。","10년을 일본에 살았구나. 일본어가 능숙할 만하네."],["今日は祝日だ。会社が休みのわけだ。","きょうは しゅくじつだ。かいしゃが やすみの わけだ。","오늘은 공휴일이구나. 회사가 쉬는 게 당연하지."]],"cmp":[{"with":"～はずだ","diff":"わけだ는 ‘이미 아는 사실에서 납득’, はずだ는 ‘논리적 추측(～일 것이다)’. 休みのわけだ(쉬는 게 당연하다) vs 休みのはずだ(쉴 것이다)."}]},{"level":"N3","pat":"～わけではない","mean":"～인 것은 아니다(부분 부정)","conn":"보통형 + わけではない (名詞·な형용사 + なわけではない)","nuance":"전체를 부정하는 게 아니라 ‘꼭 그런 것은 아니다’라고 부분적으로만 부정해요.","ex":[["日本語が上手でも、漢字が全部読めるわけではない。","にほんごが じょうずでも、かんじが ぜんぶ よめる わけではない。","일본어를 잘해도 한자를 전부 읽을 수 있는 건 아니다."],["お酒が嫌いなわけではありません。","おさけが きらいな わけでは ありません。","술이 싫은 건 아니에요."]],"cmp":[{"with":"～ない","diff":"ない는 전면 부정, わけではない는 부분 부정(～인 건 아니다). 行かない(안 간다) vs 行かないわけではない(안 가는 건 아니다)."}]},{"level":"N3","pat":"～わけにはいかない","mean":"～할 수 없다(사정상 못 한다)","conn":"동사 辞書형 + わけにはいかない / 동사 ない형 + わけにはいかない(～하지 않을 수 없다)","nuance":"하고 싶어도 사정·의무·체면 때문에 ‘할 수 없다’. 능력이 없어서가 아니에요.","ex":[["明日は試験だから、遊んでいるわけにはいかない。","あしたは しけんだから、あそんでいる わけには いかない。","내일 시험이니까 놀고 있을 수는 없다."],["大切な会議だから、行かないわけにはいきません。","たいせつな かいぎだから、いかない わけには いきません。","중요한 회의니까 안 갈 수는 없어요."]],"cmp":[{"with":"～ことができない","diff":"できない는 능력·가능의 부정, わけにはいかない는 사정·의무 때문에 못 함. 泳げない(수영 못 한다) vs 泳ぐわけにはいかない(수영할 수 없다-사정)."}]},{"level":"N3","pat":"～はずだ","mean":"～일 것이다 / ～하는 게 틀림없다","conn":"보통형 + はずだ (名詞 + の/である + はずだ · な형용사 + なはずだ)","nuance":"근거·논리에 기반한 추측. ‘그럴 만한 이유가 있다’는 자신감이 담겨 있어요.","ex":[["彼は今日来るはずです。","かれは きょう くる はずです。","그는 오늘 올 거예요."],["鍵はここに置いたはずです。","かぎは ここに おいた はずです。","열쇠는 여기 둔 것이 틀림없어요."]],"cmp":[{"with":"～ようだ","diff":"はずだ=논리적 근거가 있는 추측, ようだ=보고·들은 인상에 따른 추측. 来るはずだ(올 것이다) vs 来るようだ(오는 모양이다)."}]},{"level":"N3","pat":"～はずがない","mean":"～할 리가 없다","conn":"보통형 + はずがない","nuance":"강한 부정 추측. ‘그럴 가능성이 전혀 없다’는 뜻이에요.","ex":[["あの人がそんなことを言うはずがありません。","あの ひとが そんな ことを いう はずが ありません。","그 사람이 그런 말을 할 리가 없어요."],["こんなに安いから、おいしいはずがない。","こんなに やすいから、おいしい はずが ない。","이렇게 싸니까 맛있을 리가 없다."]],"cmp":[{"with":"～わけがない","diff":"거의 같은 뜻. はずがない는 논리적 근거, わけがない는 ‘말도 안 된다’는 감정적 부정이 더 강해요."}]},{"level":"N3","pat":"～に違いない","mean":"～임에 틀림없다","conn":"보통형 + に違いない (名詞·な형용사 + に違いない)","nuance":"확신에 찬 추측. はずだ보다 단정하는 느낌이 강해요.","ex":[["この料理は有名なシェフが作ったに違いない。","この りょうりは ゆうめいな シェフが つくった に ちがいない。","이 요리는 유명한 셰프가 만든 게 틀림없어요."],["彼女はきっと合格するに違いない。","かのじょは きっと ごうかくする に ちがいない。","그녀는 분명 합격할 거임에 틀림없어요."]],"cmp":[{"with":"～はずだ","diff":"に違いない=근거가 뚜렷하고 확신이 강함, はずだ=논리적 추측(조금 더 차분함)."}]},{"level":"N3","pat":"～べきだ・～べきではない","mean":"～해야 한다 / ～해서는 안 된다","conn":"동사 辞書형 + べきだ (※ する→するべきだ / すべきだ)","nuance":"도덕·규율·상식상 마땅히 해야 한다는 강한 당위. 충고보다 ‘원칙’에 가까워요.","ex":[["約束は守るべきです。","やくそくは まもる べきです。","약속은 지켜야 해요."],["人の悪口を言うべきではない。","ひとの わるぐちを いう べきでは ない。","남의 험담은 해서는 안 된다."]],"cmp":[{"with":"～たほうがいい","diff":"ほうがいい는 부드러운 충고, べきだ는 원칙·도덕의 당위(더 강함). 早く寝たほうがいい(일찍 자는 게 좋아요) vs 約束は守るべきだ(약속은 지켜야 한다)."}]},{"level":"N3","pat":"～ざるを得ない","mean":"～하지 않을 수 없다(억지로라도)","conn":"동사 ない형(ない→ざる) + を得ない (※ する→せざるを得ない)","nuance":"사정이 있어 마음과 달리 ‘~하지 않을 수 없다’. 불가피함이 강해요.","ex":[["バスがないので、歩いて帰らざるを得ません。","バスが ないので、あるいて かえらざるを えません。","버스가 없으니까 걸어서 돌아갈 수밖에 없어요."],["事情があって、計画を変更せざるを得ない。","じじょうが あって、けいかくを へんこうせざるを えない。","사정이 있어 계획을 변경하지 않을 수 없어요."]],"cmp":[{"with":"～しかない","diff":"ざるを得ない=격식·불가피함 강조, しかない=‘그것밖에 없다’는 회화적 표현. 帰らざるを得ない(돌아갈 수밖에 없다) vs 帰るしかない(돌아가는 수밖에 없다)."}]},{"level":"N3","pat":"～しかない","mean":"～하는 수밖에 없다","conn":"동사 辞書형 + しかない (名詞 + しかない)","nuance":"다른 선택지가 없어 ‘~하는 수밖에 없다’. 회화에서 아주 자주 쓰여요.","ex":[["終電を逃したので、タクシーで帰るしかない。","しゅうでんを のがしたので、タクシーで かえる しかない。","막차를 놓쳤으니까 택시로 돌아가는 수밖에 없어."],["お金がないから、待つしかない。","おかねが ないから、まつ しかない。","돈이 없으니까 기다리는 수밖에 없어."]],"cmp":[{"with":"～ざるを得ない","diff":"しかない는 회화체, ざるを得ない는 글말·격식체. 뜻은 비슷해요."}]},{"level":"N3","pat":"～ことはない","mean":"～할 필요는 없다 / ～할 일은 없다","conn":"동사 辞書형 + ことはない","nuance":"‘~할 필요가 없다’거나 위로할 때 ‘~할 일은 없다’로 써요.","ex":[["そんなに心配することはありません。","そんなに しんぱいする ことは ありません。","그렇게 걱정할 필요는 없어요."],["わからないことは先生に聞けばいい。怒られることはないよ。","わからない ことは せんせいに きけば いい。おこられる ことは ないよ。","모르는 건 선생님께 물으면 돼. 혼날 일은 없어."]],"cmp":[{"with":"～なくてもいい","diff":"なくてもいい는 허가·불필요(안 해도 된다), ことはない는 ‘그럴 필요 없다’는 조언·위로. 行かなくてもいい(안 가도 된다) vs 心配することはない(걱정할 필요 없다)."}]},{"level":"N3","pat":"～おかげで","mean":"～덕분에","conn":"동사 た형·명사 + の + おかげで","nuance":"좋은 결과의 원인을 고마운 마음으로 말해요. 끝에 ～おかげだ도 가능.","ex":[["先生のおかげで、合格できました。","せんせいの おかげで、ごうかくできました。","선생님 덕분에 합격할 수 있었어요."],["毎日練習したおかげで、泳げるようになった。","まいにち れんしゅうした おかげで、およげる ように なった。","매일 연습한 덕분에 수영할 수 있게 됐다."]],"cmp":[{"with":"～せいで","diff":"おかげで=좋은 결과의 원인(감사), せいで=나쁜 결과의 원인(탓). 合格したおかげで(합격 덕분에) vs 寝坊したせいで(늦잠 잔 탓에)."}]},{"level":"N3","pat":"～せいで","mean":"～탓에(나쁜 결과)","conn":"동사 た형·명사 + の + せいで / せいか(추측)","nuance":"나쁜 결과의 원인을 탓으로 돌려요. せいか는 ‘탓인지’로 불확실한 추측.","ex":[["寝坊したせいで、電車に乗り遅れた。","ねぼうした せいで、でんしゃに のりおくれた。","늦잠 잔 탓에 전철을 놓쳤다."],["雨のせいで、試合が中止になった。","あめの せいで、しあいが ちゅうしに なった。","비 탓에 경기가 중단됐다."]],"cmp":[{"with":"～おかげで","diff":"せいで=나쁜 결과의 원인, おかげで=좋은 결과의 원인. 雨のせいで中止(비 탓에 중단) vs 雨のおかげで豊作(비 덕분에 풍작)."}]},{"level":"N3","pat":"～にとって","mean":"～에게 있어서","conn":"명사 + にとって","nuance":"그 사람의 입장·기준에서 판단할 때. 뒤에는 大切だ·必要だ·難しい 같은 평가가 와요.","ex":[["私にとって、家族が一番大切です。","わたしに とって、かぞくが いちばん たいせつです。","저에게는 가족이 가장 소중해요."],["学生にとって、この本は少し難しい。","がくせいに とって、この ほんは すこし むずかしい。","학생에게 이 책은 조금 어려워요."]],"cmp":[{"with":"～に対して","diff":"にとって=입장·기준(～에게 있어서), に対して=대상·방향(～에 대해)·대조. 私にとって大切(나에게 소중) vs 私に対して厳しい(나에게 엄격)."}]},{"level":"N3","pat":"～に対して","mean":"～에 대해 / ～와 대조적으로","conn":"명사 + に対して","nuance":"① 동작·태도의 대상(～에 대해) ② 앞뒤를 대조(～인 반면). に対して는 격식 있는 표현이에요.","ex":[["先生に対して、失礼なことを言ってはいけない。","せんせいに たいして、しつれいな ことを いっては いけない。","선생님에게 실례되는 말을 하면 안 된다."],["兄はスポーツが得意なのに対して、弟は勉強が得意だ。","あには スポーツが とくいな のに たいして、おとうとは べんきょうが とくいだ。","형은 스포츠를 잘하는 반면, 동생은 공부를 잘한다."]],"cmp":[{"with":"～について","diff":"に対して=대상·태도·대조, について=화제(～에 관해). 学生に対して厳しい(학생에게 엄격) vs 日本の文化について話す(일본 문화에 관해 이야기하다)."}]},{"level":"N3","pat":"～について","mean":"～에 관해(화제)","conn":"명사 + について","nuance":"조사처럼 명사 뒤에 붙어 ‘~에 관해서’라는 화제를 나타내요. 話す·書く·考える·調べる와 잘 어울려요.","ex":[["日本の文化について調べています。","にほんの ぶんかに ついて しらべて います。","일본 문화에 관해 조사하고 있어요."],["会議で新しい計画について話し合った。","かいぎで あたらしい けいかくに ついて はなしあった。","회의에서 새 계획에 관해 논의했다."]],"cmp":[{"with":"～に対して","diff":"について=화제(～에 관해), に対して=대상·방향(～에게·～에 대해). 計画について話す(계획에 관해 말하다) vs 計画に対して反対する(계획에 반대하다)."}]},{"level":"N3","pat":"～によって","mean":"～에 따라 / ～에 의해 / ～때문에","conn":"명사 + によって (名詞 + による + 名詞)","nuance":"① 차이·변화의 기준(～에 따라) ② 수동문의 행위자(～에 의해) ③ 원인(～때문에). 세 가지를 꼭 기억하세요.","ex":[["人によって、考え方が違います。","ひとに よって、かんがえかたが ちがいます。","사람에 따라 생각이 달라요."],["この小説は有名な作家によって書かれました。","この しょうせつは ゆうめいな さっかによって かかれました。","이 소설은 유명한 작가에 의해 쓰였어요."]],"cmp":[{"with":"～で","diff":"で=수단·재료, によって=기준·행위자·원인. バスで行く(버스로 간다) vs バスによって行われる(버스로 인해 행해진다)."}]},{"level":"N3","pat":"～として","mean":"～로서(자격·입장)","conn":"명사 + として","nuance":"‘~라는 자격·입장으로서’. ～としては는 ‘~로서는’(그 입장에서 보면)이에요.","ex":[["私は学生として、このイベントに参加します。","わたしは がくせいとして、この イベントに さんかします。","저는 학생으로서 이 행사에 참가해요."],["彼は医者として働いています。","かれは いしゃとして はたらいて います。","그는 의사로서 일하고 있어요."]],"cmp":[{"with":"～にとって","diff":"として=자격·역할(～로서), にとって=입장·기준(～에게 있어서). 学生として参加(학생으로서 참가) vs 学生にとって難しい(학생에게 어렵다)."}]},{"level":"N3","pat":"～によると","mean":"～에 의하면(전해 들은 정보)","conn":"명사 + によると + ～そうだ / ～とのことだ / ～らしい","nuance":"뉴스·소문·예보 같은 출처를 밝힐 때. 문장 끝은 반드시 伝聞 표현과 짝을 이뤄요.","ex":[["天気予報によると、明日は雪だそうです。","てんきよほうに よると、あしたは ゆきだ そうです。","일기예보에 의하면 내일은 눈이라고 해요."],["ニュースによると、新しい駅ができるらしい。","ニュースに よると、あたらしい えきが できる らしい。","뉴스에 의하면 새 역이 생긴대요."]],"cmp":[{"with":"～によって","diff":"によると=정보의 출처(～에 의하면), によって=기준·수단·원인. 予報によると(예보에 의하면) vs 人によって(사람에 따라)."}]},{"level":"N3","pat":"～たばかり","mean":"방금 ～했다(시간 간격이 짧다)","conn":"동사 た형 + ばかり","nuance":"말하는 시점에서 보면 ~한 지 얼마 안 됐다는 뜻. 시간이 지나도 화자에게 짧게 느껴지면 써요.","ex":[["日本に来たばかりで、まだ慣れていません。","にほんに きた ばかりで、まだ なれて いません。","일본에 온 지 얼마 안 돼서 아직 적응하지 못했어요."],["さっき昼ご飯を食べたばかりです。","さっき ひるごはんを たべた ばかりです。","방금 점심을 먹은 참이에요."]],"cmp":[{"with":"～たところ","diff":"たばかり=주관적 ‘얼마 안 됨’, たところ=막 ~한 참(그 직후 시점). 来たばかり(온 지 얼마 안 됨) vs 来たところ(막 도착한 참)."}]},{"level":"N3","pat":"～たところ","mean":"막 ～한 참 / ～해 보니","conn":"동사 た형 + ところ (다양한 형태 가능)","nuance":"① 막 ~한 직후(그 시점) ② ~해 보니(결과). ‘ところ’는 ‘시점·장면’의 뜻이에요.","ex":[["今、駅に着いたところです。","いま、えきに ついた ところです。","지금 막 역에 도착한 참이에요."],["先生に聞いたところ、来週は休みだそうです。","せんせいに きいた ところ、らいしゅうは やすみだ そうです。","선생님께 물어보니 다음 주는 휴일이라고 해요."]],"cmp":[{"with":"～たばかり","diff":"たところ는 ‘막 그 동작을 마친 참’, たばかり는 ‘~한 지 얼마 안 됨’(시간 간격). 着いたところ(막 도착한 참) vs 着いたばかり(도착한 지 얼마 안 됨)."}]},{"level":"N3","pat":"～うちに","mean":"～하는 동안에 / ～하기 전에","conn":"동사 辞書형·ない형 + うちに / 명사 + の + うちに / い형용사·な형용사 + うちに","nuance":"① 상태가 바뀌기 전에(～하는 사이에) ② ~하는 동안에. ‘변화 전에 서둘러’라는 뉘앙스가 있어요.","ex":[["若いうちに、いろいろな国へ行きたい。","わかい うちに、いろいろな くにへ いきたい。","젊을 때 여러 나라에 가고 싶어요."],["忘れないうちに、メモしておこう。","わすれない うちに、メモして おこう。","잊기 전에 메모해 두자."]],"cmp":[{"with":"～間に","diff":"うちに=변화 전에(서둘러), 間に=단순 시간 범위(그 사이에). 若いうちに(젊을 때) vs 夏休みの間に(여름방학 동안)."}]},{"level":"N3","pat":"～たびに","mean":"～할 때마다","conn":"동사 辞書형 / 名詞 + の + たびに","nuance":"어떤 일이 일어날 때마다 반복해서. ‘그때마다 같은 느낌·일이 있다’는 뉘앙스.","ex":[["この写真を見るたびに、国を思い出します。","この しゃしんを みる たびに、くにを おもいだします。","이 사진을 볼 때마다 고향이 생각나요."],["旅行のたびに、お土産を買います。","りょこうの たびに、おみやげを かいます。","여행할 때마다 기념품을 사요."]],"cmp":[{"with":"～といつも","diff":"たびに=그 일이 일어날 때마다(반복), といつも=‘~하면 항상’(조건 결과의 반복). 会うたびに(만날 때마다) vs 春になると必ず(봄이 되면 항상)."}]},{"level":"N3","pat":"～とおりに","mean":"～한 대로","conn":"동사 た형·辞書형 + とおりに / 名詞 + の·どおりに","nuance":"말·지시·계획과 똑같이 한다는 뜻. 名詞에는 どおり가 붙어요(予定どおり).","ex":[["先生が言ったとおりに、書いてください。","せんせいが いった とおりに、かいて ください。","선생님이 말한 대로 써 주세요."],["計画どおりに、旅行ができました。","けいかく どおりに、りょこうが できました。","계획대로 여행을 할 수 있었어요."]],"cmp":[{"with":"～ように","diff":"とおりに=똑같이 그대로(모방·재현), ように=목표·바람(그렇게 되도록). 言ったとおりに(말한 그대로) vs 言うようにする(말하도록 하다)."}]},{"level":"N3","pat":"～ば～ほど","mean":"～하면 ～할수록","conn":"동사 ば형 + 동사 辞書형 + ほど / い형용사 ければ + い형용사 + ほど / な형용사 なら + な + ほど","nuance":"정도가 높아질수록 다른 정도도 높아지는 비례 관계. 앞뒤에 같은 말을 써요.","ex":[["日本語は勉強すればするほど、面白くなります。","にほんごは べんきょうすれば する ほど、おもしろく なります。","일본어는 공부하면 할수록 재미있어져요."],["考えれば考えるほど、わからなくなった。","かんがえれば かんがえる ほど、わからなく なった。","생각하면 할수록 모르겠어졌다."]],"cmp":[{"with":"～ほど","diff":"ほど는 정도(～만큼), ば～ほど는 비례(～할수록). 死ぬほど疲れた(죽을 만큼 피곤하다) vs 走れば走るほど(뛰면 뛸수록)."}]},{"level":"N3","pat":"～さえ","mean":"～조차 / ～만 하면","conn":"① 명사 + さえ(～조차) ② 동사 ます형 + さえすれば(～하기만 하면)","nuance":"① 극단적인 예(～조차) ② 그 한 가지 조건만 충족하면 충분(～만 하면).","ex":[["ひらがなさえ読めません。","ひらがな さえ よめません。","히라가나조차 읽을 수 없어요."],["お金さえあれば、どこでも行けます。","おかね さえ あれば、どこでも いけます。","돈만 있으면 어디든 갈 수 있어요."]],"cmp":[{"with":"～でも","diff":"さえ=극단적인 예(그것조차), でも=일반 예(～라도). 子供さえ知っている(아이조차 안다) vs 子供でもわかる(아이도 안다)."}]},{"level":"N3","pat":"～まま","mean":"～한 채로 / ～한 대로","conn":"동사 た형·ない형 + まま / 名詞 + の + まま / な형용사 + なまま","nuance":"상태가 바뀌지 않고 그대로 이어짐. ‘~한 채로’라는 뜻이에요.","ex":[["靴を履いたまま、家に入らないでください。","くつを はいた まま、いえに はいらないで ください。","신발을 신은 채로 집에 들어오지 마세요."],["子供は寝たまま、母親を待っていた。","こどもは ねた まま、ははおやを まって いた。","아이는 잠든 채로 어머니를 기다리고 있었다."]],"cmp":[{"with":"～ながら","diff":"まま=상태 유지(～한 채로), ながら=동작 동시(～하면서). 立ったまま(서 있는 채로) vs 立ちながら(서면서)."}]},{"level":"N3","pat":"～ついでに","mean":"～하는 김에","conn":"동사 辞書형·た형 + ついでに / 名詞 + の + ついでに","nuance":"주된 일을 하는 김에 다른 일도 함께 한다는 뜻.","ex":[["買い物に行くついでに、郵便局に寄ります。","かいものに いく ついでに、ゆうびんきょくに よります。","쇼핑하러 가는 김에 우체국에 들러요."],["散歩のついでに、パンを買ってきた。","さんぽの ついでに、パンを かって きた。","산책하는 김에 빵을 사 왔다."]],"cmp":[{"with":"～ながら","diff":"ついでに=주된 일의 김에 다른 일을 덧붙임, ながら=두 동작을 동시에. 散歩のついでに買う(산책 김에 산다) vs 歩きながら買う(걸으면서 산다)."}]},{"level":"N3","pat":"～て以来","mean":"～한 이후로(계속)","conn":"동사 て형 + 以来","nuance":"그때부터 지금까지 계속 같은 상태라는 뜻. 한 번 일어난 일 뒤의 지속이에요.","ex":[["日本に来て以来、一度も国へ帰っていません。","にほんに きて いらい、いちども くにへ かえって いません。","일본에 온 이후로 한 번도 고향에 돌아가지 않았어요."],["あの日以来、彼に会っていない。","あの ひ いらい、かれに あって いない。","그날 이후로 그를 만나지 않았다."]],"cmp":[{"with":"～てから","diff":"てから=~하고 나서(순서·기점), て以来=그 이후로 쭉(지속 강조). 来てから3年(온 지 3년) vs 来て以来一度も(온 이후로 한 번도)."}]},{"level":"N2","pat":"～にほかならない","mean":"바로 ～이기 때문이다 / ～에 다름 아니다","conn":"명사 + にほかならない (동사·형용사는 からにほかならない 등)","nuance":"‘다름 아닌 ~이다’라고 원인·이유를 강하게 단정해요. 글말·연설에서 자주 쓰여요.","ex":[["彼が成功したのは努力の結果にほかならない。","かれが せいこうしたのは どりょくの けっかに ほかならない。","그가 성공한 것은 노력의 결과에 다름 아니다."],["この問題は、私たち一人一人が考えなければならないことにほかならない。","この もんだいは、わたしたち ひとり ひとりが かんがえなければ ならない ことに ほかならない。","이 문제는 우리 한 사람 한 사람이 생각해야 할 일에 다름 아니다."]],"cmp":[{"with":"～に違いない","diff":"に違いない=추측(～임에 틀림없다), にほかならない=원인·정체를 단정(바로 ~이다). 原因にほかならない(원인에 다름 아니다) vs 原因に違いない(원인이 틀림없다)."}]},{"level":"N2","pat":"～に相違ない","mean":"～임에 틀림없다(격식)","conn":"보통형 + に相違ない (名詞·な형용사 + に相違ない)","nuance":"に違いない의 격식·문어 표현. 편지·보도문·공식 문서에서 써요.","ex":[["この事件には、何か裏があるに相違ない。","この じけんには、なにか うらが あるに そういない。","이 사건에는 뭔가 뒷사정이 있음에 틀림없다."],["彼の言葉は本心に相違ない。","かれの ことばは ほんしんに そういない。","그의 말은 진심임에 틀림없다."]],"cmp":[{"with":"～に違いない","diff":"뜻은 같고 に相違ない가 더 격식·문어적. 회화에서는 거의 に違いない나 きっと를 써요."}]},{"level":"N2","pat":"～ならでは","mean":"～만의 / ～이기에 가능한","conn":"명사 + ならでは (～ならではの + 명사 / ～ならでは～ない)","nuance":"‘그것이기 때문에 가능한 독특함’을 칭찬할 때. ～ならではの + 名詞가 제일 흔해요.","ex":[["これは、この店ならではの味です。","これは、この みせ ならではの あじです。","이것은 이 가게만의 맛이에요."],["子供ならではの自由な発想に驚いた。","こども ならではの じゆうな はっそうに おどろいた。","아이만의 자유로운 발상에 놀랐다."]],"cmp":[{"with":"～だけ","diff":"だけ는 단순 한정(～만), ならでは는 ‘그것이기에 가능한 독특함’(긍정적). この店だけの味(이 가게만의 맛-한정) vs この店ならではの味(이 가게이기에 가능한 맛-칭찬)."}]},{"level":"N2","pat":"～を皮切りに","mean":"～을 시작으로(잇따라)","conn":"명사 + を皮切りに (～を皮切りとして)","nuance":"첫 단계·첫 사례를 시작으로 비슷한 일이 계속 이어진다는 뜻.","ex":[["この歌手は、東京でのコンサートを皮切りに、全国ツアーを行う。","この かしゅは、とうきょうでの コンサートを かわきりに、ぜんこく ツアーを おこなう。","이 가수는 도쿄 공연을 시작으로 전국 투어를 한다."],["夏祭りを皮切りに、秋のイベントが次々と始まる。","なつまつりを かわきりに、あきの イベントが つぎつぎと はじまる。","여름 축제를 시작으로 가을 행사가 잇따라 시작된다."]],"cmp":[{"with":"～を契機に","diff":"を皮切りに=첫 사례로 잇따라 같은 계열의 일이 이어짐, を契機に=어떤 일이 변화의 계기가 됨. コンサートを皮切りにツアー(공연을 시작으로 투어) vs 事故を契機に法改正(사고를 계기로 법 개정)."}]},{"level":"N2","pat":"～を契機に","mean":"～을 계기로","conn":"명사 + を契機に / を契機として","nuance":"어떤 일을 계기로 상황·태도가 크게 바뀐다는 뜻. をきっかけに(회화)와 비슷해요.","ex":[["入院したことを契機に、タバコをやめた。","にゅういんした ことを けいきに、タバコを やめた。","입원한 것을 계기로 담배를 끊었다."],["東京オリンピックを契機として、町が大きく変わった。","とうきょう オリンピックを けいきとして、まちが おおきく かわった。","도쿄 올림픽을 계기로 도시가 크게 바뀌었다."]],"cmp":[{"with":"～を皮切りに","diff":"を契機に=변화의 계기(태도·상황 변화), を皮切りに=첫 사례로 같은 일이 잇따름."}]},{"level":"N2","pat":"～をめぐって","mean":"～을 둘러싸고","conn":"명사 + をめぐって (～をめぐる + 名詞)","nuance":"여러 사람이 어떤 사안을 중심으로 대립·논쟁·경쟁하는 상황.","ex":[["遺産をめぐって、兄弟が争っている。","いさんを めぐって、きょうだいが あらそって いる。","유산을 둘러싸고 형제가 다투고 있다."],["新しい道路の建設をめぐる議論が続いている。","あたらしい どうろの けんせつを めぐる ぎろんが つづいて いる。","새 도로 건설을 둘러싼 논의가 계속되고 있다."]],"cmp":[{"with":"～について","diff":"について=화제(～에 관해 중립), をめぐって=대립·논쟁의 대상(～을 둘러싸고). 計画について話す(계획에 관해 말하다) vs 計画をめぐって争う(계획을 둘러싸고 다투다)."}]},{"level":"N2","pat":"～を通じて","mean":"～을 통해서 / ～동안 내내","conn":"명사 + を通じて","nuance":"① 수단·매개(～을 통해) ② 기간 전체(～동안 쭉). を通して와 거의 같지만 を通じて가 더 격식적이에요.","ex":[["友人を通じて、彼と知り合いました。","ゆうじんを つうじて、かれと しりあいました。","친구를 통해 그와 알게 됐어요."],["この地方は一年を通じて温暖な気候です。","この ちほうは いちねんを つうじて おんだんな きこうです。","이 지방은 일 년 내내 따뜻한 기후예요."]],"cmp":[{"with":"～によって","diff":"を通じて=매개(～을 통하여)·기간 전체, によって=기준·행위자·원인. 友人を通じて知り合う(친구를 통해 알게 되다) vs 友人によって助けられる(친구에 의해 도움받다)."}]},{"level":"N2","pat":"～にわたって","mean":"～에 걸쳐(기간·범위 전체)","conn":"명사 + にわたって / にわたる + 명사","nuance":"기간·장소·분야가 넓게 걸쳐 있다는 뜻. 앞에는 기간·범위를 나타내는 말이 와요.","ex":[["会議は5時間にわたって行われた。","かいぎは ごじかんに わたって おこなわれた。","회의는 5시간에 걸쳐 열렸다."],["台風により、関東から東北にわたる広い範囲で雨が降った。","たいふうに より、かんとうから とうほくに わたる ひろい はんいで あめが ふった。","태풍으로 간토에서 도호쿠에 걸친 넓은 범위에 비가 내렸다."]],"cmp":[{"with":"～の間","diff":"にわたって=넓은 범위·장기간에 걸쳐(강조), の間=단순 기간. 10年にわたって(10년에 걸쳐) vs 10年の間(10년 동안)."}]},{"level":"N2","pat":"～に伴って","mean":"～에 따라 / ～에 수반되어","conn":"명사 + に伴って / 動詞 辞書형 + に伴って (名詞 + に伴う + 名詞)","nuance":"한 가지 변화와 함께 다른 것도 함께 일어남(수반). ‘～에 따라’와 비슷하지만 동시·연동의 느낌.","ex":[["人口の増加に伴って、住宅問題も深刻になった。","じんこうの ぞうかに ともなって、じゅうたく もんだいも しんこくに なった。","인구 증가에 따라 주택 문제도 심각해졌다."],["会社の成長に伴い、社員の数も増えた。","かいしゃの せいちょうに ともない、しゃいんの かずも ふえた。","회사의 성장에 따라 사원 수도 늘었다."]],"cmp":[{"with":"～に応じて","diff":"に伴って=함께 변화·수반, に応じて=그것에 맞게 대응. 人口増加に伴って(인구 증가에 수반되어) vs 収入に応じて税金を払う(수입에 맞게 세금을 내다)."}]},{"level":"N2","pat":"～に応じて","mean":"～에 따라 / ～에 맞게","conn":"명사 + に応じて (名詞 + に応じた + 名詞)","nuance":"상황·요구·수준에 맞춰 알맞게 대응한다는 뜻.","ex":[["お客様のご要望に応じて、メニューを作ります。","おきゃくさまの ごようぼうに おうじて、メニューを つくります。","고객님의 요청에 맞춰 메뉴를 만들어요."],["能力に応じた仕事を任せるべきだ。","のうりょくに おうじた しごとを まかせる べきだ。","능력에 맞는 일을 맡겨야 한다."]],"cmp":[{"with":"～に伴って","diff":"に応じて=그것에 맞게 대응, に伴って=그것과 함께 수반되어 변화. 予算に応じて選ぶ(예산에 맞게 고르다) vs 予算の減少に伴って縮小(예산 감소에 따라 축소)."}]},{"level":"N2","pat":"～にかけて","mean":"～에서 ～에 걸쳐 / ～쯤에","conn":"명사 + から + 명사 + にかけて / 명사 + にかけては(～에 관해서는)","nuance":"① 장소·시간의 범위(～에서 ～까지 두루) ② ～にかけては=‘~에 관해서는 (누구보다 잘한다)’.","ex":[["この花は、春から夏にかけて咲きます。","この はなは、はるから なつに かけて さきます。","이 꽃은 봄부터 여름에 걸쳐 피어요."],["彼は料理にかけては、右に出る人がいない。","かれは りょうりに かけては、みぎに でる ひとが いない。","그는 요리에 관해서는 따라올 사람이 없어요."]],"cmp":[{"with":"～にわたって","diff":"にかけて=‘A부터 B에 걸쳐’(시작점 강조·범위), にわたって=기간·분야 전체에 걸침(길이 강조). 春から夏にかけて(봄부터 여름에 걸쳐) vs 10年にわたって(10년에 걸쳐)."}]},{"level":"N2","pat":"～に限る","mean":"～하는 게 제일이다 / ～로 한정한다","conn":"동사 辞書형·ない형 / 명사 + に限る","nuance":"① ‘~하는 것이 최고다’(권장) ② ‘~로 한정한다’(한정). 회화에서는 ‘～に限るね’가 흔해요.","ex":[["寒い日は、やっぱり鍋に限ります。","さむい ひは、やっぱり なべに かぎります。","추운 날은 역시 전골이 최고예요."],["参加者は、日本に住んでいる人に限ります。","さんかしゃは、にほんに すんでいる ひとに かぎります。","참가자는 일본에 사는 사람으로 한정합니다."]],"cmp":[{"with":"～に限らない","diff":"に限る=한정·최고, に限らない=‘~만은 아니다’(범위 확대). 学生に限る(학생으로 한정) vs 学生に限らない(학생만은 아니다)."}]},{"level":"N2","pat":"～に限らず","mean":"～뿐만 아니라","conn":"명사 + に限らず","nuance":"‘~에 한하지 않고’ 다른 것도 해당됨. ～に限らず～も의 형태로 자주 써요.","ex":[["この映画は子供に限らず、大人にも人気がある。","この えいがは こどもに かぎらず、おとなにも にんきが ある。","이 영화는 아이뿐만 아니라 어른에게도 인기가 있다."],["平日に限らず、週末も開いています。","へいじつに かぎらず、しゅうまつも あいて います。","평일뿐만 아니라 주말에도 열고 있어요."]],"cmp":[{"with":"～ばかりか","diff":"に限らず=‘~에 한하지 않고’ 범위, ばかりか=‘~뿐만 아니라 (더 나아가)’ 정도 강조. 子供に限らず(아이뿐 아니라) vs 子供ばかりか大人も(아이뿐만 아니라 어른도)."}]},{"level":"N2","pat":"～どころか","mean":"～은커녕 / ～은 물론","conn":"명사 + どころか / 동사·형용사 보통형 + どころか","nuance":"① 앞의 것을 부정하고 더 극단적인 것도 아님(～은커녕) ② 앞의 것뿐 아니라 더 나아감(～은 물론).","ex":[["漢字は書けるどころか、読むこともできません。","かんじは かける どころか、よむ ことも できません。","한자는 쓰기는커녕 읽을 수도 없어요."],["休みどころか、週末も仕事だ。","やすみ どころか、しゅうまつも しごとだ。","휴식은커녕 주말에도 일이다."]],"cmp":[{"with":"～ばかりか","diff":"どころか=앞것 부정+극단(～은커녕), ばかりか=앞것 긍정+추가(～뿐만 아니라). できないどころか(못 하는 것은커녕) vs できるばかりか(잘할 뿐만 아니라)."}]},{"level":"N2","pat":"～ばかりか","mean":"～뿐만 아니라 (더 나아가)","conn":"명사 + ばかりか / 보통형 + ばかりか","nuance":"앞의 사실에 더해, ‘그뿐 아니라 더 심한 것도’라는 추가 강조.","ex":[["彼は英語ばかりか、中国語も話せる。","かれは えいご ばかりか、ちゅうごくごも はなせる。","그는 영어뿐만 아니라 중국어도 할 수 있다."],["手紙をもらったばかりか、電話もかかってきた。","てがみを もらった ばかりか、でんわも かかって きた。","편지를 받았을 뿐만 아니라 전화도 걸려 왔다."]],"cmp":[{"with":"～どころか","diff":"ばかりか=긍정 추가(～뿐만 아니라), どころか=부정·극단(～은커녕) 또는 반전 강조."}]},{"level":"N2","pat":"～ないまでも","mean":"～하지 않더라도 / 적어도 ～정도는","conn":"동사 ない형 + までも","nuance":"최고의 경우는 아니어도 ‘최소한 ~까지는’ 바란다는 뜻. ‘～ないにしても’와 비슷해요.","ex":[["毎日とは言わないまでも、週に一度は運動したい。","まいにちとは いわない までも、しゅうに いちどは うんどうしたい。","매일이라고는 못 해도 일주일에 한 번은 운동하고 싶다."],["合格できないまでも、力は出し切った。","ごうかくできない までも、ちからは だしきった。","합격하지 못하더라도 힘은 다 쏟았다."]],"cmp":[{"with":"～なくても","diff":"なくても=단순 불필요(안 해도), ないまでも=‘최소한 ~까지는’ 바람·양보. 来なくてもいい(안 와도 된다) vs 来ないまでも連絡して(오지 않더라도 연락은 해 줘)."}]},{"level":"N2","pat":"～ものなら","mean":"～할 수만 있다면 / ～하려고 하면","conn":"동사 가능형 + ものなら / 동사 辞書형 + ものなら(경고)","nuance":"① 실현 가능성이 낮은 바람(～할 수 있다면) ② ‘～하려고 하면(큰일 난다)’는 경고.","ex":[["行けるものなら、私も一緒に行きたい。","いける ものなら、わたしも いっしょに いきたい。","갈 수 있다면 저도 같이 가고 싶어요."],["嘘をつこうものなら、許さないよ。","うそを つこう ものなら、ゆるさないよ。","거짓말이라도 하려고 하면 용서 안 해."]],"cmp":[{"with":"～たら","diff":"ものなら=‘할 수만 있다면’의 간절함·경고의 강조, たら=보통 조건. 行けるものなら行きたい(갈 수만 있다면 가고 싶다) vs 行けたら行きたい(갈 수 있으면 가고 싶다)."}]},{"level":"N2","pat":"～ずにはいられない","mean":"～하지 않고는 있을 수 없다 / 참을 수 없다","conn":"동사 ない형(ない→ず) + にはいられない (※ する→せずにはいられない)","nuance":"감정·충동을 억제할 수 없어 ‘저절로 ~하게 된다’는 뜻.","ex":[["この映画を見ると、泣かずにはいられない。","この えいがを みると、なかずには いられない。","이 영화를 보면 울지 않고는 있을 수 없다."],["面白い話を聞くと、笑わずにはいられません。","おもしろい はなしを きくと、わらわずには いられません。","재미있는 이야기를 들으면 웃지 않을 수 없어요."]],"cmp":[{"with":"～てしょうがない","diff":"ずにはいられない=‘하지 않고는 못 버틴다’(행동 충동), てしょうがない=감정·상태가 견딜 수 없다(～해서 못 견디겠다). 笑わずにはいられない(안 웃을 수 없다) vs うれしくてしょうがない(기뻐서 견딜 수 없다)."}]},{"level":"N2","pat":"～てたまらない","mean":"～해서 견딜 수 없다","conn":"동사 て형·い형용사 くて·な형용사 で + たまらない","nuance":"감각·감정이 극도로 강해서 참을 수 없다. ～てしょうがない·～てならない와 비슷해요.","ex":[["喉が渇いてたまりません。","のどが かわいて たまりません。","목이 말라서 견딜 수 없어요."],["故郷の料理が食べたくてたまらない。","ふるさとの りょうりが たべたくて たまらない。","고향 음식이 먹고 싶어서 견딜 수 없어요."]],"cmp":[{"with":"～てならない","diff":"てたまらない=신체 감각·감정의 강함(～해서 못 견디겠다), てならない=‘절로 ~되어 마지 않는다’(감정·생각, 思える·心配だ 등). 食べたくてたまらない(먹고 싶어 못 견딤) vs 心配でならない(걱정되어 마지않는다)."}]},{"level":"N2","pat":"～かねる","mean":"～하기 어렵다 / ～하는 것을 삼가다(정중한 거절)","conn":"동사 ます형 + かねる","nuance":"‘~할 수 없다’를 완곡하게 표현해요. 비즈니스 메일에서 정중한 거절로 자주 써요.","ex":[["その件については、私にはお答えしかねます。","その けんに ついては、わたしには おこたえしかねます。","그 건에 대해서는 제가 답변하기 어렵습니다."],["そのような条件では、ご協力しかねます。","そのような じょうけんでは、ごきょうりょくしかねます。","그런 조건으로는 협력하기 어렵습니다."]],"cmp":[{"with":"～られない","diff":"られない=직접적 불가, かねる=완곡한 거절·심리적 어려움. 答えられない(답할 수 없다) vs 答えかねる(답변하기 어렵습니다)."}]},{"level":"N2","pat":"～かねない","mean":"～할지도 모른다 / ～할 위험이 있다","conn":"동사 ます형 + かねない","nuance":"나쁜 결과가 일어날 가능성이 있다는 뜻. 부정적인 내용에만 써요.","ex":[["そんなに急いだら、事故になりかねない。","そんなに いそいだら、じこに なりかねない。","그렇게 서두르면 사고가 날지도 몰라."],["薬を飲みすぎると、体によくない結果になりかねません。","くすりを のみすぎると、からだに よくない けっかに なりかねません。","약을 너무 많이 먹으면 몸에 나쁜 결과가 될 수 있어요."]],"cmp":[{"with":"～おそれがある","diff":"かねない=회화·주관적 가능성, おそれがある=더 격식·‘우려가 있다’. 事故になりかねない(사고가 나기 쉽다) vs 事故のおそれがある(사고 우려가 있다)."}]},{"level":"N2","pat":"～がちだ","mean":"～하기 쉽다 / ～하는 일이 많다","conn":"동사 ます형·명사 + がちだ","nuance":"부정적이거나 바람직하지 않은 경향·빈도를 나타내요. ‘～しやすい’와 비슷하지만 ‘자주 그렇게 된다’.","ex":[["冬は風邪を引きがちです。","ふゆは かぜを ひきがちです。","겨울에는 감기에 걸리기 쉬워요."],["休みの日は家にこもりがちだ。","やすみの ひは いえに こもりがちだ。","쉬는 날은 집에 틀어박히곤 한다."]],"cmp":[{"with":"～やすい","diff":"やすい=성질·경향(하기 쉽다), がち=빈도·경향(자주 ~한다, 부정적). 忘れやすい(잊기 쉽다) vs 忘れがちだ(잊곤 한다)."}]},{"level":"N2","pat":"～気味","mean":"～기미가 있다 / 약간 ～한 느낌","conn":"동사 ます형·명사 + 気味","nuance":"정도는 심하지 않지만 ‘약간 그런 경향이 있다’는 뜻(부정적 경향).","ex":[["最近、風邪気味で、喉の調子が悪い。","さいきん、かぜぎみで、のどの ちょうしが わるい。","최근 감기 기운이 있어서 목 상태가 안 좋아요."],["この時計は少し遅れ気味だ。","この とけいは すこし おくれぎみだ。","이 시계는 조금 늦는 경향이 있다."]],"cmp":[{"with":"～がち","diff":"気味=‘약간 그런 기미’(정도가 가벼움), がち=‘자주 그렇게 됨’(빈도). 風邪気味(감기 기운) vs 風邪をひきがち(감기에 자주 걸림)."}]},{"level":"N2","pat":"～向け","mean":"～을 대상으로 한","conn":"명사 + 向け (向けの + 名詞 / 向けだ)","nuance":"‘~을 위한, ~을 대상으로 한’. 向き는 ‘~에 적합한’(성질·적합).","ex":[["これは子供向けの本です。","これは こどもむけの ほんです。","이것은 아이들을 위한 책이에요."],["初心者向けの講座を開きます。","しょしんしゃむけの こうざを ひらきます。","초보자 대상 강좌를 엽니다."]],"cmp":[{"with":"～向き","diff":"向け=대상(누구에게 팔·보여 주는지), 向き=적합(그 사람에게 맞는 성질). 子供向けの本(아이 대상 책) vs 子供向きの本(아이에게 맞는 책)."}]},{"level":"N2","pat":"～だらけ","mean":"～투성이","conn":"명사 + だらけ","nuance":"나쁜 것·바람직하지 않은 것이 가득 차 있다는 뜻. 泥だらけ·傷だらけ·間違いだらけ.","ex":[["部屋はゴミだらけで、足の踏み場もない。","へやは ゴミだらけで、あしの ふみばも ない。","방은 쓰레기투성이여서 발 디딜 곳도 없다."],["彼の作文は間違いだらけだ。","かれの さくぶんは まちがいだらけだ。","그의 작문은 틀린 것투성이다."]],"cmp":[{"with":"～いっぱい","diff":"だらけ=바람직하지 않은 것이 가득(부정적), いっぱい=가득 참(중립·긍정 가능). 傷だらけ(상처투성이) vs 花がいっぱい(꽃이 가득)."}]},{"level":"N2","pat":"～ばかりに","mean":"～했기 때문에(그 탓으로 나쁜 결과)","conn":"보통형 + ばかりに (名詞·な형용사 + な/である + ばかりに)","nuance":"단지 그것 때문에 나쁜 결과가 생겼다는 뜻. ～せいで보다 ‘그것만이 원인’이라는 강조.","ex":[["日本語が話せないばかりに、いい仕事を逃した。","にほんごが はなせない ばかりに、いい しごとを のがした。","일본어를 못 하는 탓에 좋은 일을 놓쳤다."],["帽子をかぶっていなかったばかりに、日焼けしてしまった。","ぼうしを かぶって いなかった ばかりに、ひやけして しまった。","모자를 안 쓴 탓에 햇볕에 타 버렸다."]],"cmp":[{"with":"～せいで","diff":"ばかりに=‘그것만이 원인’이라는 강한 강조(후회), せいで=일반적인 탓. 話せないばかりに(못 하는 탓에) vs 雨のせいで(비 탓에)."}]},{"level":"N2","pat":"～んばかりだ","mean":"～할 듯하다 / 금방 ～할 것만 같다","conn":"동사 ない형(ない→ん) + ばかりだ (する→せんばかりだ)","nuance":"지금 막 ~할 것처럼 보이는 과장된 비유(말·표정·행동). 실제로 한 건 아니에요.","ex":[["彼は今にも泣き出さんばかりだった。","かれは いまにも なきださん ばかりだった。","그는 당장이라도 울음을 터뜨릴 듯했다."],["皆、賛成せんばかりにうなずいていた。","みな、さんせいせん ばかりに うなずいて いた。","모두 찬성이라도 하듯이 고개를 끄덕이고 있었다."]],"cmp":[{"with":"～そうだ","diff":"んばかりだ=‘~할 것만 같은’ 과장된 표정·태도(문어), そうだ=눈으로 본 인상(회화). 泣き出さんばかり(울음을 터뜨릴 듯한 태도) vs 泣きそう(울 것 같다)."}]},{"level":"N2","pat":"～を余儀なくされる","mean":"어쩔 수 없이 ～하게 되다","conn":"명사 + を余儀なくされる (～を余儀なくさせる = ~을 강요하다)","nuance":"외부 사정 때문에 어쩔 수 없이 불리한 일을 하게 됨. 뉴스·기사에서 자주 보여요.","ex":[["台風で、試合の中止を余儀なくされた。","たいふうで、しあいの ちゅうしを よぎなくされた。","태풍으로 경기 중단을 어쩔 수 없이 하게 됐다."],["不況で、多くの会社が人員削減を余儀なくされている。","ふきょうで、おおくの かいしゃが じんいん さくげんを よぎなくされている。","불황으로 많은 회사가 인원 감축을 어쩔 수 없이 하고 있다."]],"cmp":[{"with":"～ざるを得ない","diff":"ざるを得ない=동작 주체의 ‘하지 않을 수 없다’, を余儀なくされる=외부 사정 때문에 강제로 ~하게 됨(수동·격식). 変更せざるを得ない(변경하지 않을 수 없다) vs 変更を余儀なくされた(변경을 강요당했다)."}]},{"level":"N2","pat":"～にもかかわらず","mean":"～에도 불구하고","conn":"명사·보통형 + にもかかわらず (名詞·な형용사 + であるにもかかわらず)","nuance":"앞의 사실과 반대되는 결과가 나온다는 뜻. ‘그런데도’라는 역접 강조(문어·격식).","ex":[["大雨にもかかわらず、試合は行われた。","おおあめにも かかわらず、しあいは おこなわれた。","큰비에도 불구하고 경기는 열렸다."],["努力したにもかかわらず、結果は変わらなかった。","どりょくした にも かかわらず、けっかは かわらなかった。","노력했음에도 불구하고 결과는 변하지 않았다."]],"cmp":[{"with":"～のに","diff":"にもかかわらず=격식·객관적 역접(～에도 불구하고), のに=감정적·주관적(아쉬움·불만). 回答にもかかわらず(답변에도 불구하고) vs 答えたのに(답했는데도)."}]},{"level":"N2","pat":"～ながらも","mean":"～하면서도 / ～이지만","conn":"동사 ます형·명사·형용사 + ながらも","nuance":"앞의 상태·행동에 반하는 다른 면이 있다는 역접(～이지만 / ～하면서도).","ex":[["狭いながらも、自分の部屋を持てて幸せだ。","せまい ながらも、じぶんの へやを もてて しあわせだ。","좁으면서도 자기 방을 가질 수 있어 행복하다."],["「すみません」と言いながらも、笑っていた。","「すみません」と いい ながらも、わらって いた。","‘죄송합니다’라고 말하면서도 웃고 있었다."]],"cmp":[{"with":"～のに","diff":"ながらも=‘~이지만’의 격식·문어 역접(양면 인정), のに=예상 밖 결과에 대한 아쉬움·불만. 狭いながらも楽しい(좁지만 즐겁다) vs 狭いのに楽しい(좁은데도 즐겁다)."}]},{"level":"N2","pat":"～てはじめて","mean":"～하고 나서야 비로소","conn":"동사 て형 + はじめて","nuance":"앞의 경험을 한 뒤에야 비로소 뒤의 사실을 알게 됐다는 뜻.","ex":[["病気になってはじめて、健康の大切さがわかった。","びょうきに なって はじめて、けんこうの たいせつさが わかった。","병이 되고 나서야 비로소 건강의 소중함을 알았다."],["親になってはじめて、両親の気持ちがわかる。","おやに なって はじめて、りょうしんの きもちが わかる。","부모가 되고 나서야 비로소 부모의 마음을 안다."]],"cmp":[{"with":"～てから","diff":"てから=단순 순서(～하고 나서), てはじめて=‘그리고 나서야 비로소 깨달음’(강조). 来てから知った(와서 알았다) vs 来てはじめて知った(와서야 비로소 알았다)."}]},{"level":"N2","pat":"～つつある","mean":"지금 ～해 가고 있다(변화 진행)","conn":"동사 ます형 + つつある","nuance":"어떤 변화가 현재 진행 중이라는 뜻(문어·보도문). ‘～ている’보다 ‘변화의 과정’을 강조.","ex":[["地球の気温は上がりつつある。","ちきゅうの きおんは あがりつつある。","지구의 기온은 상승하고 있는 중이다."],["町の人口は少しずつ減りつつある。","まちの じんこうは すこしずつ へりつつある。","마을 인구는 조금씩 줄어들고 있다."]],"cmp":[{"with":"～ている","diff":"つつある=변화가 진행 중(문어), ている=단순 상태·진행. 上がりつつある(오르고 있는 중이다) vs 上がっている(오르고 있다)."}]},{"level":"N2","pat":"～ぬく","mean":"끝까지 ～하다","conn":"동사 ます형 + ぬく","nuance":"어려움을 이겨 내고 끝까지 해내다. ～きる(완전히 끝내다)보다 ‘노력·끈기’가 강해요.","ex":[["最後まで走りぬいた。","さいごまで はしりぬいた。","끝까지 달려 냈다."],["長い間考えぬいて、やっと答えを出した。","ながい あいだ かんがえぬいて、やっと こたえを だした。","오랫동안 생각해 낸 끝에 겨우 답을 냈다."]],"cmp":[{"with":"～きる","diff":"ぬく=어려움을 끝까지 해내다(노력·끈기), きる=완전히 끝나다·다 하다. 走りぬく(끝까지 달린다) vs 走りきる(다 달린다)."}]},{"level":"N2","pat":"～きる・～きれない","mean":"완전히 ～하다 / 다 ～할 수 없다","conn":"동사 ます형 + きる / きれない","nuance":"① 완전히 끝내다·다 하다 ② ‘다 ~할 수 없다’(수량·능력 초과).","ex":[["こんなにたくさんの料理はとても食べきれない。","こんなに たくさんの りょうりは とても たべきれない。","이렇게 많은 요리는 도저히 다 먹을 수 없다."],["彼は最後までやりきった。","かれは さいごまで やりきった。","그는 끝까지 해냈다."]],"cmp":[{"with":"～ぬく","diff":"きる=‘완전히 끝냄’(수량·완료), ぬく=‘어려움을 이겨 내고 끝까지’(노력). 食べきる(다 먹는다) vs 食べぬく(끝까지 먹어 낸다)."}]},{"level":"N2","pat":"～こなす","mean":"능숙하게 ～해 내다 / 자유자재로","conn":"동사 ます형 + こなす","nuance":"어려운 일·많은 양을 능숙하게 처리해 낸다는 뜻.","ex":[["彼女は毎日、仕事と家事を上手にこなしている。","かのじょは まいにち、しごとと かじを じょうずに こなして いる。","그녀는 매일 일과 가사를 능숙하게 해내고 있다."],["このアプリは、複雑な計算も簡単にこなせる。","この アプリは、ふくざつな けいさんも かんたんに こなせる。","이 앱은 복잡한 계산도 쉽게 처리할 수 있다."]],"cmp":[{"with":"～きる","diff":"こなす=능숙하게 처리(실력), きる=완전히 끝냄(완료). 仕事をこなす(일을 잘 해내다) vs 仕事をやりきる(일을 끝까지 해내다)."}]},{"level":"N2","pat":"～てやまない","mean":"진심으로 ～하고 있다 / ～해 마지않는다","conn":"동사 て형 + やまない (願う·祈る·期待する 등 감정 동사와)","nuance":"감정을 계속 품고 있다는 격식 표현. 願う·祈る·期待する·愛する와 잘 어울려요.","ex":[["皆さんのご健康を祈ってやみません。","みなさんの ごけんこうを いのって やみません。","여러분의 건강을 빌어 마지않습니다."],["彼の成功を心から期待してやまない。","かれの せいこうを こころから きたいして やみません。","그의 성공을 진심으로 기대해 마지않습니다."]],"cmp":[{"with":"～てたまらない","diff":"てやまない=‘계속 품는 감정’(격식·문어), てたまらない=‘견딜 수 없이 강한 감정·감각’(회화). 祈ってやまない(빌어 마지않는다) vs 心配でたまらない(걱정되어 못 견딘다)."}]},{"level":"N2","pat":"～にたえない","mean":"～을 견딜 수 없다 / ～하기에 부족하다","conn":"① 동사 辞書형 + にたえない(견딜 수 없다) ② 명사 + にたえない(～할 가치가 없다)","nuance":"① 불쾌한 감정을 참을 수 없다(見るにたえない) ② ‘~하기에는 부족하다’(感謝にたえない = 감사할 따름이다).","ex":[["その場の様子は、見るにたえないものだった。","その ばの ようすは、みるに たえない ものだった。","그 현장의 모습은 차마 볼 수 없을 정도였다."],["皆さまのご支援に感謝にたえません。","みなさまの ごしえんに かんしゃに たえません。","여러분의 성원에 감사할 따름입니다."]],"cmp":[{"with":"～にたえる","diff":"にたえない=견딜 수 없다·가치가 없다, にたえる=견딜 만하다·가치가 있다(반대 뜻). 見るにたえない(차마 못 볼) vs 見るにたえる(볼 만하다)."}]},{"level":"N2","pat":"～を踏まえて","mean":"～을 전제로·반영해서","conn":"명사 + を踏まえて (～を踏まえた + 명사)","nuance":"앞의 사실·상황을 토대로 생각하거나 행동한다는 뜻(공식·업무 표현).","ex":[["調査の結果を踏まえて、計画を立て直す。","ちょうさの けっかを ふまえて、けいかくを たてなおす。","조사 결과를 반영해서 계획을 다시 세운다."],["今回の反省を踏まえたうえで、次回のイベントを用意したい。","こんかいの はんせいを ふまえた うえで、じかいの イベントを よういしたい。","이번 반성을 바탕으로 다음 행사를 준비하고 싶다."]],"cmp":[{"with":"～に基づいて","diff":"を踏まえて=상황·경험을 반영(더 넓은 ‘고려’), に基づいて=근거·기초로 삼음(규칙·데이터). 結果を踏まえて(결과를 반영해) vs 法律に基づいて(법률에 근거해)."}]},{"level":"N2","pat":"～に基づいて","mean":"～에 근거해서","conn":"명사 + に基づいて (～に基づく + 名詞)","nuance":"규칙·법·데이터 같은 확실한 근거를 기초로 한다는 뜻.","ex":[["法律に基づいて、手続きを行います。","ほうりつに もとづいて、てつづきを おこないます。","법률에 근거해 절차를 진행합니다."],["調査データに基づいた報告書を作成した。","ちょうさ データに もとづいた ほうこくしょを さくせいした。","조사 데이터에 근거한 보고서를 작성했다."]],"cmp":[{"with":"～を踏まえて","diff":"に基づいて=근거·기초(규칙·데이터), を踏まえて=상황·경험을 고려해 반영. データに基づいて(데이터에 근거해) vs 結果を踏まえて(결과를 반영해)."}]},{"level":"N2","pat":"～を問わず","mean":"～을 불문하고","conn":"명사 + を問わず","nuance":"조건·차이를 가리지 않는다는 뜻. 年齢·性別·経験·天候などを 불문할 때 자주 써요.","ex":[["このイベントは、年齢や性別を問わず、誰でも参加できます。","この イベントは、ねんれいや せいべつを とわず、だれでも さんかできます。","이 행사는 나이·성별을 불문하고 누구나 참가할 수 있어요."],["経験の有無を問わず、募集しています。","けいけんの うむを とわず、ぼしゅうして います。","경험 유무를 불문하고 모집하고 있습니다."]],"cmp":[{"with":"～にかかわらず","diff":"거의 같은 뜻. を問わず는 ‘~을 불문하고’(격식), にかかわらず는 ‘~와 상관없이’(범위 넓음)."}]},{"level":"N2","pat":"～はともかく","mean":"～은 어쨌든 / ～은 그렇다 치고","conn":"명사 + はともかく (～はともかくとして)","nuance":"앞의 일은 일단 제쳐 두고, 뒤의 일이 더 중요하다는 뜻.","ex":[["見た目はともかく、味はとてもおいしい。","みためは ともかく、あじは とても おいしい。","겉모습은 어쨌든 맛은 아주 맛있어요."],["結果はともかく、最後まで頑張ったことが大切だ。","けっかは ともかく、さいごまで がんばった ことが たいせつだ。","결과는 어쨌든 끝까지 노력한 것이 중요하다."]],"cmp":[{"with":"～はさておき","diff":"はともかく=‘~은 어쨌든’(일단 제쳐 둠), はさておき=‘~은 잠시 미뤄 두고’(지금은 다루지 않음). 見た目はともかく(겉은 어쨌든) vs 説明はさておき(설명은 미뤄 두고)."}]},{"level":"N2","pat":"～ぬきで・～ぬきには","mean":"～없이 / ～이 없으면 안 된다","conn":"명사 + ぬきで(～なしで) / 名詞 + ぬきには～ない(～없이는 ~할 수 없다)","nuance":"‘~을 빼고·없이’ 또는 ‘~이 없으면 ~할 수 없다’.","ex":[["冗談はぬきにして、真面目に話しましょう。","じょうだんは ぬきに して、まじめに はなしましょう。","농담은 빼고 진지하게 이야기해요."],["彼の協力ぬきには、この計画は成功しない。","かれの きょうりょく ぬきには、この けいかくは せいこうしない。","그의 협력 없이는 이 계획은 성공하지 못한다."]],"cmp":[{"with":"～なしで","diff":"뜻은 비슷. ぬきで·ぬきには가 더 구어적·강조적이며, ぬきには～ない가 정형이에요."}]}],"vocab":[{"id":"n5-n","level":"N5","name":"N5 명사","list":[{"w":"私","kana":"わたし","kr":"나","pos":"명사","ex":"私は学生です。","exKr":"저는 학생이에요.","id":"v001"},{"w":"あなた","kana":"あなた","kr":"당신","pos":"명사","ex":"あなたは会社員ですか。","exKr":"당신은 회사원이에요?","id":"v002"},{"w":"人","kana":"ひと","kr":"사람","pos":"명사","ex":"あの人は先生です。","exKr":"저 사람은 선생님이에요.","id":"v003"},{"w":"友達","kana":"ともだち","kr":"친구","pos":"명사","ex":"友達と映画を見ます。","exKr":"친구와 영화를 봐요.","id":"v004"},{"w":"家族","kana":"かぞく","kr":"가족","pos":"명사","ex":"家族は四人います。","exKr":"가족은 네 명이에요.","id":"v005"},{"w":"先生","kana":"せんせい","kr":"선생님","pos":"명사","ex":"先生に質問します。","exKr":"선생님께 질문해요.","id":"v006"},{"w":"学生","kana":"がくせい","kr":"학생","pos":"명사","ex":"私は学生です。","exKr":"저는 학생이에요.","id":"v007"},{"w":"学校","kana":"がっこう","kr":"학교","pos":"명사","ex":"学校は駅の近くです。","exKr":"학교는 역 근처에 있어요.","id":"v008"},{"w":"会社","kana":"かいしゃ","kr":"회사","pos":"명사","ex":"父は会社に行きます。","exKr":"아버지는 회사에 가요.","id":"v009"},{"w":"家","kana":"いえ","kr":"집","pos":"명사","ex":"家に猫がいます。","exKr":"집에 고양이가 있어요.","id":"v010"},{"w":"部屋","kana":"へや","kr":"방","pos":"명사","ex":"部屋が広いです。","exKr":"방이 넓어요.","id":"v011"},{"w":"店","kana":"みせ","kr":"가게","pos":"명사","ex":"あの店は安いです。","exKr":"저 가게는 싸요.","id":"v012"},{"w":"駅","kana":"えき","kr":"역","pos":"명사","ex":"駅はどこですか。","exKr":"역은 어디예요?","id":"v013"},{"w":"電車","kana":"でんしゃ","kr":"전철","pos":"명사","ex":"電車で学校に行きます。","exKr":"전철로 학교에 가요.","id":"v014"},{"w":"車","kana":"くるま","kr":"자동차","pos":"명사","ex":"車で行きます。","exKr":"차로 가요.","id":"v015"},{"w":"時間","kana":"じかん","kr":"시간","pos":"명사","ex":"時間がありません。","exKr":"시간이 없어요.","id":"v016"},{"w":"今日","kana":"きょう","kr":"오늘","pos":"명사","ex":"今日は暑いです。","exKr":"오늘은 더워요.","id":"v017"},{"w":"明日","kana":"あした","kr":"내일","pos":"명사","ex":"明日は休みです。","exKr":"내일은 쉬는 날이에요.","id":"v018"},{"w":"昨日","kana":"きのう","kr":"어제","pos":"명사","ex":"昨日は雨でした。","exKr":"어제는 비가 왔어요.","id":"v019"},{"w":"朝","kana":"あさ","kr":"아침","pos":"명사","ex":"朝七時に起きます。","exKr":"아침 7시에 일어나요.","id":"v020"},{"w":"夜","kana":"よる","kr":"밤","pos":"명사","ex":"夜は静かです。","exKr":"밤은 조용해요.","id":"v021"},{"w":"天気","kana":"てんき","kr":"날씨","pos":"명사","ex":"今日はいい天気です。","exKr":"오늘은 날씨가 좋아요.","id":"v022"},{"w":"雨","kana":"あめ","kr":"비","pos":"명사","ex":"雨が降っています。","exKr":"비가 오고 있어요.","id":"v023"},{"w":"水","kana":"みず","kr":"물","pos":"명사","ex":"水を飲みます。","exKr":"물을 마셔요.","id":"v024"},{"w":"ご飯","kana":"ごはん","kr":"밥","pos":"명사","ex":"ご飯を食べました。","exKr":"밥을 먹었어요.","id":"v025"},{"w":"食べ物","kana":"たべもの","kr":"음식","pos":"명사","ex":"日本の食べ物が好きです。","exKr":"일본 음식을 좋아해요.","id":"v026"},{"w":"飲み物","kana":"のみもの","kr":"음료","pos":"명사","ex":"飲み物は何ですか。","exKr":"음료는 뭐예요?","id":"v027"},{"w":"本","kana":"ほん","kr":"책","pos":"명사","ex":"この本は面白いです。","exKr":"이 책은 재미있어요.","id":"v028"},{"w":"日本語","kana":"にほんご","kr":"일본어","pos":"명사","ex":"日本語を勉強します。","exKr":"일본어를 공부해요.","id":"v029"},{"w":"言葉","kana":"ことば","kr":"말·단어","pos":"명사","ex":"この言葉の意味は何ですか。","exKr":"이 말의 뜻은 뭐예요?","id":"v030"}]},{"id":"n5-v","level":"N5","name":"N5 동사","list":[{"w":"行く","kana":"いく","kr":"가다","pos":"동사","ex":"学校に行きます。","exKr":"학교에 가요.","id":"v031"},{"w":"来る","kana":"くる","kr":"오다","pos":"동사","ex":"友達が来ます。","exKr":"친구가 와요.","id":"v032"},{"w":"帰る","kana":"かえる","kr":"돌아가다","pos":"동사","ex":"六時に家へ帰ります。","exKr":"6시에 집에 돌아가요.","id":"v033"},{"w":"食べる","kana":"たべる","kr":"먹다","pos":"동사","ex":"パンを食べます。","exKr":"빵을 먹어요.","id":"v034"},{"w":"飲む","kana":"のむ","kr":"마시다","pos":"동사","ex":"お茶を飲みます。","exKr":"차를 마셔요.","id":"v035"},{"w":"見る","kana":"みる","kr":"보다","pos":"동사","ex":"テレビを見ます。","exKr":"TV를 봐요.","id":"v036"},{"w":"聞く","kana":"きく","kr":"듣다·묻다","pos":"동사","ex":"音楽を聞きます。","exKr":"음악을 들어요.","id":"v037"},{"w":"話す","kana":"はなす","kr":"말하다","pos":"동사","ex":"日本語で話します。","exKr":"일본어로 말해요.","id":"v038"},{"w":"読む","kana":"よむ","kr":"읽다","pos":"동사","ex":"本を読みます。","exKr":"책을 읽어요.","id":"v039"},{"w":"書く","kana":"かく","kr":"쓰다","pos":"동사","ex":"手紙を書きます。","exKr":"편지를 써요.","id":"v040"},{"w":"買う","kana":"かう","kr":"사다","pos":"동사","ex":"店で野菜を買います。","exKr":"가게에서 채소를 사요.","id":"v041"},{"w":"起きる","kana":"おきる","kr":"일어나다","pos":"동사","ex":"毎朝六時に起きます。","exKr":"매일 아침 6시에 일어나요.","id":"v042"},{"w":"寝る","kana":"ねる","kr":"자다","pos":"동사","ex":"十一時に寝ます。","exKr":"11시에 자요.","id":"v043"},{"w":"働く","kana":"はたらく","kr":"일하다","pos":"동사","ex":"銀行で働いています。","exKr":"은행에서 일하고 있어요.","id":"v044"},{"w":"勉強する","kana":"べんきょうする","kr":"공부하다","pos":"동사","ex":"日本語を勉強します。","exKr":"일본어를 공부해요.","id":"v045"},{"w":"会う","kana":"あう","kr":"만나다","pos":"동사","ex":"駅で友達に会います。","exKr":"역에서 친구를 만나요.","id":"v046"},{"w":"待つ","kana":"まつ","kr":"기다리다","pos":"동사","ex":"ここで待ってください。","exKr":"여기서 기다려 주세요.","id":"v047"},{"w":"分かる","kana":"わかる","kr":"알다·이해하다","pos":"동사","ex":"意味が分かります。","exKr":"뜻을 알아요.","id":"v048"},{"w":"使う","kana":"つかう","kr":"사용하다","pos":"동사","ex":"このペンを使ってください。","exKr":"이 펜을 사용해 주세요.","id":"v049"},{"w":"作る","kana":"つくる","kr":"만들다","pos":"동사","ex":"料理を作ります。","exKr":"요리를 만들어요.","id":"v050"},{"w":"撮る","kana":"とる","kr":"찍다","pos":"동사","ex":"写真を撮ります。","exKr":"사진을 찍어요.","id":"v051"},{"w":"入る","kana":"はいる","kr":"들어가다","pos":"동사","ex":"部屋に入ります。","exKr":"방에 들어가요.","id":"v052"}]},{"id":"n5-adj","level":"N5","name":"N5 형용사·부사","list":[{"w":"大きい","kana":"おおきい","kr":"크다","pos":"い형용사","ex":"この部屋は大きいです。","exKr":"이 방은 커요.","id":"v053"},{"w":"小さい","kana":"ちいさい","kr":"작다","pos":"い형용사","ex":"小さい店です。","exKr":"작은 가게예요.","id":"v054"},{"w":"高い","kana":"たかい","kr":"비싸다·높다","pos":"い형용사","ex":"このかばんは高いです。","exKr":"이 가방은 비싸요.","id":"v055"},{"w":"安い","kana":"やすい","kr":"싸다","pos":"い형용사","ex":"ここの野菜は安いです。","exKr":"여기 채소는 싸요.","id":"v056"},{"w":"新しい","kana":"あたらしい","kr":"새롭다","pos":"い형용사","ex":"新しい車を買いました。","exKr":"새 차를 샀어요.","id":"v057"},{"w":"古い","kana":"ふるい","kr":"낡다","pos":"い형용사","ex":"古い家に住んでいます。","exKr":"낡은 집에 살고 있어요.","id":"v058"},{"w":"暑い","kana":"あつい","kr":"덥다","pos":"い형용사","ex":"今日は暑いです。","exKr":"오늘은 더워요.","id":"v059"},{"w":"寒い","kana":"さむい","kr":"춥다","pos":"い형용사","ex":"冬は寒いです。","exKr":"겨울은 추워요.","id":"v060"},{"w":"おいしい","kana":"おいしい","kr":"맛있다","pos":"い형용사","ex":"この料理はおいしいです。","exKr":"이 요리는 맛있어요.","id":"v061"},{"w":"面白い","kana":"おもしろい","kr":"재미있다","pos":"い형용사","ex":"この映画は面白いです。","exKr":"이 영화는 재미있어요.","id":"v062"},{"w":"忙しい","kana":"いそがしい","kr":"바쁘다","pos":"い형용사","ex":"今週は忙しいです。","exKr":"이번 주는 바빠요.","id":"v063"},{"w":"楽しい","kana":"たのしい","kr":"즐겁다","pos":"い형용사","ex":"日本語の授業は楽しいです。","exKr":"일본어 수업은 즐거워요.","id":"v064"},{"w":"静か","kana":"しずか","kr":"조용하다","pos":"な형용사","ex":"図書館は静かです。","exKr":"도서관은 조용해요.","id":"v065"},{"w":"便利","kana":"べんり","kr":"편리하다","pos":"な형용사","ex":"この店は便利です。","exKr":"이 가게는 편리해요.","id":"v066"},{"w":"好き","kana":"すき","kr":"좋아하다","pos":"な형용사","ex":"私は日本の映画が好きです。","exKr":"저는 일본 영화를 좋아해요.","id":"v067"},{"w":"とても","kana":"とても","kr":"매우","pos":"부사","ex":"とてもおいしいです。","exKr":"매우 맛있어요.","id":"v068"},{"w":"少し","kana":"すこし","kr":"조금","pos":"부사","ex":"少し待ってください。","exKr":"조금 기다려 주세요.","id":"v069"},{"w":"たくさん","kana":"たくさん","kr":"많이","pos":"부사","ex":"本をたくさん読みます。","exKr":"책을 많이 읽어요.","id":"v070"},{"w":"よく","kana":"よく","kr":"자주·잘","pos":"부사","ex":"よく映画を見ます。","exKr":"자주 영화를 봐요.","id":"v071"},{"w":"もう","kana":"もう","kr":"이미·벌써","pos":"부사","ex":"もう食べました。","exKr":"이미 먹었어요.","id":"v072"}]},{"id":"n4-n","level":"N4","name":"N4 명사","list":[{"w":"旅行","kana":"りょこう","kr":"여행","pos":"명사","ex":"来月、旅行に行きます。","exKr":"다음 달에 여행 가요.","id":"v073"},{"w":"買い物","kana":"かいもの","kr":"쇼핑","pos":"명사","ex":"友達と買い物をします。","exKr":"친구와 쇼핑을 해요.","id":"v074"},{"w":"料理","kana":"りょうり","kr":"요리","pos":"명사","ex":"母が料理を作ります。","exKr":"어머니가 요리를 만들어요.","id":"v075"},{"w":"映画","kana":"えいが","kr":"영화","pos":"명사","ex":"週末に映画を見ます。","exKr":"주말에 영화를 봐요.","id":"v076"},{"w":"音楽","kana":"おんがく","kr":"음악","pos":"명사","ex":"音楽を聞きながら勉強します。","exKr":"음악을 들으면서 공부해요.","id":"v077"},{"w":"写真","kana":"しゃしん","kr":"사진","pos":"명사","ex":"ここで写真を撮ってもいいですか。","exKr":"여기서 사진을 찍어도 돼요?","id":"v078"},{"w":"天気予報","kana":"てんきよほう","kr":"일기예보","pos":"명사","ex":"天気予報を見ました。","exKr":"일기예보를 봤어요.","id":"v079"},{"w":"病院","kana":"びょういん","kr":"병원","pos":"명사","ex":"病院に行ったほうがいいですよ。","exKr":"병원에 가는 게 좋아요.","id":"v080"},{"w":"図書館","kana":"としょかん","kr":"도서관","pos":"명사","ex":"図書館で勉強します。","exKr":"도서관에서 공부해요.","id":"v081"},{"w":"公園","kana":"こうえん","kr":"공원","pos":"명사","ex":"公園を散歩します。","exKr":"공원을 산책해요.","id":"v082"},{"w":"レストラン","kana":"レストラン","kr":"레스토랑","pos":"명사","ex":"レストランで昼ご飯を食べます。","exKr":"레스토랑에서 점심을 먹어요.","id":"v083"},{"w":"空港","kana":"くうこう","kr":"공항","pos":"명사","ex":"空港までバスで行きます。","exKr":"공항까지 버스로 가요.","id":"v084"},{"w":"地下鉄","kana":"ちかてつ","kr":"지하철","pos":"명사","ex":"地下鉄で会社に行きます。","exKr":"지하철로 회사에 가요.","id":"v085"},{"w":"切符","kana":"きっぷ","kr":"표·티켓","pos":"명사","ex":"切符はどこで買えますか。","exKr":"표는 어디서 살 수 있어요?","id":"v086"},{"w":"荷物","kana":"にもつ","kr":"짐","pos":"명사","ex":"荷物が重いです。","exKr":"짐이 무거워요.","id":"v087"},{"w":"お土産","kana":"おみやげ","kr":"기념품","pos":"명사","ex":"旅行のお土産を買いました。","exKr":"여행 기념품을 샀어요.","id":"v088"},{"w":"予約","kana":"よやく","kr":"예약","pos":"명사","ex":"レストランを予約しました。","exKr":"레스토랑을 예약했어요.","id":"v089"},{"w":"約束","kana":"やくそく","kr":"약속","pos":"명사","ex":"友達と約束があります。","exKr":"친구와 약속이 있어요.","id":"v090"},{"w":"予定","kana":"よてい","kr":"예정","pos":"명사","ex":"明日の予定は何ですか。","exKr":"내일 예정은 뭐예요?","id":"v091"},{"w":"用事","kana":"ようじ","kr":"볼일","pos":"명사","ex":"用事があって出かけます。","exKr":"볼일이 있어서 외출해요.","id":"v092"},{"w":"仕事","kana":"しごと","kr":"일","pos":"명사","ex":"仕事が終わりました。","exKr":"일이 끝났어요.","id":"v093"},{"w":"会議","kana":"かいぎ","kr":"회의","pos":"명사","ex":"会議は三時からです。","exKr":"회의는 3시부터예요.","id":"v094"},{"w":"授業","kana":"じゅぎょう","kr":"수업","pos":"명사","ex":"授業は九時に始まります。","exKr":"수업은 9시에 시작해요.","id":"v095"},{"w":"宿題","kana":"しゅくだい","kr":"숙제","pos":"명사","ex":"宿題はもう終わりました。","exKr":"숙제는 이미 끝났어요.","id":"v096"},{"w":"試験","kana":"しけん","kr":"시험","pos":"명사","ex":"来週、日本語の試験があります。","exKr":"다음 주에 일본어 시험이 있어요.","id":"v097"},{"w":"問題","kana":"もんだい","kr":"문제","pos":"명사","ex":"この問題は難しいです。","exKr":"이 문제는 어려워요.","id":"v098"},{"w":"答え","kana":"こたえ","kr":"답","pos":"명사","ex":"答えを教えてください。","exKr":"답을 알려 주세요.","id":"v099"},{"w":"意味","kana":"いみ","kr":"의미·뜻","pos":"명사","ex":"この言葉の意味が分かりません。","exKr":"이 말의 뜻을 모르겠어요.","id":"v100"},{"w":"世界","kana":"せかい","kr":"세계","pos":"명사","ex":"世界中を旅行したいです。","exKr":"전 세계를 여행하고 싶어요.","id":"v101"},{"w":"文化","kana":"ぶんか","kr":"문화","pos":"명사","ex":"日本の文化に興味があります。","exKr":"일본 문화에 관심이 있어요.","id":"v102"}]},{"id":"n4-v","level":"N4","name":"N4 동사","list":[{"w":"遊ぶ","kana":"あそぶ","kr":"놀다","pos":"동사","ex":"友達と公園で遊びます。","exKr":"친구와 공원에서 놀아요.","id":"v103"},{"w":"泳ぐ","kana":"およぐ","kr":"수영하다","pos":"동사","ex":"夏は海で泳ぎます。","exKr":"여름에는 바다에서 수영해요.","id":"v104"},{"w":"急ぐ","kana":"いそぐ","kr":"서두르다","pos":"동사","ex":"時間がないので急ぎましょう。","exKr":"시간이 없으니까 서두릅시다.","id":"v105"},{"w":"送る","kana":"おくる","kr":"보내다","pos":"동사","ex":"友達にメールを送りました。","exKr":"친구에게 메일을 보냈어요.","id":"v106"},{"w":"教える","kana":"おしえる","kr":"가르치다","pos":"동사","ex":"先生が日本語を教えます。","exKr":"선생님이 일본어를 가르쳐요.","id":"v107"},{"w":"覚える","kana":"おぼえる","kr":"외우다","pos":"동사","ex":"単語を覚えています。","exKr":"단어를 외우고 있어요.","id":"v108"},{"w":"思い出す","kana":"おもいだす","kr":"떠올리다","pos":"동사","ex":"名前が思い出せません。","exKr":"이름이 떠오르지 않아요.","id":"v109"},{"w":"消す","kana":"けす","kr":"끄다","pos":"동사","ex":"電気を消してください。","exKr":"불을 꺼 주세요.","id":"v110"},{"w":"決める","kana":"きめる","kr":"정하다","pos":"동사","ex":"日曜日に出かけることに決めました。","exKr":"일요일에 나가기로 정했어요.","id":"v111"},{"w":"比べる","kana":"くらべる","kr":"비교하다","pos":"동사","ex":"二つの値段を比べました。","exKr":"두 가격을 비교했어요.","id":"v112"},{"w":"答える","kana":"こたえる","kr":"대답하다","pos":"동사","ex":"質問に答えました。","exKr":"질문에 대답했어요.","id":"v113"},{"w":"探す","kana":"さがす","kr":"찾다","pos":"동사","ex":"鍵を探しています。","exKr":"열쇠를 찾고 있어요.","id":"v114"},{"w":"止める","kana":"とめる","kr":"세우다·멈추다","pos":"동사","ex":"ここに車を止めないでください。","exKr":"여기에 차를 세우지 마세요.","id":"v115"},{"w":"始まる","kana":"はじまる","kr":"시작되다","pos":"동사","ex":"映画は七時に始まります。","exKr":"영화는 7시에 시작해요.","id":"v116"},{"w":"終わる","kana":"おわる","kr":"끝나다","pos":"동사","ex":"会議はもう終わりました。","exKr":"회의는 이미 끝났어요.","id":"v117"},{"w":"変わる","kana":"かわる","kr":"바뀌다","pos":"동사","ex":"天気が変わりました。","exKr":"날씨가 바뀌었어요.","id":"v118"},{"w":"疲れる","kana":"つかれる","kr":"피곤해지다","pos":"동사","ex":"昨日はとても疲れました。","exKr":"어제는 매우 피곤했어요.","id":"v119"},{"w":"着く","kana":"つく","kr":"도착하다","pos":"동사","ex":"駅に着いたら電話してください。","exKr":"역에 도착하면 전화해 주세요.","id":"v120"},{"w":"貸す","kana":"かす","kr":"빌려주다","pos":"동사","ex":"友達に本を貸しました。","exKr":"친구에게 책을 빌려줬어요.","id":"v121"},{"w":"借りる","kana":"かりる","kr":"빌리다","pos":"동사","ex":"図書館で本を借りました。","exKr":"도서관에서 책을 빌렸어요.","id":"v122"},{"w":"降る","kana":"ふる","kr":"내리다","pos":"동사","ex":"明日は雨が降るそうです。","exKr":"내일 비가 온다고 해요.","id":"v123"},{"w":"頑張る","kana":"がんばる","kr":"열심히 하다","pos":"동사","ex":"試験のために頑張っています。","exKr":"시험을 위해 열심히 하고 있어요.","id":"v124"}]},{"id":"n4-adj","level":"N4","name":"N4 형용사·부사·접속사","list":[{"w":"難しい","kana":"むずかしい","kr":"어렵다","pos":"い형용사","ex":"日本語の文法は難しいです。","exKr":"일본어 문법은 어려워요.","id":"v125"},{"w":"やさしい","kana":"やさしい","kr":"쉽다·다정하다","pos":"い형용사","ex":"この問題はやさしいです。","exKr":"이 문제는 쉬워요.","id":"v126"},{"w":"細かい","kana":"こまかい","kr":"세세하다·자잘하다","pos":"い형용사","ex":"細かいところまで説明します。","exKr":"세세한 부분까지 설명해요.","id":"v127"},{"w":"危ない","kana":"あぶない","kr":"위험하다","pos":"い형용사","ex":"危ないから、気をつけてください。","exKr":"위험하니까 조심하세요.","id":"v128"},{"w":"嬉しい","kana":"うれしい","kr":"기쁘다","pos":"い형용사","ex":"合格して嬉しいです。","exKr":"합격해서 기뻐요.","id":"v129"},{"w":"悲しい","kana":"かなしい","kr":"슬프다","pos":"い형용사","ex":"別れるのは悲しいです。","exKr":"헤어지는 건 슬퍼요.","id":"v130"},{"w":"痛い","kana":"いたい","kr":"아프다","pos":"い형용사","ex":"頭が痛いです。","exKr":"머리가 아파요.","id":"v131"},{"w":"遅い","kana":"おそい","kr":"늦다·느리다","pos":"い형용사","ex":"バスが遅いです。","exKr":"버스가 늦어요.","id":"v132"},{"w":"早い","kana":"はやい","kr":"이르다·빠르다","pos":"い형용사","ex":"今日は早く帰ります。","exKr":"오늘은 일찍 돌아가요.","id":"v133"},{"w":"重い","kana":"おもい","kr":"무겁다","pos":"い형용사","ex":"荷物が重いです。","exKr":"짐이 무거워요.","id":"v134"},{"w":"軽い","kana":"かるい","kr":"가볍다","pos":"い형용사","ex":"この本は軽いです。","exKr":"이 책은 가벼워요.","id":"v135"},{"w":"大切","kana":"たいせつ","kr":"소중하다","pos":"な형용사","ex":"家族は大切です。","exKr":"가족은 소중해요.","id":"v136"},{"w":"大丈夫","kana":"だいじょうぶ","kr":"괜찮다","pos":"な형용사","ex":"大丈夫ですか。","exKr":"괜찮으세요?","id":"v137"},{"w":"上手","kana":"じょうず","kr":"잘하다","pos":"な형용사","ex":"田中さんは料理が上手です。","exKr":"다나카 씨는 요리를 잘해요.","id":"v138"},{"w":"下手","kana":"へた","kr":"서투르다","pos":"な형용사","ex":"まだ日本語が下手です。","exKr":"아직 일본어가 서툴러요.","id":"v139"},{"w":"いつも","kana":"いつも","kr":"항상","pos":"부사","ex":"いつも電車で行きます。","exKr":"항상 전철로 가요.","id":"v140"},{"w":"だんだん","kana":"だんだん","kr":"점점","pos":"부사","ex":"だんだん寒くなりました。","exKr":"점점 추워졌어요.","id":"v141"},{"w":"まだ","kana":"まだ","kr":"아직","pos":"부사","ex":"まだ食べていません。","exKr":"아직 먹지 않았어요.","id":"v142"},{"w":"だから","kana":"だから","kr":"그래서","pos":"접속사","ex":"雨です。だから行きません。","exKr":"비가 와요. 그래서 안 가요.","id":"v143"},{"w":"でも","kana":"でも","kr":"하지만","pos":"접속사","ex":"日本語は難しいです。でも、面白いです。","exKr":"일본어는 어려워요. 하지만 재미있어요.","id":"v144"}]},{"id":"n3-n","level":"N3","name":"N3 명사","list":[{"w":"意見","kana":"いけん","kr":"의견","pos":"명사","ex":"皆さんの意見を聞かせてください。","exKr":"여러분의 의견을 들려주세요.","id":"v145"},{"w":"理由","kana":"りゆう","kr":"이유","pos":"명사","ex":"遅れた理由を説明してください。","exKr":"지각한 이유를 설명해 주세요.","id":"v146"},{"w":"目的","kana":"もくてき","kr":"목적","pos":"명사","ex":"旅行の目的は何ですか。","exKr":"여행 목적은 뭐예요?","id":"v147"},{"w":"方法","kana":"ほうほう","kr":"방법","pos":"명사","ex":"もっといい方法があります。","exKr":"더 좋은 방법이 있어요.","id":"v148"},{"w":"結果","kana":"けっか","kr":"결과","pos":"명사","ex":"試験の結果が出ました。","exKr":"시험 결과가 나왔어요.","id":"v149"},{"w":"原因","kana":"げんいん","kr":"원인","pos":"명사","ex":"事故の原因を調べています。","exKr":"사고 원인을 조사하고 있어요.","id":"v150"},{"w":"状況","kana":"じょうきょう","kr":"상황","pos":"명사","ex":"今の状況を教えてください。","exKr":"지금 상황을 알려 주세요.","id":"v151"},{"w":"関係","kana":"かんけい","kr":"관계","pos":"명사","ex":"二人の関係はどうですか。","exKr":"두 사람의 관계는 어때요?","id":"v152"},{"w":"影響","kana":"えいきょう","kr":"영향","pos":"명사","ex":"天気が生活に影響を与えます。","exKr":"날씨가 생활에 영향을 줘요.","id":"v153"},{"w":"環境","kana":"かんきょう","kr":"환경","pos":"명사","ex":"環境を守るために努力しています。","exKr":"환경을 지키기 위해 노력하고 있어요.","id":"v154"},{"w":"社会","kana":"しゃかい","kr":"사회","pos":"명사","ex":"社会の問題について考えます。","exKr":"사회 문제에 대해 생각해요.","id":"v155"},{"w":"経済","kana":"けいざい","kr":"경제","pos":"명사","ex":"日本の経済について勉強しています。","exKr":"일본 경제에 대해 공부하고 있어요.","id":"v156"},{"w":"伝統","kana":"でんとう","kr":"전통","pos":"명사","ex":"日本の伝統を大切にしたいです。","exKr":"일본 전통을 소중히 하고 싶어요.","id":"v157"},{"w":"習慣","kana":"しゅうかん","kr":"습관","pos":"명사","ex":"毎日運動する習慣があります。","exKr":"매일 운동하는 습관이 있어요.","id":"v158"},{"w":"経験","kana":"けいけん","kr":"경험","pos":"명사","ex":"初めての経験でした。","exKr":"처음 하는 경험이었어요.","id":"v159"},{"w":"知識","kana":"ちしき","kr":"지식","pos":"명사","ex":"もっと知識を増やしたいです。","exKr":"지식을 더 늘리고 싶어요.","id":"v160"},{"w":"情報","kana":"じょうほう","kr":"정보","pos":"명사","ex":"便利な情報を集めています。","exKr":"편리한 정보를 모으고 있어요.","id":"v161"},{"w":"技術","kana":"ぎじゅつ","kr":"기술","pos":"명사","ex":"新しい技術が生まれました。","exKr":"새로운 기술이 생겼어요.","id":"v162"},{"w":"科学","kana":"かがく","kr":"과학","pos":"명사","ex":"科学の進歩は速いです。","exKr":"과학의 진보는 빨라요.","id":"v163"},{"w":"自然","kana":"しぜん","kr":"자연","pos":"명사","ex":"自然の中で休みたいです。","exKr":"자연 속에서 쉬고 싶어요.","id":"v164"},{"w":"地域","kana":"ちいき","kr":"지역","pos":"명사","ex":"この地域は静かです。","exKr":"이 지역은 조용해요.","id":"v165"},{"w":"人口","kana":"じんこう","kr":"인구","pos":"명사","ex":"人口が減っています。","exKr":"인구가 줄고 있어요.","id":"v166"},{"w":"交通","kana":"こうつう","kr":"교통","pos":"명사","ex":"交通が便利になりました。","exKr":"교통이 편리해졌어요.","id":"v167"},{"w":"事故","kana":"じこ","kr":"사고","pos":"명사","ex":"交通事故で道が混んでいます。","exKr":"교통사고로 길이 막혀요.","id":"v168"},{"w":"迷惑","kana":"めいわく","kr":"폐·민폐","pos":"명사","ex":"人に迷惑をかけないようにしましょう。","exKr":"남에게 폐를 끼치지 않도록 해요.","id":"v169"},{"w":"我慢","kana":"がまん","kr":"참음·참기","pos":"명사","ex":"痛くても我慢しました。","exKr":"아파도 참았어요.","id":"v170"},{"w":"努力","kana":"どりょく","kr":"노력","pos":"명사","ex":"努力すれば必ずできます。","exKr":"노력하면 반드시 할 수 있어요.","id":"v171"},{"w":"興味","kana":"きょうみ","kr":"관심","pos":"명사","ex":"日本の歴史に興味があります。","exKr":"일본 역사에 관심이 있어요.","id":"v172"},{"w":"性格","kana":"せいかく","kr":"성격","pos":"명사","ex":"彼は明るい性格です。","exKr":"그는 밝은 성격이에요.","id":"v173"},{"w":"途中","kana":"とちゅう","kr":"도중","pos":"명사","ex":"帰る途中で雨が降りました。","exKr":"돌아가는 도중에 비가 왔어요.","id":"v174"}]},{"id":"n3-v","level":"N3","name":"N3 동사","list":[{"w":"伝える","kana":"つたえる","kr":"전하다","pos":"동사","ex":"先生に伝えてください。","exKr":"선생님께 전해 주세요.","id":"v175"},{"w":"続ける","kana":"つづける","kr":"계속하다","pos":"동사","ex":"毎日続けることが大切です。","exKr":"매일 계속하는 것이 중요해요.","id":"v176"},{"w":"続く","kana":"つづく","kr":"계속되다","pos":"동사","ex":"雨が三日間続いています。","exKr":"비가 사흘째 계속되고 있어요.","id":"v177"},{"w":"集める","kana":"あつめる","kr":"모으다","pos":"동사","ex":"情報を集めています。","exKr":"정보를 모으고 있어요.","id":"v178"},{"w":"集まる","kana":"あつまる","kr":"모이다","pos":"동사","ex":"駅前に人が集まりました。","exKr":"역 앞에 사람들이 모였어요.","id":"v179"},{"w":"遅れる","kana":"おくれる","kr":"늦다·지연되다","pos":"동사","ex":"電車が十分遅れました。","exKr":"전철이 10분 늦었어요.","id":"v180"},{"w":"間に合う","kana":"まにあう","kr":"시간에 맞다","pos":"동사","ex":"走れば間に合います。","exKr":"뛰면 시간에 맞아요.","id":"v181"},{"w":"調べる","kana":"しらべる","kr":"조사하다·찾아보다","pos":"동사","ex":"辞書で意味を調べます。","exKr":"사전에서 뜻을 찾아요.","id":"v182"},{"w":"確かめる","kana":"たしかめる","kr":"확인하다","pos":"동사","ex":"予約を確かめました。","exKr":"예약을 확인했어요.","id":"v183"},{"w":"選ぶ","kana":"えらぶ","kr":"고르다","pos":"동사","ex":"好きな料理を選んでください。","exKr":"좋아하는 요리를 골라 주세요.","id":"v184"},{"w":"変える","kana":"かえる","kr":"바꾸다","pos":"동사","ex":"予約の時間を変えました。","exKr":"예약 시간을 바꿨어요.","id":"v185"},{"w":"落とす","kana":"おとす","kr":"떨어뜨리다","pos":"동사","ex":"電車で財布を落としました。","exKr":"전철에서 지갑을 떨어뜨렸어요.","id":"v186"},{"w":"拾う","kana":"ひろう","kr":"줍다","pos":"동사","ex":"道でお金を拾いました。","exKr":"길에서 돈을 주웠어요.","id":"v187"},{"w":"届ける","kana":"とどける","kr":"전달하다","pos":"동사","ex":"忘れ物を届けました。","exKr":"분실물을 전달했어요.","id":"v188"},{"w":"申し込む","kana":"もうしこむ","kr":"신청하다","pos":"동사","ex":"試験に申し込みました。","exKr":"시험에 신청했어요.","id":"v189"},{"w":"受ける","kana":"うける","kr":"받다·응시하다","pos":"동사","ex":"来月、試験を受けます。","exKr":"다음 달 시험을 봐요.","id":"v190"},{"w":"合格する","kana":"ごうかくする","kr":"합격하다","pos":"동사","ex":"試験に合格しました。","exKr":"시험에 합격했어요.","id":"v191"},{"w":"失敗する","kana":"しっぱいする","kr":"실패하다","pos":"동사","ex":"失敗しても大丈夫です。","exKr":"실패해도 괜찮아요.","id":"v192"},{"w":"成功する","kana":"せいこうする","kr":"성공하다","pos":"동사","ex":"実験が成功しました。","exKr":"실험이 성공했어요.","id":"v193"},{"w":"諦める","kana":"あきらめる","kr":"포기하다","pos":"동사","ex":"最後まで諦めません。","exKr":"끝까지 포기하지 않아요.","id":"v194"},{"w":"決まる","kana":"きまる","kr":"정해지다","pos":"동사","ex":"旅行の日が決まりました。","exKr":"여행 날이 정해졌어요.","id":"v195"},{"w":"喜ぶ","kana":"よろこぶ","kr":"기뻐하다","pos":"동사","ex":"母はとても喜びました。","exKr":"어머니는 매우 기뻐했어요.","id":"v196"}]},{"id":"n3-adj","level":"N3","name":"N3 형용사·부사·접속사","list":[{"w":"恥ずかしい","kana":"はずかしい","kr":"부끄럽다","pos":"い형용사","ex":"みんなの前で話すのは恥ずかしいです。","exKr":"여러 사람 앞에서 말하는 건 부끄러워요.","id":"v197"},{"w":"悔しい","kana":"くやしい","kr":"분하다","pos":"い형용사","ex":"負けて悔しいです。","exKr":"져서 분해요.","id":"v198"},{"w":"寂しい","kana":"さびしい","kr":"외롭다","pos":"い형용사","ex":"一人で住むのは少し寂しいです。","exKr":"혼자 사는 건 조금 외로워요.","id":"v199"},{"w":"優しい","kana":"やさしい","kr":"다정하다","pos":"い형용사","ex":"彼女はとても優しいです。","exKr":"그녀는 매우 다정해요.","id":"v200"},{"w":"厳しい","kana":"きびしい","kr":"엄하다","pos":"い형용사","ex":"先生は厳しいですが、いい先生です。","exKr":"선생님은 엄하지만 좋은 분이에요.","id":"v201"},{"w":"珍しい","kana":"めずらしい","kr":"드물다·진귀하다","pos":"い형용사","ex":"今日は珍しい魚を食べました。","exKr":"오늘은 진귀한 생선을 먹었어요.","id":"v202"},{"w":"正しい","kana":"ただしい","kr":"올바르다","pos":"い형용사","ex":"正しい答えを選んでください。","exKr":"올바른 답을 골라 주세요.","id":"v203"},{"w":"詳しい","kana":"くわしい","kr":"자세하다·정통하다","pos":"い형용사","ex":"彼は日本の文化に詳しいです。","exKr":"그는 일본 문화에 정통해요.","id":"v204"},{"w":"実は","kana":"じつは","kr":"실은","pos":"부사","ex":"実は、明日が誕生日です。","exKr":"실은 내일이 생일이에요.","id":"v205"},{"w":"ぜひ","kana":"ぜひ","kr":"꼭","pos":"부사","ex":"ぜひ日本へ行きたいです。","exKr":"꼭 일본에 가고 싶어요.","id":"v206"},{"w":"きっと","kana":"きっと","kr":"분명","pos":"부사","ex":"きっと合格できます。","exKr":"분명 합격할 수 있어요.","id":"v207"},{"w":"なかなか","kana":"なかなか","kr":"꽤·좀처럼","pos":"부사","ex":"なかなかいい店ですね。","exKr":"꽤 좋은 가게네요.","id":"v208"},{"w":"たまに","kana":"たまに","kr":"가끔","pos":"부사","ex":"たまに映画を見ます。","exKr":"가끔 영화를 봐요.","id":"v209"},{"w":"必ず","kana":"かならず","kr":"반드시","pos":"부사","ex":"必ず連絡してください。","exKr":"반드시 연락해 주세요.","id":"v210"},{"w":"最近","kana":"さいきん","kr":"최근","pos":"부사","ex":"最近、忙しいです。","exKr":"최근에 바빠요.","id":"v211"},{"w":"ほとんど","kana":"ほとんど","kr":"거의","pos":"부사","ex":"宿題はほとんど終わりました。","exKr":"숙제는 거의 끝났어요.","id":"v212"},{"w":"しばらく","kana":"しばらく","kr":"잠시·한동안","pos":"부사","ex":"しばらく待ってください。","exKr":"잠시 기다려 주세요.","id":"v213"},{"w":"まっすぐ","kana":"まっすぐ","kr":"곧장","pos":"부사","ex":"まっすぐ行ってください。","exKr":"곧장 가세요.","id":"v214"},{"w":"はっきり","kana":"はっきり","kr":"분명히","pos":"부사","ex":"はっきり言ってください。","exKr":"분명히 말해 주세요.","id":"v215"},{"w":"ゆっくり","kana":"ゆっくり","kr":"천천히","pos":"부사","ex":"ゆっくり話してください。","exKr":"천천히 말해 주세요.","id":"v216"},{"w":"例えば","kana":"たとえば","kr":"예를 들어","pos":"접속사","ex":"例えば、寿司や天ぷらが好きです。","exKr":"예를 들어 초밥이나 덴푸라를 좋아해요.","id":"v217"},{"w":"それに","kana":"それに","kr":"게다가","pos":"접속사","ex":"この店は安いです。それに、おいしいです。","exKr":"이 가게는 싸요. 게다가 맛있어요.","id":"v218"},{"w":"しかし","kana":"しかし","kr":"하지만","pos":"접속사","ex":"しかし、問題も残っています。","exKr":"하지만 문제도 남아 있어요.","id":"v219"},{"w":"つまり","kana":"つまり","kr":"즉","pos":"접속사","ex":"つまり、彼は来ないということです。","exKr":"즉, 그는 오지 않는다는 뜻이에요.","id":"v220"},{"w":"そのため","kana":"そのため","kr":"그 때문에","pos":"접속사","ex":"雨が降りました。そのため、試合は中止です。","exKr":"비가 왔어요. 그 때문에 경기는 중단이에요.","id":"v221"},{"w":"ところで","kana":"ところで","kr":"그런데(화제 전환)","pos":"접속사","ex":"ところで、明日の予定はどうですか。","exKr":"그런데 내일 예정은 어때요?","id":"v222"}]},{"id":"n2-n","level":"N2","name":"N2 명사","list":[{"w":"印象","kana":"いんしょう","kr":"인상","pos":"명사","ex":"彼の話は強い印象を与えた。","exKr":"그의 이야기는 강한 인상을 줬다.","id":"v223"},{"w":"感情","kana":"かんじょう","kr":"감정","pos":"명사","ex":"感情を抑えるのは難しい。","exKr":"감정을 억제하기는 어렵다.","id":"v224"},{"w":"判断","kana":"はんだん","kr":"판단","pos":"명사","ex":"冷静な判断が必要だ。","exKr":"냉정한 판단이 필요하다.","id":"v225"},{"w":"評価","kana":"ひょうか","kr":"평가","pos":"명사","ex":"彼の努力は高く評価されている。","exKr":"그의 노력은 높이 평가받고 있다.","id":"v226"},{"w":"提案","kana":"ていあん","kr":"제안","pos":"명사","ex":"新しい提案を出した。","exKr":"새로운 제안을 냈다.","id":"v227"},{"w":"方針","kana":"ほうしん","kr":"방침","pos":"명사","ex":"会社の方針が決まった。","exKr":"회사의 방침이 정해졌다.","id":"v228"},{"w":"対策","kana":"たいさく","kr":"대책","pos":"명사","ex":"地震の対策を考えなければならない。","exKr":"지진 대책을 생각해야 한다.","id":"v229"},{"w":"背景","kana":"はいけい","kr":"배경","pos":"명사","ex":"事件の背景を調べている。","exKr":"사건의 배경을 조사하고 있다.","id":"v230"},{"w":"要素","kana":"ようそ","kr":"요소","pos":"명사","ex":"大切な要素が足りない。","exKr":"중요한 요소가 부족하다.","id":"v231"},{"w":"傾向","kana":"けいこう","kr":"경향","pos":"명사","ex":"若者の活字離れの傾向が続く。","exKr":"젊은이들의 활자 이탈 경향이 이어진다.","id":"v232"},{"w":"現象","kana":"げんしょう","kr":"현상","pos":"명사","ex":"珍しい自然現象が起きた。","exKr":"진귀한 자연현상이 일어났다.","id":"v233"},{"w":"課題","kana":"かだい","kr":"과제","pos":"명사","ex":"環境問題は大きな課題だ。","exKr":"환경 문제는 큰 과제다.","id":"v234"},{"w":"段階","kana":"だんかい","kr":"단계","pos":"명사","ex":"計画はまだ初期段階だ。","exKr":"계획은 아직 초기 단계다.","id":"v235"},{"w":"範囲","kana":"はんい","kr":"범위","pos":"명사","ex":"試験の範囲を確認する。","exKr":"시험 범위를 확인한다.","id":"v236"},{"w":"条件","kana":"じょうけん","kr":"조건","pos":"명사","ex":"この条件では受け入れられない。","exKr":"이 조건으로는 받아들일 수 없다.","id":"v237"},{"w":"基準","kana":"きじゅん","kr":"기준","pos":"명사","ex":"会社の基準を満たしている。","exKr":"회사의 기준을 충족하고 있다.","id":"v238"},{"w":"制度","kana":"せいど","kr":"제도","pos":"명사","ex":"新しい制度が来月から始まる。","exKr":"새 제도가 다음 달부터 시작된다.","id":"v239"},{"w":"仕組み","kana":"しくみ","kr":"구조·시스템","pos":"명사","ex":"この機械の仕組みを説明する。","exKr":"이 기계의 구조를 설명한다.","id":"v240"},{"w":"手段","kana":"しゅだん","kr":"수단","pos":"명사","ex":"交通手段を教えてください。","exKr":"교통수단을 알려 주세요.","id":"v241"},{"w":"過程","kana":"かてい","kr":"과정","pos":"명사","ex":"成長の過程を見守る。","exKr":"성장의 과정을 지켜보다.","id":"v242"},{"w":"成果","kana":"せいか","kr":"성과","pos":"명사","ex":"研究の成果を発表した。","exKr":"연구 성과를 발표했다.","id":"v243"},{"w":"負担","kana":"ふたん","kr":"부담","pos":"명사","ex":"経済的な負担が大きい。","exKr":"경제적 부담이 크다.","id":"v244"},{"w":"需要","kana":"じゅよう","kr":"수요","pos":"명사","ex":"旅行の需要が高まっている。","exKr":"여행 수요가 높아지고 있다.","id":"v245"},{"w":"供給","kana":"きょうきゅう","kr":"공급","pos":"명사","ex":"野菜の供給が足りない。","exKr":"채소 공급이 부족하다.","id":"v246"},{"w":"貿易","kana":"ぼうえき","kr":"무역","pos":"명사","ex":"両国の貿易が盛んになった。","exKr":"양국의 무역이 활발해졌다.","id":"v247"},{"w":"輸出","kana":"ゆしゅつ","kr":"수출","pos":"명사","ex":"車の輸出が増えている。","exKr":"자동차 수출이 늘고 있다.","id":"v248"},{"w":"輸入","kana":"ゆにゅう","kr":"수입","pos":"명사","ex":"果物を輸入している。","exKr":"과일을 수입하고 있다.","id":"v249"},{"w":"消費","kana":"しょうひ","kr":"소비","pos":"명사","ex":"電気の消費を減らす。","exKr":"전기 소비를 줄이다.","id":"v250"},{"w":"貯金","kana":"ちょきん","kr":"저금·저축","pos":"명사","ex":"留学のために貯金している。","exKr":"유학을 위해 저축하고 있다.","id":"v251"},{"w":"投資","kana":"とうし","kr":"투자","pos":"명사","ex":"会社が新しい事業に投資する。","exKr":"회사가 새 사업에 투자한다.","id":"v252"},{"w":"契約","kana":"けいやく","kr":"계약","pos":"명사","ex":"来週、契約を結ぶ。","exKr":"다음 주 계약을 맺는다.","id":"v253"},{"w":"責任","kana":"せきにん","kr":"책임","pos":"명사","ex":"自分の責任を果たす。","exKr":"자신의 책임을 다한다.","id":"v254"}]},{"id":"n2-v","level":"N2","name":"N2 동사","list":[{"w":"取り組む","kana":"とりくむ","kr":"매진하다·임하다","pos":"동사","ex":"環境問題に取り組んでいる。","exKr":"환경 문제에 매진하고 있다.","id":"v255"},{"w":"支える","kana":"ささえる","kr":"지탱하다·지지하다","pos":"동사","ex":"家族が私を支えてくれた。","exKr":"가족이 나를 지지해 줬다.","id":"v256"},{"w":"防ぐ","kana":"ふせぐ","kr":"막다·예방하다","pos":"동사","ex":"病気を防ぐために運動する。","exKr":"병을 예방하기 위해 운동한다.","id":"v257"},{"w":"避ける","kana":"さける","kr":"피하다","pos":"동사","ex":"混雑を避けて早く出る。","exKr":"혼잡을 피해 일찍 나간다.","id":"v258"},{"w":"逃げる","kana":"にげる","kr":"도망치다","pos":"동사","ex":"危ないので、すぐ逃げた。","exKr":"위험해서 바로 도망쳤다.","id":"v259"},{"w":"助ける","kana":"たすける","kr":"돕다","pos":"동사","ex":"困っている人を助けた。","exKr":"곤란한 사람을 도왔다.","id":"v260"},{"w":"断る","kana":"ことわる","kr":"거절하다","pos":"동사","ex":"忙しいので誘いを断った。","exKr":"바빠서 초대를 거절했다.","id":"v261"},{"w":"任せる","kana":"まかせる","kr":"맡기다","pos":"동사","ex":"この仕事は君に任せる。","exKr":"이 일은 너에게 맡긴다.","id":"v262"},{"w":"引き受ける","kana":"ひきうける","kr":"떠맡다","pos":"동사","ex":"難しい仕事を引き受けた。","exKr":"어려운 일을 떠맡았다.","id":"v263"},{"w":"実現する","kana":"じつげんする","kr":"실현하다","pos":"동사","ex":"長い間の夢が実現した。","exKr":"오랜 꿈이 실현됐다.","id":"v264"},{"w":"応じる","kana":"おうじる","kr":"응하다","pos":"동사","ex":"相手の要求に応じた。","exKr":"상대의 요구에 응했다.","id":"v265"},{"w":"含む","kana":"ふくむ","kr":"포함하다","pos":"동사","ex":"税を含む価格です。","exKr":"세금을 포함한 가격이에요.","id":"v266"},{"w":"除く","kana":"のぞく","kr":"제외하다","pos":"동사","ex":"日曜日を除いて開いている。","exKr":"일요일을 제외하고 열고 있다.","id":"v267"},{"w":"増える","kana":"ふえる","kr":"늘다","pos":"동사","ex":"外国からの観光客が増えた。","exKr":"외국 관광객이 늘었다.","id":"v268"},{"w":"減る","kana":"へる","kr":"줄다","pos":"동사","ex":"人口が年々減っている。","exKr":"인구가 해마다 줄고 있다.","id":"v269"},{"w":"高まる","kana":"たかまる","kr":"높아지다","pos":"동사","ex":"健康への関心が高まっている。","exKr":"건강에 대한 관심이 높아지고 있다.","id":"v270"},{"w":"広がる","kana":"ひろがる","kr":"퍼지다","pos":"동사","ex":"噂が町中に広がった。","exKr":"소문이 온 동네에 퍼졌다.","id":"v271"},{"w":"広げる","kana":"ひろげる","kr":"펼치다","pos":"동사","ex":"テーブルに地図を広げた。","exKr":"테이블에 지도를 펼쳤다.","id":"v272"},{"w":"失う","kana":"うしなう","kr":"잃다","pos":"동사","ex":"事故で仕事を失った。","exKr":"사고로 일을 잃었다.","id":"v273"},{"w":"得る","kana":"える","kr":"얻다","pos":"동사","ex":"経験から多くのことを得た。","exKr":"경험에서 많은 것을 얻었다.","id":"v274"},{"w":"保つ","kana":"たもつ","kr":"유지하다","pos":"동사","ex":"健康を保つために走る。","exKr":"건강을 유지하기 위해 달린다.","id":"v275"},{"w":"超える","kana":"こえる","kr":"넘다","pos":"동사","ex":"参加者は千人を超えた。","exKr":"참가자는 천 명을 넘었다.","id":"v276"},{"w":"慌てる","kana":"あわてる","kr":"당황하다","pos":"동사","ex":"慌てないで、ゆっくり話してください。","exKr":"당황하지 말고 천천히 말해 주세요.","id":"v277"},{"w":"頼る","kana":"たよる","kr":"의지하다","pos":"동사","ex":"人に頼らず自分でやる。","exKr":"남에게 의지하지 않고 스스로 한다.","id":"v278"},{"w":"集中する","kana":"しゅうちゅうする","kr":"집중하다","pos":"동사","ex":"音があると集中できない。","exKr":"소리가 있으면 집중할 수 없다.","id":"v279"},{"w":"満足する","kana":"まんぞくする","kr":"만족하다","pos":"동사","ex":"今の生活に満足している。","exKr":"지금 생활에 만족하고 있다.","id":"v280"}]},{"id":"n2-adj","level":"N2","name":"N2 형용사·부사·접속사·표현","list":[{"w":"確かな","kana":"たしかな","kr":"확실한","pos":"な형용사","ex":"確かな情報を集めなければならない。","exKr":"확실한 정보를 모아야 한다.","id":"v281"},{"w":"豊かな","kana":"ゆたかな","kr":"풍부한","pos":"な형용사","ex":"豊かな自然に恵まれている。","exKr":"풍부한 자연이 주어져 있다.","id":"v282"},{"w":"適当な","kana":"てきとうな","kr":"적당한","pos":"な형용사","ex":"適当な大きさに切る。","exKr":"적당한 크기로 자른다.","id":"v283"},{"w":"正確な","kana":"せいかくな","kr":"정확한","pos":"な형용사","ex":"正確な時間を教えてください。","exKr":"정확한 시간을 알려 주세요.","id":"v284"},{"w":"具体的な","kana":"ぐたいてきな","kr":"구체적인","pos":"な형용사","ex":"具体的な例を挙げてください。","exKr":"구체적인 예를 들어 주세요.","id":"v285"},{"w":"積極的","kana":"せっきょくてき","kr":"적극적","pos":"な형용사","ex":"彼はいつも積極的だ。","exKr":"그는 항상 적극적이다.","id":"v286"},{"w":"消極的","kana":"しょうきょくてき","kr":"소극적","pos":"な형용사","ex":"消極的な態度はよくない。","exKr":"소극적인 태도는 좋지 않다.","id":"v287"},{"w":"突然","kana":"とつぜん","kr":"갑자기","pos":"부사","ex":"突然、雨が降り出した。","exKr":"갑자기 비가 내리기 시작했다.","id":"v288"},{"w":"徐々に","kana":"じょじょに","kr":"서서히","pos":"부사","ex":"徐々に慣れてきた。","exKr":"서서히 익숙해졌다.","id":"v289"},{"w":"すぐに","kana":"すぐに","kr":"즉시·바로","pos":"부사","ex":"すぐに返事をください。","exKr":"즉시 답해 주세요.","id":"v290"},{"w":"たまたま","kana":"たまたま","kr":"우연히","pos":"부사","ex":"たまたま駅で昔の友達に会った。","exKr":"우연히 역에서 옛 친구를 만났다.","id":"v291"},{"w":"相変わらず","kana":"あいかわらず","kr":"여전히","pos":"부사","ex":"相変わらず忙しいようだ。","exKr":"여전히 바쁜 모양이다.","id":"v292"},{"w":"必ずしも","kana":"かならずしも","kr":"반드시(～とは限らない)","pos":"부사","ex":"高いものが必ずしもいいとは限らない。","exKr":"비싼 것이 반드시 좋다고는 할 수 없다.","id":"v293"},{"w":"むしろ","kana":"むしろ","kr":"오히려","pos":"부사","ex":"車より、むしろ電車のほうが速い。","exKr":"차보다 오히려 전철이 빠르다.","id":"v294"},{"w":"逆に","kana":"ぎゃくに","kr":"반대로","pos":"부사","ex":"逆に考えてみましょう。","exKr":"반대로 생각해 봅시다.","id":"v295"},{"w":"さらに","kana":"さらに","kr":"더욱·게다가","pos":"부사","ex":"さらに問題が増えた。","exKr":"더욱 문제가 늘었다.","id":"v296"},{"w":"したがって","kana":"したがって","kr":"따라서","pos":"접속사","ex":"したがって、この案は採用できない。","exKr":"따라서 이 안은 채용할 수 없다.","id":"v297"},{"w":"一方","kana":"いっぽう","kr":"한편","pos":"접속사","ex":"一方、地方では人口が減っている。","exKr":"한편 지방에서는 인구가 줄고 있다.","id":"v298"},{"w":"その結果","kana":"そのけっか","kr":"그 결과","pos":"접속사","ex":"努力した。その結果、合格した。","exKr":"노력했다. 그 결과 합격했다.","id":"v299"},{"w":"とは限らない","kana":"とはかぎらない","kr":"꼭 그렇다고는 할 수 없다","pos":"표현","ex":"うわさが本当だとは限らない。","exKr":"소문이 사실이라고는 할 수 없다.","id":"v300"},{"w":"いわゆる","kana":"いわゆる","kr":"이른바·소위","pos":"표현","ex":"いわゆる「働き方改革」が進んでいる。","exKr":"이른바 ‘일하는 방식 개혁’이 진행되고 있다.","id":"v301"},{"w":"あらかじめ","kana":"あらかじめ","kr":"미리","pos":"부사","ex":"あらかじめ予約が必要です。","exKr":"미리 예약이 필요합니다.","id":"v302"},{"w":"思わず","kana":"おもわず","kr":"무심코","pos":"부사","ex":"思わず笑ってしまった。","exKr":"무심코 웃고 말았다.","id":"v303"},{"w":"案の定","kana":"あんのじょう","kr":"역시나","pos":"부사","ex":"案の定、雨が降ってきた。","exKr":"역시나 비가 내리기 시작했다.","id":"v304"},{"w":"つい","kana":"つい","kr":"그만·나도 모르게","pos":"부사","ex":"つい言いすぎてしまった。","exKr":"그만 말을 너무 해 버렸다.","id":"v305"},{"w":"なるべく","kana":"なるべく","kr":"되도록","pos":"부사","ex":"なるべく早く返事してください。","exKr":"되도록 빨리 답해 주세요.","id":"v306"},{"w":"ますます","kana":"ますます","kr":"점점 더","pos":"부사","ex":"ますます寒くなる。","exKr":"점점 더 추워진다.","id":"v307"},{"w":"ちっとも","kana":"ちっとも","kr":"전혀","pos":"부사","ex":"ちっとも疲れを感じない。","exKr":"전혀 피로를 느끼지 않는다.","id":"v308"}]}],"exams":[{"id":"n5","level":"N5","title":"N5 승급 시험","sub":"N5 → N4 관문","desc":"히라가나·기초 어휘·조사·ます형이 자리 잡혔는지 확인해요. 통과하면 N4 과정으로 넘어가요.","time":25,"passTotal":0.6,"passPart":0.4,"parts":[{"id":"lang","name":"문자·어휘","items":[{"q":"「わたしは 毎朝 パンを 食べます。」の「毎朝」の読み方はどれですか。","options":["まいあさ","まいちょう","めいあさ","まいさく"],"answer":0,"explain":"毎=マイ, 朝=あさ → まいあさ(매일 아침). まいちょう은 毎朝을 음독으로 잘못 읽은 것, めいあさ는 毎의 음독 メイ를 잘못 붙인 것입니다."},{"q":"「この 店は やすいです。」の「店」の読み方はどれですか。","options":["みせ","てん","しせ","みて"],"answer":0,"explain":"店=みせ(가게). てん은 음독(店員·てんいん)으로, 단독 ‘가게’를 뜻할 때는 みせ를 씁니다."},{"q":"「わたしは がくせいです。」の「がくせい」を漢字で正しく書いたものはどれですか。","options":["学生","学制","字生","学成"],"answer":0,"explain":"がくせい=学生. 学(まなぶ)+生(いきる·うまれる). 学制는 ‘학제’라는 다른 단어예요."},{"q":"「としょかんで 本を 借ります。」の「としょかん」を漢字で正しく書いたものはどれですか。","options":["図書館","図書完","固書館","図書間"],"answer":0,"explain":"としょかん=図書館. 図(그림 도)+書(글 서)+館(집 관). 나머지는 館의 잘못된 쓰기입니다."},{"q":"あしたは ＿＿ が ありますから、べんきょうします。","options":["しけん","しごと","りょこう","かいもの"],"answer":0,"explain":"‘내일 시험이 있으니까 공부합니다’가 자연스러워요. しごと(일)·りょこう(여행)·かいもの(쇼핑)은 べんきょうします와 잘 이어지지 않아요."},{"q":"あさごはんは パンと たまごを ＿＿。","options":["たべました","のみました","みました","ききました"],"answer":0,"explain":"パン과 たまご는 먹는 것이니 たべました(먹었어요). のみました는 ‘마셨다’, みました는 ‘봤다’, ききました는 ‘들었다’예요."},{"q":"えきの ＿＿ に あります。","options":["ちかく","とおく","うしろ","なか"],"answer":0,"explain":"‘역 근처에 있습니다’=えきの ちかくに あります. とおく(멀리)·うしろ(뒤)·なか(안)도 문법은 되지만 ‘近く’가 가장 자연스러운 짝이에요."}]},{"id":"gram","name":"문법","items":[{"q":"わたしは 毎日 日本語 ＿＿ 勉強します。","options":["を","が","に","で"],"answer":0,"explain":"‘일본어를 공부하다’: 勉強する의 목적어에는 を를 써요. が는 주어, に는 장소·대상, で는 장소·수단이에요."},{"q":"これは わたし ＿＿ 本です。","options":["の","を","に","へ"],"answer":0,"explain":"‘나의 책’=わたしの 本. 명사와 명사를 이을 때 の(～의)를 써요. を는 목적어, に·へ는 장소·방향 조사라서 ‘나의’라는 뜻이 될 수 없어요."},{"q":"友達 ＿＿ 一緒に ごはんを 食べました。","options":["と","を","で","へ"],"answer":0,"explain":"‘친구와 함께’=友達と 一緒に. と는 ‘~와·과’(함께 하는 상대)예요."},{"q":"教室 ＿＿ 図書館へ 行きます。","options":["から","まで","より","ほど"],"answer":0,"explain":"‘교실에서 도서관으로 간다’: 출발점에는 から. まで는 도착점(도서관へ가 이미 있어요), より는 비교, ほど는 정도를 나타내요."},{"q":"次の文の ★ に入るものはどれですか。\nわたしは ／ まいにち ／ ★ ／ いきます。","options":["がっこうに","わたしは","まいにち","いきます"],"answer":0,"explain":"순서는 わたしは(주어) → まいにち(매일) → がっこうに(학교에) → いきます(간다). ★는 3번째 자리이므로 がっこうに예요."},{"q":"次の文の ★ に入るものはどれですか。\nあした ／ ともだちと ／ ★ ／ いきます。","options":["こうえんへ","あした","ともだちと","いきます"],"answer":0,"explain":"순서는 あした(내일) → ともだちと(친구와) → こうえんへ(공원으로) → いきます(간다). ★는 3번째 자리이므로 こうえんへ예요."},{"q":"ここに 名前を ＿＿ ください。","options":["書いて","書きて","書くて","書んで"],"answer":0,"explain":"書く(1그룹 동사)의 て형은 く→いて로 바꿔 書いて. ‘ここに名前を書いてください’(여기에 이름을 써 주세요)."}]},{"id":"read","name":"독해","passages":[{"title":"キムさんの一日","level":"N5","sentences":[{"jp":"わたしは キムです。","kana":"わたしは キムです。","ko":"저는 김입니다."},{"jp":"韓国から 来ました。","kana":"かんこくから きました。","ko":"한국에서 왔습니다."},{"jp":"今、日本の 大学で 日本語を 勉強しています。","kana":"いま、にほんの だいがくで にほんごを べんきょうしています。","ko":"지금 일본의 대학에서 일본어를 공부하고 있습니다."},{"jp":"毎朝 七時に 起きて、八時に 学校へ 行きます。","kana":"まいあさ しちじに おきて、はちじに がっこうへ いきます。","ko":"매일 아침 7시에 일어나서 8시에 학교에 갑니다."},{"jp":"学校は 駅の 近くに あります。","kana":"がっこうは えきの ちかくに あります。","ko":"학교는 역 근처에 있습니다."},{"jp":"放課後は、よく 友達と 図書館で 勉強します。","kana":"ほうかごは、よく ともだちと としょかんで べんきょうします。","ko":"방과 후에는 자주 친구와 도서관에서 공부합니다."}],"questions":[{"q":"キムさんが 大学で 勉強しているのは 何ですか。","options":["日本語","韓国語","英語","数学"],"answer":0,"explain":"「日本の 大学で 日本語を 勉強しています」에서 日本語를 공부한다고 했어요."},{"q":"キムさんは 毎朝 何時に 起きますか。","options":["七時","六時","八時","九時"],"answer":0,"explain":"「毎朝 七時に 起きて」라고 했어요. 八時는 학교에 가는 시간이에요."},{"q":"キムさんは 放課後、どこで 勉強しますか。","options":["図書館","教室","駅","家"],"answer":0,"explain":"「放課後は、よく 友達と 図書館で 勉強します」에서 図書館이 정답이에요. 教室·駅·家는 이 문장에서 공부 장소로 나오지 않아요."}]},{"title":"日曜日の 公園","level":"N5","sentences":[{"jp":"今日は 日曜日です。","kana":"きょうは にちようびです。","ko":"오늘은 일요일입니다."},{"jp":"田中さんは 家族と 一緒に 公園へ 行きました。","kana":"たなかさんは かぞくと いっしょに こうえんへ いきました。","ko":"다나카 씨는 가족과 함께 공원에 갔습니다."},{"jp":"公園には たくさん 人が いました。","kana":"こうえんには たくさん ひとが いました。","ko":"공원에는 사람이 많이 있었습니다."},{"jp":"子どもは プールで 泳いでいました。","kana":"こどもは プールで およいで いました。","ko":"아이들은 수영장에서 수영하고 있었습니다."},{"jp":"田中さんは お弁当を 作って、みんなで 食べました。","kana":"たなかさんは おべんとうを つくって、みんなで たべました。","ko":"다나카 씨는 도시락을 만들어서 다 같이 먹었습니다."},{"jp":"午後から 雨が 降りましたから、家へ 帰りました。","kana":"ごごから あめが ふりましたから、いえへ かえりました。","ko":"오후부터 비가 내렸기 때문에 집에 돌아갔습니다."}],"questions":[{"q":"田中さんは だれと 公園へ 行きましたか。","options":["家族と","友達と","先生と","一人で"],"answer":0,"explain":"「田中さんは 家族と 一緒に 公園へ 行きました」에서 家族と예요. 友達·先生는 글에 나오지 않고, 一人で는 ‘가족과 함께’와 반대예요."},{"q":"田中さんは 公園で 何を しましたか。","options":["お弁当を 食べました","映画を 見ました","買い物を しました","図書館で 勉強しました"],"answer":0,"explain":"「お弁当を 作って、みんなで 食べました」가 公園에서 한 일이에요. 나머지는 이 글에 나오지 않습니다."},{"q":"どうして 家へ 帰りましたか。","options":["午後から 雨が 降りましたから","お弁当が なかったから","子どもが 疲れたから","公園が 閉まったから"],"answer":0,"explain":"「午後から 雨が 降りましたから、家へ 帰りました」가 그대로 답이에요."}]}]}]},{"id":"n4","level":"N4","title":"N4 승급 시험","sub":"N4 → N3 관문","desc":"て형·ない형·가능형·수수동사·가정형 등 N4 핵심 문법과 일상 독해를 확인해요.","time":30,"passTotal":0.6,"passPart":0.4,"parts":[{"id":"lang","name":"문자·어휘","items":[{"q":"「家族と 旅行に 行きます。」の「旅行」の読み方はどれですか。","options":["りょこう","りょうこう","りょごう","りつこう"],"answer":0,"explain":"旅行=りょこう(여행). ‘료’를 길게 끌지 않고 りょ+こう로 짧게 읽어요."},{"q":"「試合は 中止に なりました。」の「中止」の読み方はどれですか。","options":["ちゅうし","ちゅうと","なかし","ちゅうしょう"],"answer":0,"explain":"中止=ちゅうし(중지). 中=チュウ, 止=シ. なかし는 훈독으로 잘못 읽은 것이에요."},{"q":"「でんしゃが おくれました。」の「でんしゃ」を漢字で正しく書いたものはどれですか。","options":["電車","雷車","電者","雨車"],"answer":0,"explain":"でんしゃ=電車. 電(번개 전)+車(수레 차). ‘전철’이라는 뜻이에요. 雷車·電者·雨車는 쓰이지 않는 잘못된 쓰기예요."},{"q":"「いしゃに なります。」の「いしゃ」を漢字で正しく書いたものはどれですか。","options":["医者","医家","医員","医学"],"answer":0,"explain":"いしゃ=医者(의사). 医家·医員이라는 말은 쓰지 않고, 医学는 ‘의학(いがく)’이에요."},{"q":"この 問題は ＿＿ ので、だれも 答えられません。","options":["難しい","やさしい","おいしい","めずらしい"],"answer":0,"explain":"‘아무도 대답할 수 없다’는 문맥이니 難しい(어렵다)가 맞아요. やさしい(쉽다)면 앞뒤가 맞지 않아요."},{"q":"明日の 会議の ＿＿ を まだ 決めていません。","options":["予定","予約","約束","用事"],"answer":0,"explain":"회의 일정은 予定(예정). 予約는 식당·호텔 등의 ‘예약’, 約束은 ‘약속’, 用事는 ‘볼일’이에요."},{"q":"「この 仕事は 思ったより 大変だ。」の「大変だ」に 近い 意味はどれですか。","options":["難しい","簡単だ","楽だ","つまらない"],"answer":0,"explain":"大変だ(たいへんだ)는 ‘힘들다·어렵다’는 뜻이에요. 思ったより大変だ=생각보다 어렵다."}]},{"id":"gram","name":"문법","items":[{"q":"ここで 写真を ＿＿ も いいですか。","options":["撮って","撮る","撮った","撮りて"],"answer":0,"explain":"～てもいい(～해도 된다)는 동사 て형 + もいい. 撮る(1그룹)의 て형은 撮って예요. 撮る(辞書형)·撮った(た형)은 もいい 앞에 못 오고, 撮りて는 없는 형태예요."},{"q":"明日は 学校に ＿＿ なくても いいです。","options":["来","行き","来る","来た"],"answer":0,"explain":"～なくてもいい는 동사 ない형에서 い를 빼고 くてもいい. 来る의 ない형은 来ない(こない)이므로 来(こ)+なくてもいい가 돼요."},{"q":"時間が ＿＿、行きます。","options":["あれば","あらない","あって","あるなら"],"answer":0,"explain":"ある(1그룹 동사)의 ば형은 う→え+ば로 あれば. ‘시간이 있으면 간다’."},{"q":"先生に 日本語を ＿＿ もらいました。","options":["教えて","教える","教え","教えた"],"answer":0,"explain":"～てもらう(～해 받다)는 동사 て형 + もらう. 教える(2그룹)의 て형은 教えて예요. 教える·教えた·教え는 ～てもらう에 붙는 형태가 아니에요."},{"q":"わたしは 先生に 褒め ＿＿。","options":["られました","させました","させられました","あげました"],"answer":0,"explain":"‘선생님께 칭찬받았다’는 수동형. 褒める(2그룹)의 수동형은 褒められる → 褒められました."},{"q":"次の文の ★ に入るものはどれですか。\n日本に ／ 留学する ／ ★ ／ 貯金しています。","options":["ために","日本に","留学する","貯金しています"],"answer":0,"explain":"순서는 日本に(일본에) → 留学する(유학하다) → ために(위해) → 貯金しています(저축하고 있다). ★는 3번째 자리예요."},{"q":"次の文の ★ に入るものはどれですか。\n母が ／ 作って ／ ★ ／ 料理は おいしかった。","options":["くれた","母が","作って","料理は おいしかった"],"answer":0,"explain":"순서는 母が(어머니가) → 作って(만들어) → くれた(주셨다) → 料理はおいしかった(요리는 맛있었다). ‘어머니가 만들어 주신 요리’라서 くれる가 맞아요."}]},{"id":"read","name":"독해","passages":[{"title":"初めての京都","level":"N4","sentences":[{"jp":"先週、わたしは 初めて 一人で 京都へ 行きました。","kana":"せんしゅう、わたしは はじめて ひとりで きょうとへ いきました。","ko":"지난주 저는 처음으로 혼자 교토에 갔습니다."},{"jp":"京都には 古い お寺が たくさん あります。","kana":"きょうとには ふるい おてらが たくさん あります。","ko":"교토에는 오래된 절이 많이 있습니다."},{"jp":"新幹線の 窓から きれいな 山が 見えました。","kana":"しんかんせんの まどから きれいな やまが みえました。","ko":"신칸센 창문에서 아름다운 산이 보였습니다."},{"jp":"ホテルに 着いてから、すぐに 近くの 店で 抹茶を 買いました。","kana":"ホテルに ついてから、すぐに ちかくの みせで まっちゃを かいました。","ko":"호텔에 도착한 뒤 곧바로 근처 가게에서 말차를 샀습니다."},{"jp":"帰りは 少し 疲れましたが、とても 楽しかったです。","kana":"かえりは すこし つかれましたが、とても たのしかったです。","ko":"돌아가는 길에는 조금 피곤했지만 매우 즐거웠습니다."}],"questions":[{"q":"わたしは だれと 京都へ 行きましたか。","options":["一人で 行きました","家族と 行きました","友達と 行きました","先生と 行きました"],"answer":0,"explain":"「初めて 一人で 京都へ 行きました」에서 혼자 갔다고 했어요. 家族·友達·先生과 함께 갔다는 말은 글에 없어요."},{"q":"新幹線の 窓から 何が 見えましたか。","options":["きれいな 山","古い お寺","きれいな 海","大きな 駅"],"answer":0,"explain":"「新幹線の 窓から きれいな 山が 見えました」가 답이에요. お寺는 京都에 많다고 했지 창문에서 봤다는 말은 없어요."},{"q":"この 文章の 内容と 合うものはどれですか。","options":["初めて 京都へ 行きました","京都で 抹茶を 作りました","行きは とても 疲れました","京都は 雨でした"],"answer":0,"explain":"첫 문장에서 ‘처음으로 교토에 갔다’고 했어요. 抹茶는 가게에서 샀고, 피곤한 건 ‘돌아가는 길’, 비는 언급되지 않았어요."}]},{"title":"田中さんへの メール","level":"N4","sentences":[{"jp":"田中さん","kana":"たなかさん","ko":"다나카 씨"},{"jp":"お世話になっております。","kana":"おせわに なって おります。","ko":"신세 많이 지고 있습니다."},{"jp":"来週の 金曜日の 会議について、少し お願いが あります。","kana":"らいしゅうの きんようびの かいぎに ついて、すこし おねがいが あります。","ko":"다음 주 금요일 회의에 관해 조금 부탁이 있습니다."},{"jp":"会議の 時間を 三時から 四時に 変えても いいでしょうか。","kana":"かいぎの じかんを さんじから よじに かえても いいでしょうか。","ko":"회의 시간을 3시에서 4시로 바꿔도 될까요?"},{"jp":"わたしは 四時までに 別の 仕事が ありますから、早く 行くことが できません。","kana":"わたしは よじまでに べつの しごとが ありますから、はやく いく ことが できません。","ko":"저는 4시까지 다른 일이 있어서 일찍 갈 수 없습니다."},{"jp":"また、会議の 資料を 前日の 木曜日までに 送っていただけると 助かります。","kana":"また、かいぎの しりょうを ぜんじつの もくようびまでに おくっていただけると たすかります。","ko":"또 회의 자료를 전날인 목요일까지 보내 주시면 도움이 되겠습니다."},{"jp":"よろしくお願いします。","kana":"よろしく おねがいします。","ko":"잘 부탁드립니다."},{"jp":"キム","kana":"キム","ko":"김"}],"questions":[{"q":"キムさんは どうして 会議に 早く 行くことが できませんか。","options":["四時までに 別の 仕事が あるから","会議の 資料を 作っているから","木曜日に 出張するから","会議の 時間を 知らないから"],"answer":0,"explain":"「四時までに 別の 仕事が ありますから、早く 行くことが できません」에서 답을 찾을 수 있어요."},{"q":"キムさんが 田中さんに お願いしている ことは 何ですか。","options":["会議の 時間を 四時に 変えること","会議を 木曜日に 変えること","資料を 三時に 送ること","会議に 行かないこと"],"answer":0,"explain":"「会議の 時間を 三時から 四時に 変えても いいでしょうか」가 첫 부탁이에요."},{"q":"会議の 資料は いつまでに 送ってもらいますか。","options":["木曜日までに","金曜日までに","水曜日までに","四時までに"],"answer":0,"explain":"「前日の 木曜日までに 送っていただけると 助かります」에서 목요일까지예요. 회의가 금요일이니 ‘전날’이 목요일."}]}]}]},{"id":"n3","level":"N3","title":"N3 승급 시험","sub":"N3 → N2 관문","desc":"N3 핵심 문형(わけ·はず·ばかり·ところ 등)과 중문 독해, 문맥 어휘를 확인해요.","time":35,"passTotal":0.6,"passPart":0.4,"parts":[{"id":"lang","name":"문자·어휘","items":[{"q":"「彼の 意見は もっともだ。」の「意見」の読み方はどれですか。","options":["いけん","いげん","いこん","いしけん"],"answer":0,"explain":"意見=いけん(의견). 意=イ, 見=ケン. げ는 탁음으로 잘못 읽은 것이에요."},{"q":"「交通が 便利に なりました。」の「交通」の読み方はどれですか。","options":["こうつう","こうつ","こうどう","こうちょう"],"answer":0,"explain":"交通=こうつう(교통). こうつ로 마지막 う를 빼먹지 않게 주의하세요. こうどう(公道·行動)·こうちょう(校長)는 다른 단어의 읽기예요."},{"q":"「毎日 どりょくしています。」の「どりょく」を漢字で正しく書いたものはどれですか。","options":["努力","怒力","労力","弩力"],"answer":0,"explain":"どりょく=努力(노력). 怒(화낼 노)·労(일할 로)·弩(쇠뇌 노)는 다른 글자예요. 労力(ろうりょく)는 ‘노력(일하는 힘)’이라는 다른 단어."},{"q":"「かんきょうを 守る」の「かんきょう」を漢字で正しく書いたものはどれですか。","options":["環境","環強","還境","環鏡"],"answer":0,"explain":"かんきょう=環境(환경). 環(고리 환)+境(지경 경). 鏡(거울 경)은 ‘경’이지만 환경에는 쓰지 않아요."},{"q":"ここで タバコを 吸うと、周りの 人に 迷惑が ＿＿。","options":["かかります","かけます","します","なります"],"answer":0,"explain":"‘주위 사람에게 폐가 걸린다’는 迷惑が かかる라는 정형 표현이에요. 迷惑をかける(폐를 끼치다)도 있지만 여기서는 が를 쓰므로 かかります."},{"q":"彼は いつも 約束を ＿＿ 人だ。","options":["守る","破る","決める","忘れる"],"answer":0,"explain":"‘항상 약속을 지키는 사람’이라는 칭찬 문맥이니 守る(지키다)가 맞아요. 破る는 ‘어기다’예요."},{"q":"「彼は なかなか 来ません。」の「なかなか」に 近い 意味はどれですか。","options":["ぜんぜん","たまに","きっと","すぐに"],"answer":0,"explain":"なかなか+부정은 ‘좀처럼 ~않다’=ぜんぜん. ‘쉽게 오지 않는다’는 뜻이에요."},{"q":"「近づく」の 使い方が 正しいものはどれですか。","options":["試験の 日が 近づいてきた。","友達に 近づく メールを 送った。","駅に 近づく 店で 買った。","声を 近づけて 話した。"],"answer":0,"explain":"近づく는 ‘(시간·거리·상태가) 다가오다/가까워지다’. 試験の日が近づく(시험 날이 다가오다)가 자연스러워요. 나머지는 近い·近く를 잘못 바꾼 문장이에요."}]},{"id":"gram","name":"문법","items":[{"q":"彼は 忙しい ＿＿、毎日 運動しています。","options":["のに","ので","から","ために"],"answer":0,"explain":"‘바쁜데도 매일 운동한다’는 역접이니 のに. ので·から·ために를 쓰면 ‘바쁘니까 운동한다’가 되어 앞뒤가 어색해요."},{"q":"日本に 来て ＿＿、一度も 国へ 帰っていません。","options":["以来","から","たび","うち"],"answer":0,"explain":"～て以来=～한 이후로 쭉. ‘일본에 온 이후로 한 번도 돌아가지 않았다’가 자연스러워요."},{"q":"先生に 聞いた ＿＿、来週は 休みだそうです。","options":["ところ","ばかり","とおり","まま"],"answer":0,"explain":"～たところ=～해 보니. ‘선생님께 물어보니 다음 주는 휴일이라고 한다’."},{"q":"風を 引かない ＿＿、手を 洗ってください。","options":["ように","ために","ようで","そうに"],"answer":0,"explain":"‘감기에 걸리지 않도록’처럼 바라는 상태를 목적으로 할 때는 ない형+ように. ために는 의도한 행동 목적에 주로 써요."},{"q":"若い ＿＿、いろいろな 国へ 行きたい。","options":["うちに","あいだ","さいに","とき"],"answer":0,"explain":"‘젊을 때(늙기 전에)’라는 변화 전의 뉘앙스는 うちに. 間に·とき는 단순 시간 범위예요."},{"q":"彼は 医者 ＿＿ 働いています。","options":["として","にとって","について","によって"],"answer":0,"explain":"‘의사로서’는 자격·역할의 として. にとって는 ‘~에게 있어서’, について는 ‘~에 관해’."},{"q":"次の文の ★ に入るものはどれですか。\n日本語は ／ 勉強すれば ／ ★ ／ 面白くなります。","options":["する ほど","日本語は","勉強すれば","面白くなります"],"answer":0,"explain":"～ば～ほど의 짝: 勉強すれば(1) → する ほど(2)… 문장은 日本語は(0) 勉強すれば する ほど 面白くなります. ★는 세 번째 덩어리인 する ほど예요."},{"q":"次の文の ★ に入るものはどれですか。\n母は ／ 私に ／ ★ ／ 食べさせます。","options":["野菜を","母は","私に","食べさせます"],"answer":0,"explain":"순서는 母は → 私に → 野菜を → 食べさせます(어머니는 나에게 채소를 먹게 하신다). 사역형 食べさせる(먹게 하다)의 목적어 野菜を가 ★예요."}]},{"id":"read","name":"독해","passages":[{"title":"朝ごはんと 子ども","level":"N3","sentences":[{"jp":"最近、朝ごはんを 食べない 子どもが 増えているという。","kana":"さいきん、あさごはんを たべない こどもが ふえているという。","ko":"최근 아침밥을 먹지 않는 아이들이 늘고 있다고 한다."},{"jp":"朝ごはんを 食べないと、午前中 集中できず、授業の 内容が 頭に入りにくい。","kana":"あさごはんを たべないと、ごぜんちゅう しゅうちゅうできず、じゅぎょうの ないようが あたまに はいりにくい。","ko":"아침밥을 먹지 않으면 오전에 집중할 수 없고, 수업 내용이 머리에 잘 들어오지 않는다."},{"jp":"ある 小学校では、毎朝 早く 登校した 児童に パンを 配る 取り組みを 始めた。","kana":"ある しょうがっこうでは、まいあさ はやく とうこうした じどうに パンを くばる とりくみを はじめた。","ko":"어느 초등학교에서는 매일 아침 일찍 등교한 어린이에게 빵을 나눠 주는 시도를 시작했다."},{"jp":"すると、遅刻する 子どもが 減っただけでなく、授業中の 表情も 明るくなったという。","kana":"すると、ちこくする こどもが へっただけでなく、じゅぎょうちゅうの ひょうじょうも あかるくなったという。","ko":"그랬더니 지각하는 아이가 줄었을 뿐만 아니라 수업 중 표정도 밝아졌다고 한다."},{"jp":"朝ごはんは 体の ためだけでなく、心の 落ち着きにも 関係しているのかもしれない。","kana":"あさごはんは からだの ためだけでなく、こころの おちつきにも かんけいしているのかもしれない。","ko":"아침밥은 몸을 위해서뿐만 아니라 마음의 안정에도 관계가 있는지도 모른다."}],"questions":[{"q":"朝ごはんを 食べないと、どうなると 書いてありますか。","options":["午前中 集中できず、授業の 内容が 頭に入りにくい","午後から 眠くなる","体が 大きくなる","朝 早く 起きられる"],"answer":0,"explain":"둘째 문장 ‘朝ごはんを 食べないと、午前中 集中できず、授業の 内容が 頭に入りにくい’가 그대로 근거예요. 午後 졸림·체격 변화·아침 기상은 이 글에 없습니다."},{"q":"小学校の 取り組みで 何が 起きましたか。","options":["遅刻する 子どもが 減り、授業中の 表情も 明るくなった","テストの 点数が 上がった","給食が おいしくなった","登校する 子どもが いなくなった"],"answer":0,"explain":"「遅刻する 子どもが 減っただけでなく、授業中の 表情も 明るくなった」가 그대로 근거예요."},{"q":"この 文章で 筆者が 一番 言いたいことは 何ですか。","options":["朝ごはんは 体と 心の 両方に 関係している","パンを 配る 学校を 増やすべきだ","子どもは もっと 早く 起きるべきだ","朝ごはんは ダイエットに いい"],"answer":0,"explain":"마지막 문장에서 ‘몸뿐 아니라 마음의 안정에도 관계’라고 정리했어요. 나머지는 본문에 없는 추측이거나 부분적인 내용이에요."}]},{"title":"図書館からの お知らせ","level":"N3","sentences":[{"jp":"図書館利用者の 皆様へ","kana":"としょかん りようしゃの みなさまへ","ko":"도서관 이용자 여러분께"},{"jp":"来月より、図書館の 開館時間が 変更に なります。","kana":"らいげつより、としょかんの かいかんじかんが へんこうに なります。","ko":"다음 달부터 도서관 개관 시간이 변경됩니다."},{"jp":"平日は 午前九時から 午後八時まででしたが、午前八時半から 午後九時までに 延長されます。","kana":"へいじつは ごぜんくじから ごごはちじまででしたが、ごぜんはちじはんから ごごくじまでに えんちょうされます。","ko":"평일은 오전 9시부터 오후 8시까지였지만, 오전 8시 반부터 오후 9시까지로 연장됩니다."},{"jp":"ただし、土曜日と 日曜日は 変更なく、午前十時から 午後六時までです。","kana":"ただし、どようびと にちようびは へんこうなく、ごぜんじゅうじから ごごろくじまでです。","ko":"다만 토요일과 일요일은 변경 없이 오전 10시부터 오후 6시까지입니다."},{"jp":"また、毎月の 第一月曜日は 館内整理の ため、休館と なりますので、ご注意ください。","kana":"また、まいつきの だいいちげつようびは かんないせいりの ため、きゅうかんと なりますので、ごちゅういください。","ko":"또한 매월 첫째 주 월요일은 관내 정리를 위해 휴관하니 주의해 주세요."},{"jp":"図書館長","kana":"としょかんちょう","ko":"도서관장"}],"questions":[{"q":"平日の 開館時間は どうなりますか。","options":["午前八時半から 午後九時までに 延長される","午前九時から 午後八時までに 短くなる","変更は ない","午前十時から 午後六時までになる"],"answer":0,"explain":"「平日は…午前八時半から 午後九時までに 延長されます」가 근거예요. 午前十時~午後六時は 주말 시간이에요."},{"q":"図書館が 休館するのは いつですか。","options":["毎月の 第一月曜日","毎週の 月曜日","土曜日と 日曜日","来月の 第一金曜日"],"answer":0,"explain":"「毎月の 第一月曜日は 館内整理の ため、休館」라고 했어요. 매주가 아니라 ‘첫째 주 월요일’뿐이에요."},{"q":"この お知らせの 内容と 合うものはどれですか。","options":["土曜日と 日曜日の 開館時間は 変わらない","来月から 毎日 休館する","平日は 午後八時に 閉まる","図書館は 来月から 閉館する"],"answer":0,"explain":"「土曜日と 日曜日は 変更なく…」에서 주말 시간은 그대로라고 했어요. 평일은 오후 9시까지로 늘어나요."}]}]}]},{"id":"n2","level":"N2","title":"N2 최종 실전 모의시험","sub":"N2 합격 예측","desc":"실제 N2와 같은 3파트(문자·어휘 / 문법 / 독해)로 실전 감각을 확인하고 합격 가능성을 점검해요.","time":40,"passTotal":0.6,"passPart":0.4,"parts":[{"id":"lang","name":"문자·어휘","items":[{"q":"「彼の 対応は 適切だった。」の「適切」の読み方はどれですか。","options":["てきせつ","てきせい","てきぞつ","てきさつ"],"answer":0,"explain":"適切=てきせつ(적절). 適=テキ, 切=セツ. せい는 正·性 등 다른 한자의 음이에요."},{"q":"「景気が 回復する。」の「回復」の読み方はどれですか。","options":["かいふく","かいぶく","けいふく","かいふう"],"answer":0,"explain":"回復=かいふく(회복). 回=カイ, 復=フク. けいふく는 京·慶 등의 음과 헷갈린 것."},{"q":"「きょうりょくを お願いします。」の「きょうりょく」を漢字で正しく書いたものはどれですか。","options":["協力","強力","共力","協刀"],"answer":0,"explain":"きょうりょく=協力(협력). 強力(きょうりょく)는 ‘강력’이라는 다른 단어라 문맥에 맞지 않아요."},{"q":"「新しい せいどを 導入する」の「せいど」を漢字で正しく書いたものはどれですか。","options":["制度","制動","正度","整度"],"answer":0,"explain":"せいど=制度(제도). 制動은 ‘제동(브레이크)’이라는 다른 말이고, 正度·整度는 쓰이지 않는 단어예요."},{"q":"彼の 意見は 説得力に ＿＿。","options":["欠ける","足りる","加える","増す"],"answer":0,"explain":"‘설득력이 부족하다’는 説得力に欠ける라는 정형 표현. 足りる면 ‘충분하다’가 되어 문맥이 반대가 돼요."},{"q":"この 計画は 実現するには まだ 課題が ＿＿。","options":["残っている","残している","置いている","届いている"],"answer":0,"explain":"‘과제가 남아 있다’는 자동사 残る+ている: 課題が残っている. 残している(남기고 있다)는 타동사라 が와 맞지 않아요."},{"q":"「彼は あきらめずに 続けた。」の「あきらめずに」に 近い 意味はどれですか。","options":["最後まで","途中から","気軽に","急いで"],"answer":0,"explain":"あきらめずに=포기하지 않고, 즉 ‘끝까지’. 途中から(중도부터)·気軽に(가볍게)·急いで(서둘러)와는 뜻이 멀어요."},{"q":"「応じる」の 使い方が 正しいものはどれですか。","options":["相手の 意見に 応じて 計画を 変えた。","彼の 声に 応じて 振り向いた。","時間に 応じて 来た。","期待に 応じた 人。"],"answer":0,"explain":"応じる는 ‘~에 따라/맞춰’라는 뜻으로 意見·要求·状況·収入 등에 써요. ‘声に応じて振り向く’는 応じて가 아니라 反応して, ‘期待に応じた人’은 期待に応える가 자연스러워요."}]},{"id":"gram","name":"문법","items":[{"q":"彼は 反省している ＿＿、同じ 間違いを 繰り返した。","options":["にもかかわらず","によって","に応じて","に伴って"],"answer":0,"explain":"‘반성하고 있음에도 불구하고’라는 역접이 필요해요. によって·に応じて·に伴って는 원인·기준·수반의 뜻이라 맞지 않아요."},{"q":"改革を 進めたのは、新しく 就任した 社長 ＿＿。","options":["にほかならない","に相違ない","に限る","にかぎらない"],"answer":0,"explain":"‘다름 아닌 신임 사장이다’라는 단정에는 にほかならない. に相違ない는 추측(틀림없다)이라 문맥이 어색해요."},{"q":"これは この 店 ＿＿の 味だ。","options":["ならでは","だけでは","によって","にとって"],"answer":0,"explain":"‘이 가게이기에 가능한 맛’이라는 유일 무이함의 칭찬은 ならではの. だけでは는 ‘~만으로는’의 조건으로 쓰여 문맥이 달라요."},{"q":"台風 ＿＿、試合は 中止になった。","options":["によって","にとって","に対して","について"],"answer":0,"explain":"‘태풍 때문에’라는 원인은 によって. にとって(~에게 있어서)·に対して(~에 대해)·について(~에 관해)는 원인을 나타내지 않아요."},{"q":"新しい 駅の 名前 ＿＿、住民の 間で 意見が 分かれている。","options":["をめぐって","にかけて","にわたって","を問わず"],"answer":0,"explain":"‘새 역 이름을 둘러싸고’ 의견이 갈린다는 대립·논쟁의 대상에는 をめぐって. 나머지는 범위·불문의 뜻이에요."},{"q":"この 映画は 子ども ＿＿、大人にも 人気がある。","options":["に限らず","に限る","にわたって","にかぎって"],"answer":0,"explain":"‘아이뿐만 아니라’는 に限らず. に限る(한정)·にわたって(걸쳐)·にかぎって(하필 ~에 한해서)는 문맥이 맞지 않아요."},{"q":"忙しくて、休み ＿＿、食事の 時間も ない。","options":["どころか","ばかりか","どころで","ばかりに"],"answer":0,"explain":"‘휴식은커녕 식사 시간도 없다’는 앞것 부정+극단이므로 どころか. ばかりか는 긍정 추가(～뿐만 아니라), ばかりに는 ‘~한 탓에’예요."},{"q":"次の文の ★ に入るものはどれですか。\n実際に ／ 経験して ／ ★ ／ その 大変さが 分かる。","options":["はじめて","実際に","経験して","その 大変さが 分かる"],"answer":0,"explain":"순서는 実際に(실제로) → 経験して(경험하고) → はじめて(비로소) → その大変さが分かる(그 힘듦을 안다). ★는 3번째 자리인 はじめて예요."}]},{"id":"read","name":"독해","passages":[{"title":"便利な道具と 私たち","level":"N2","sentences":[{"jp":"便利な 道具が 増えるほど、私たちは かえって 忙しくなっている。","kana":"べんりな どうぐが ふえるほど、わたしたちは かえって いそがしく なっている。","ko":"편리한 도구가 늘어날수록 우리는 오히려 바빠지고 있다."},{"jp":"スマートフォンは いつでも 連絡が 取れるように してくれたが、その 結果、仕事の 連絡から 逃れる 時間が なくなった。","kana":"スマートフォンは いつでも れんらくが とれるように してくれたが、その けっか、しごとの れんらくから のがれる じかんが なくなった。","ko":"스마트폰은 언제든 연락할 수 있게 해 주었지만, 그 결과 일 연락에서 벗어날 시간이 없어졌다."},{"jp":"大切なのは、道具を 使いこなす ことではなく、道具に 使われない 工夫を することだろう。","kana":"たいせつなのは、どうぐを つかいこなす ことではなく、どうぐに つかわれない くふうを する ことだろう。","ko":"중요한 것은 도구를 잘 쓰는 것이 아니라 도구에 이용당하지 않는 궁리를 하는 것일 것이다."}],"questions":[{"q":"筆者によると、スマートフォンによって 何が 起きましたか。","options":["仕事の 連絡から 逃れる 時間が なくなった","連絡が 取れなく なった","仕事が 減って 楽に なった","道具が 使えなく なった"],"answer":0,"explain":"둘째 문장에서 ‘연락이 언제든 가능해진 대신 일 연락에서 벗어날 시간이 없어졌다’고 했어요. 나머지는 반대이거나 글에 없는 내용이에요."},{"q":"この 文章で 筆者が 一番 言いたいことは 何ですか。","options":["道具に 使われない 工夫を することが 大切だ","スマートフォンを 使わないほうが いい","便利な 道具を もっと 増やすべきだ","仕事の 連絡は 早く 返すべきだ"],"answer":0,"explain":"마지막 문장의 ‘도구에 이용당하지 않는 궁리’가 핵심 주장이에요. ‘스마트폰을 쓰지 말자’는 지나친 해석이고, 나머지는 글과 반대예요."}]},{"title":"空き店舗の 活用","level":"N2","sentences":[{"jp":"近年、地方の 商店街では、空き店舗を 活用する 動きが 広がっている。","kana":"きんねん、ちほうの しょうてんがいでは、あきてんぽを かつようする うごきが ひろがっている。","ko":"최근 지방 상점가에서는 빈 점포를 활용하는 움직임이 퍼지고 있다."},{"jp":"ある 町では、閉店した 本屋を 地域の 人々が 共同で 借り、カフェと 図書スペースとして 生まれ変わらせた。","kana":"ある まちでは、へいてんした ほんやを ちいきの ひとびとが きょうどうで かり、カフェと としょスペースとして うまれかわらせた。","ko":"어느 마을에서는 문을 닫은 서점을 지역 주민들이 공동으로 빌려 카페와 도서 공간으로 다시 태어나게 했다."},{"jp":"最初は 客足も 少なかったが、勉強や 読書に 使える 場所として 口コミで 広がり、今では 観光客も 訪れる 名所に なっている。","kana":"さいしょは きゃあしも すくなかったが、べんきょうや どくしょに つかえる ばしょとして くちコミで ひろがり、いまでは かんこうきゃくも おとずれる めいしょに なっている。","ko":"처음에는 발길도 적었지만 공부나 독서에 쓸 수 있는 장소로 입소문이 퍼져 지금은 관광객도 찾는 명소가 됐다."},{"jp":"大切なのは、ただ 店を 開ける ことではなく、地域に 必要な 場を 見つけ出す ことだという。","kana":"たいせつなのは、ただ みせを あける ことではなく、ちいきに ひつような ばを みつけだす ことだという。","ko":"중요한 것은 단지 가게를 여는 것이 아니라 지역에 필요한 공간을 찾아내는 것이라고 한다."}],"questions":[{"q":"近年の 商店街の 動きとして 正しいものはどれですか。","options":["空き店舗を 活用する 動きが 広がっている","新しい 店が どんどん 減っている","すべての 本屋が 閉店した","観光客が 商店街に 来なく なった"],"answer":0,"explain":"첫 문장이 그대로 근거예요. 本屋는 한 곳의 예시일 뿐 ‘모든 서점’이 아니고, 관광객은 오히려 늘었어요."},{"q":"本屋を 活用した 場所は、その後 どうなりましたか。","options":["口コミで 広がり、観光客も 訪れる 名所に なった","客足が 少ない まま 閉店した","図書館に 変える 計画は 中止された","地域の 人が 使えなく なった"],"answer":0,"explain":"「口コミで 広がり、今では 観光客も 訪れる 名所に なっている」가 그대로 답이에요. ‘最初は客足も少なかった’는 과거 상황을 놓치지 마세요."}]},{"title":"部下に 任せる ということ","level":"N2","sentences":[{"jp":"部下に 仕事を 任せる ことは、決して 楽な ことではない。","kana":"ぶかに しごとを まかせる ことは、けっして らくな ことではない。","ko":"부하에게 일을 맡기는 것은 결코 쉬운 일이 아니다."},{"jp":"自分で やったほうが 早いと 考える 上司も 少なくない。","kana":"じぶんで やった ほうが はやいと かんがえる じょうしも すくなくない。","ko":"직접 하는 편이 빠르다고 생각하는 상사도 적지 않다."},{"jp":"しかし、上司が すべての 仕事を 抱え込んで しまえば、部下は 育たず、結果として 組織全体の 力が 落ちてしまう。","kana":"しかし、じょうしが すべての しごとを かかえこんで しまえば、ぶかは そだたず、けっかとして そしきぜんたいの ちからが おちてしまう。","ko":"하지만 상사가 모든 일을 떠안아 버리면 부하는 성장하지 못하고, 결과적으로 조직 전체의 힘이 떨어져 버린다."},{"jp":"任せる側に 求められるのは、失敗を 許容する 態度と、適切な タイミングで 助言する 力である。","kana":"まかせる がわに もとめられるのは、しっぱいを きょようする たいどと、てきせつな タイミングで じょげんする ちからである。","ko":"맡기는 쪽에 요구되는 것은 실패를 용인하는 태도와 적절한 시기에 조언하는 힘이다."}],"questions":[{"q":"上司が すべての 仕事を 抱え込むと、どうなると 書いてありますか。","options":["部下が 育たず、組織全体の 力が 落ちる","仕事が 早く 終わる","部下が 喜ぶ","組織の 力が 強くなる"],"answer":0,"explain":"셋째 문장에서 ‘부하가 성장하지 못하고 조직 전체의 힘이 떨어진다’고 했어요. ‘自分でやったほうが早い’는 상사의 생각일 뿐 결과가 아니에요."},{"q":"任せる側に 求められる ものは 何ですか。","options":["失敗を 許容する 態度と、適切な タイミングで 助言する 力","すべての 仕事を 自分で やる 力","失敗した 部下を 厳しく 叱る こと","部下に 何も 言わない こと"],"answer":0,"explain":"마지막 문장에 정답이 그대로 나와 있어요. 나머지는 ‘任せる’의 취지와 반대예요."}]}]}]}],"listening":[{"q":"3강 오디오에서 점원이 「何名様ですか。」と聞きました。何と答えますか。","script":"店員：何名様ですか。／客：二人です。","options":["二人です。","二つください。","二千円です。","二時です。"],"answer":0,"explain":"何名様ですか(なんめいさまですか)는 ‘몇 분이세요?’라는 뜻이라 二人です(두 명입니다)로 답해요. 二つ는 물건 개수, 二千円은 금액, 二時는 시간이에요."},{"q":"レストランでメニューを見て、指をさしながら注文するときの表現はどれですか。","script":"客：これをください。","options":["これをください。","お会計をお願いします。","予約をしたいんですが。","乗り換えはどこですか。"],"answer":0,"explain":"これをください=‘이거 주세요’. お会計をお願いします는 계산, 予約をしたいんですが는 예약, 乗り換えはどこですか는 환승을 물을 때예요."},{"q":"食事が終わって、店員に会計を頼むときの表現はどれですか。","script":"客：お会計をお願いします。","options":["お会計をお願いします。","おすすめは何ですか。","二人です。","別々にできますか。"],"answer":0,"explain":"お会計をお願いします=‘계산해 주세요’. おすすめは何ですか는 추천 메뉴, 別々にできますか는 따로 계산할 수 있는지 묻는 말이에요."},{"q":"レストランで席を予約したいとき、最初に言う表現はどれですか。","script":"客：予約をしたいんですが。","options":["予約をしたいんですが。","メニューをください。","おいしかったです。","写真を撮ってもらえますか。"],"answer":0,"explain":"予約をしたいんですが=‘예약하고 싶은데요’. 뒤에 이름·시간·인원을 이어 말하면 돼요."},{"q":"「おすすめは何ですか。」と聞くとき、何を知りたいのですか。","script":"客：おすすめは何ですか。","options":["추천 메뉴","계산 금액","영업 시간","역 위치"],"answer":0,"explain":"おすすめ(お勧め)=추천. おすすめは何ですか=‘추천 메뉴는 뭐예요?’라는 뜻이에요."},{"q":"駅員に声をかけるときの最初の一言として、3강에서 들려준 표현은 무엇입니까?","script":"客：すみません、駅はどこですか。","options":["すみません","ありがとうございます","おめでとうございます","いただきます"],"answer":0,"explain":"すみません은 ‘실례합니다·저기요’로 어디서든 쓰는 만만한 시작어예요. 駅はどこですか와 이어 말하면 길을 물을 수 있어요."},{"q":"「この電車は東京駅に行きますか。」はどのような意味ですか。","script":"客：この電車は東京駅に行きますか。","options":["이 전철은 도쿄역에 가나요?","이 전철은 몇 시에 출발하나요?","도쿄역은 어디에 있나요?","이 전철 표는 얼마인가요?"],"answer":0,"explain":"この電車は～に行きますか=‘이 전철은 ~에 가나요?’. 목적지를 바꿔 新宿駅·大阪駅 등을 넣어 연습해 보세요."},{"q":"「乗り換えはどこですか。」と聞くとき、何を知りたいのですか。","script":"客：乗り換えはどこですか。","options":["환승 장소","표 가격","도착 시간","택시 요금"],"answer":0,"explain":"乗り換え(のりかえ)=환승. ‘환승은 어디서 해요?’라는 뜻이에요."},{"q":"タクシーを呼んでほしいときの表現はどれですか。","script":"客：タクシーを呼んでください。","options":["タクシーを呼んでください。","タクシーはどこですか。","タクシーをください。","タクシーに行きますか。"],"answer":0,"explain":"呼んでください=‘불러 주세요’(呼ぶ→呼んで). タクシーはどこですか는 ‘택시가 어디예요?’라는 다른 말이에요."},{"q":"「写真を撮ってもらえますか。」はどのような意味ですか。","script":"客：写真を撮ってもらえますか。","options":["사진 좀 찍어 주실 수 있나요?","사진을 보여 주실 수 있나요?","사진을 가져가도 되나요?","사진을 찍으면 안 되나요?"],"answer":0,"explain":"～てもらえますか는 ‘~해 주실 수 있나요?’라는 정중한 부탁이에요. 撮る(とる)=찍다."}],"travel":[{"id":"greet","name":"인사·스몰토크","pic":"speech-bubbles","tip":"すみません은 ‘실례합니다·저기요’로 어디서든 쓰는 만능 시작어예요. 日本語が少し話せます처럼 ‘조금’을 붙이면 부담이 확 줄어요.","items":[{"id":"g1","jp":"こんにちは。","kana":"こんにちは。","romaji":"konnichiwa","kr":"안녕하세요."},{"id":"g2","jp":"はじめまして。","kana":"はじめまして。","romaji":"hajimemashite","kr":"처음 뵙겠습니다."},{"id":"g3","jp":"韓国から来ました。","kana":"かんこくから きました。","romaji":"kankoku kara kimashita","kr":"한국에서 왔어요."},{"id":"g4","jp":"私は韓国人です。","kana":"わたしは かんこくじん です。","romaji":"watashi wa kankokujin desu","kr":"저는 한국인입니다."},{"id":"g5","jp":"日本語が少し話せます。","kana":"にほんごが すこし はなせます。","romaji":"nihongo ga sukoshi hanasemasu","kr":"일본어를 조금 할 수 있어요."},{"id":"g6","jp":"日本語はまだ下手です。","kana":"にほんごは まだ へたです。","romaji":"nihongo wa mada heta desu","kr":"일본어는 아직 서툴러요."},{"id":"g7","jp":"よろしくお願いします。","kana":"よろしく おねがいします。","romaji":"yoroshiku onegaishimasu","kr":"잘 부탁드립니다."},{"id":"g8","jp":"すみません、ちょっと聞いてもいいですか。","kana":"すみません、ちょっと きいても いいですか。","romaji":"sumimasen, chotto kiitemo ii desu ka","kr":"실례지만 잠깐 물어봐도 될까요?"},{"id":"g9","jp":"英語を話せますか。","kana":"えいごを はなせますか。","romaji":"eigo o hanasemasu ka","kr":"영어를 할 수 있어요?"}]},{"id":"food","name":"식당·카페","pic":"plate-cutlery","tip":"入りますか? 같은 질문에는 숫자만 말하면 돼요(二人です). 계산할 때는 お会計をお願いします 한 마디면 충분해요.","items":[{"id":"r1","jp":"予約をしたいんですが。","kana":"よやくを したいんですが。","romaji":"yoyaku o shitain desu ga","kr":"예약하고 싶은데요."},{"id":"r2","jp":"二人です。","kana":"ふたりです。","romaji":"futari desu","kr":"두 명입니다."},{"id":"r3","jp":"メニューをください。","kana":"メニューを ください。","romaji":"menyū o kudasai","kr":"메뉴 주세요."},{"id":"r4","jp":"おすすめは何ですか。","kana":"おすすめは なんですか。","romaji":"osusume wa nan desu ka","kr":"추천 메뉴는 뭐예요?"},{"id":"r5","jp":"これをください。","kana":"これを ください。","romaji":"kore o kudasai","kr":"이거 주세요."},{"id":"r6","jp":"お会計をお願いします。","kana":"おかいけいを おねがいします。","romaji":"okaikei o onegaishimasu","kr":"계산해 주세요."},{"id":"r7","jp":"おいしかったです。","kana":"おいしかったです。","romaji":"oishikatta desu","kr":"맛있었어요."},{"id":"r8","jp":"別々にできますか。","kana":"べつべつに できますか。","romaji":"betsubetsu ni dekimasu ka","kr":"따로 계산할 수 있어요?"}]},{"id":"shop","name":"쇼핑·편의점","pic":"shopping-bag","tip":"면세는 여권이 필요해요. 레지 앞에서는 これをください + 손가락으로 가리키면 충분해요.","items":[{"id":"s1","jp":"いくらですか。","kana":"いくらですか。","romaji":"ikura desu ka","kr":"얼마예요?"},{"id":"s2","jp":"袋をください。","kana":"ふくろを ください。","romaji":"fukuro o kudasai","kr":"봉투 주세요."},{"id":"s3","jp":"免税になりますか。","kana":"めんぜいに なりますか。","romaji":"menzei ni narimasu ka","kr":"면세되나요?"},{"id":"s4","jp":"カードで払えますか。","kana":"カードで はらえますか。","romaji":"kādo de haraemasu ka","kr":"카드로 결제할 수 있나요?"},{"id":"s5","jp":"これは何ですか。","kana":"これは なんですか。","romaji":"kore wa nan desu ka","kr":"이게 뭐예요?"},{"id":"s6","jp":"試着してもいいですか。","kana":"しちゃくしても いいですか。","romaji":"shichaku shitemo ii desu ka","kr":"입어봐도 될까요?"},{"id":"s7","jp":"現金で払います。","kana":"げんきんで はらいます。","romaji":"genkin de haraimasu","kr":"현금으로 낼게요."},{"id":"s8","jp":"レシートをください。","kana":"レシートを ください。","romaji":"reshīto o kudasai","kr":"영수증 주세요."}]},{"id":"route","name":"길 찾기·교통","pic":"map","tip":"駅 직원에게 화면을 보여 주면 좋아요. 出口(でぐち, 출구)와 東口·西口 같은 출구 이름을 기억해 두세요.","items":[{"id":"t1","jp":"駅はどこですか。","kana":"えきは どこですか。","romaji":"eki wa doko desu ka","kr":"역이 어디예요?"},{"id":"t2","jp":"道を聞いてもいいですか。","kana":"みちを きいても いいですか。","romaji":"michi o kiitemo ii desu ka","kr":"길 좀 물어봐도 될까요?"},{"id":"t3","jp":"ここから歩いて何分ですか。","kana":"ここから あるいて なんぷんですか。","romaji":"koko kara aruite nanpun desu ka","kr":"여기서 걸어서 몇 분이에요?"},{"id":"t4","jp":"この電車は東京駅に行きますか。","kana":"この でんしゃは とうきょうえきに いきますか。","romaji":"kono densha wa Tōkyō-eki ni ikimasu ka","kr":"이 전철은 도쿄역에 가나요?"},{"id":"t5","jp":"乗り換えはどこですか。","kana":"のりかえは どこですか。","romaji":"norikae wa doko desu ka","kr":"환승은 어디서 해요?"},{"id":"t6","jp":"切符はどこで買えますか。","kana":"きっぷは どこで かえますか。","romaji":"kippu wa doko de kaemasu ka","kr":"표는 어디서 살 수 있어요?"},{"id":"t7","jp":"写真を撮ってもらえますか。","kana":"しゃしんを とって もらえますか。","romaji":"shashin o totte moraemasu ka","kr":"사진 좀 찍어 주실 수 있나요?"},{"id":"t8","jp":"タクシーを呼んでください。","kana":"タクシーを よんで ください。","romaji":"takushī o yonde kudasai","kr":"택시 좀 불러 주세요."}]}]}</script>
 <script>
 (function(){
@@ -1105,6 +1335,7 @@ function openSheet(ch, script, cell){
   $('#sheetTip').textContent = d[1];
   $('#sheetExJp').textContent = d[2];
   $('#sheetExKr').textContent = d[3];
+  const swb = $('#sheetWrite'); if (swb) { swb.dataset.ch = ch; swb.dataset.script = script; }
   $('#sheetWrap').hidden = false;
   if (sheetCell) sheetCell.classList.remove('on');
   sheetCell = cell;
@@ -1306,7 +1537,8 @@ function renderKanjiList(){
           (k.kun && k.kun !== '—' ? ' <span class="rk" style="margin-left:6px">훈독</span><span lang="ja">' + esc(k.kun) + '</span>' : '') +
         '</div>' +
         '<div class="kwords">' + words + '</div>' +
-      '</div>';
+      '</div>' +
+      '<button type="button" class="kwrite" data-kwrite="' + esc(k.k) + '" aria-label="' + esc(k.k) + ' 쓰기 연습">✍️</button>';
     wrap.appendChild(row);
   });
 }
@@ -1492,6 +1724,7 @@ function renderKanjiCard(){
     h += '<div class="fc-card" role="group" aria-label="한자 카드 뒷면"><div class="fc-back"><span class="fc-kana" lang="ja">' + esc(k.k) + '</span><span class="fc-kr">' + esc(k.kr) + '</span><span class="fc-sub">음독 ' + esc(k.on) + (k.kun && k.kun !== '—' ? ' · 훈독 ' + esc(k.kun) : '') + '</span><div class="fc-words">' + words + '</div></div></div>';
     h += '<div class="fc-acts"><button type="button" class="fc-act know" data-act="kc-mark" data-mark="know">알겠음 ✓</button><button type="button" class="fc-act unsure" data-act="kc-mark" data-mark="unsure">헷갈림</button><button type="button" class="fc-act unknown" data-act="kc-mark" data-mark="unknown">모르겠음</button></div>';
   }
+  if (st.flipped) h += '<button type="button" class="btn fill block" data-act="kc-write" style="min-height:44px;font-size:13.5px">✍️ ' + esc(k.k) + ' 쓰기 연습</button>';
   h += '<div class="fc-nav"><button type="button" class="btn fill" data-act="kc-skip">다음 카드 →</button><button type="button" class="btn fill" data-act="kc-restart">처음부터</button></div>';
   wrap.innerHTML = h;
 }
@@ -1533,6 +1766,7 @@ function initKanjiCardUI(){
       else if (act === 'kc-skip') { if (kanjiCard.i < kanjiCard.items.length) { kanjiCard.i++; kanjiCard.flipped = false; renderKanjiCard(); } }
       else if (act === 'kc-restart') { resetKanjiDeck(); renderKanjiCard(); }
       else if (act === 'kc-goreview') { setKanjiMode('review'); }
+      else if (act === 'kc-write') { if (kanjiCard.i < kanjiCard.items.length) WRITING.open({ seqId: 'kanji', ch: kanjiCard.items[kanjiCard.i].k.k }); }
     });
   }
   refreshKanjiModeLabels();
@@ -2232,6 +2466,818 @@ function refreshTravel(){
   });
 }
 
+/* ================= writing practice (tablet handwriting + stroke order) ================= */
+function createWritingPractice(cfg){
+  const W = {
+    open: false, mode: 'draw', seqId: cfg.defaultSeq, seq: [], idx: 0, group: null,
+    grid: 'tian', guide: 'soft', color: 'ink', width: 'normal', speed: 1,
+    strokes: [], cur: null, writer: null, data: null, token: 0, hwSize: 320, dpr: 1,
+    quiz: { total: 0, correct: 0, mistakes: 0, done: false, active: false, next: 0 }, animRun: 0,
+    ctx: null, groups: null, groupsById: null,
+    prefsKey: cfg.app + '.write.prefs'
+  };
+  const COLORS = { ink: '#16181D', navy: '#1D3F8F', red: '#C0281C' };
+  const WIDTHS = { thin: 0.008, normal: 0.0155, thick: 0.026 };
+  const GUIDE_ALPHA = { strong: 0.5, soft: 0.16, off: 0 };
+  const dataCache = {};
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+
+  /* ---------- prefs ---------- */
+  function loadPrefs(){
+    try {
+      const p = JSON.parse(store.get(W.prefsKey) || 'null');
+      if (!p) return;
+      if (p.grid === 'tian' || p.grid === 'mi' || p.grid === 'none') W.grid = p.grid;
+      if (p.guide && GUIDE_ALPHA[p.guide] !== undefined) W.guide = p.guide;
+      if (p.color && COLORS[p.color]) W.color = p.color;
+      if (p.width && WIDTHS[p.width]) W.width = p.width;
+      if (p.speed === 0.5 || p.speed === 1 || p.speed === 1.5) W.speed = p.speed;
+    } catch (e) {}
+  }
+  function savePrefs(){
+    try { store.set(W.prefsKey, JSON.stringify({ grid: W.grid, guide: W.guide, color: W.color, width: W.width, speed: W.speed })); } catch (e) {}
+  }
+
+  /* ---------- groups / sequence ---------- */
+  function ensureGroups(){
+    if (W.groups) return;
+    W.groups = cfg.buildGroups() || [];
+    W.groupsById = {};
+    W.groups.forEach(g => { W.groupsById[g.id] = g; });
+  }
+  function curItem(){ return W.seq[W.idx] || null; }
+  function curChar(){ const it = curItem(); return it ? it.ch : ''; }
+  function isDone(ch){ return store.get(cfg.doneKey(ch)) === '1'; }
+  function setDone(ch, val){ if (val) store.set(cfg.doneKey(ch), '1'); else store.del(cfg.doneKey(ch)); }
+
+  function renderGroups(){
+    const wrap = $('#wrGroups');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    W.groups.forEach(g => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wr-gchip';
+      b.dataset.wgroup = g.id;
+      b.setAttribute('aria-pressed', g.id === W.seqId ? 'true' : 'false');
+      b.textContent = g.label + ' ' + g.items.length;
+      wrap.appendChild(b);
+    });
+  }
+  function findChip(ch){
+    const wrap = $('#wrChips');
+    if (!wrap) return null;
+    for (let i = 0; i < wrap.children.length; i++) if (wrap.children[i].dataset.ch === ch) return wrap.children[i];
+    return null;
+  }
+  function renderChips(){
+    const wrap = $('#wrChips');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    W.seq.forEach((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wr-chip' + (isDone(it.ch) ? ' done' : '');
+      b.dataset.ch = it.ch;
+      b.dataset.idx = String(i);
+      b.setAttribute('lang', cfg.lang);
+      b.setAttribute('aria-label', it.ch + ' 글자 선택');
+      b.setAttribute('aria-pressed', i === W.idx ? 'true' : 'false');
+      b.textContent = it.ch;
+      wrap.appendChild(b);
+    });
+    refreshPickCap();
+  }
+  function refreshPickCap(){
+    const doneN = W.seq.filter(it => isDone(it.ch)).length;
+    const cap = $('#wrPickCap');
+    if (cap) cap.textContent = '완료 ' + doneN + ' / ' + W.seq.length + '자';
+    const chip = findChip(curChar());
+    if (chip) chip.classList.toggle('done', isDone(curChar()));
+  }
+  function markActiveChip(){
+    const wrap = $('#wrChips');
+    if (!wrap) return;
+    for (let i = 0; i < wrap.children.length; i++) {
+      const on = i === W.idx;
+      wrap.children[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    const act = wrap.children[W.idx];
+    if (act && act.getBoundingClientRect) {
+      const wr = wrap.getBoundingClientRect(), ar = act.getBoundingClientRect();
+      if (ar.top < wr.top || ar.bottom > wr.bottom) {
+        wrap.scrollTop += (ar.top - wr.top) - (wr.height - ar.height) / 2;
+      }
+    }
+  }
+  function setSeq(seqId, ch, opts){
+    ensureGroups();
+    opts = opts || {};
+    let g = W.groupsById[seqId] || W.groups[0];
+    if (ch && !g.items.some(it => it.ch === ch)) {
+      const alt = W.groups.find(x => x.id !== '__custom' && x.items.some(it => it.ch === ch));
+      if (alt) g = alt;
+    }
+    W.seqId = g.id; W.group = g; W.seq = g.items;
+    let idx = ch ? g.items.findIndex(it => it.ch === ch) : 0;
+    if (idx < 0) idx = 0;
+    W.idx = idx;
+    renderGroups();
+    renderChips();
+    loadChar(opts);
+  }
+  function useCustomChar(ch, word){
+    ensureGroups();
+    let cg = W.groupsById['__custom'];
+    if (!cg) {
+      cg = { id: '__custom', label: '직접 입력', items: [] };
+      W.groups.push(cg); W.groupsById['__custom'] = cg;
+    }
+    cg.items = [{ ch: ch, custom: true, word: word ? word.hz : undefined, py: word ? word.py : undefined, ko: word ? word.ko : undefined }];
+    setSeq('__custom', ch);
+  }
+  function goChar(ch){
+    if (!ch) return;
+    ensureGroups();
+    const i = W.seq.findIndex(it => it.ch === ch);
+    if (i >= 0) { W.idx = i; loadChar(); return; }
+    for (let gi = 0; gi < W.groups.length; gi++) {
+      const g = W.groups[gi];
+      if (g.id === '__custom') continue;
+      const j = g.items.findIndex(it => it.ch === ch);
+      if (j >= 0) { setSeq(g.id, ch); return; }
+    }
+    useCustomChar(ch);
+  }
+  function step(delta){
+    if (W.seq.length < 2) return;
+    W.idx = (W.idx + delta + W.seq.length) % W.seq.length;
+    loadChar();
+  }
+
+  /* ---------- header / chips / word chips ---------- */
+  function renderWordChips(){
+    const box = $('#wrWordChips');
+    if (!box) return;
+    if (!W.ctx || !W.ctx.hz) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    const chars = String(W.ctx.hz).split('').filter(c => /[\u4e00-\u9fff]/.test(c));
+    const lab = (W.group && W.group.id === 'phrases') ? '문장 글자' : '단어 글자';
+    let h = '<span class="wr-wlab">' + lab + '</span>';
+    chars.forEach(c => {
+      h += '<button type="button" class="wr-wchip" lang="' + cfg.lang + '" data-wch="' + esc(c) + '" aria-pressed="' + (c === curChar() ? 'true' : 'false') + '">' + esc(c) + '</button>';
+    });
+    h += '<span class="wr-wordinfo">' + esc(W.ctx.hz) + (W.ctx.py ? ' · ' + esc(W.ctx.py) : '') + (W.ctx.ko ? ' · ' + esc(W.ctx.ko) : '') + '</span>';
+    box.innerHTML = h;
+  }
+  function paintWordChips(){
+    const box = $('#wrWordChips');
+    if (!box || box.hidden) return;
+    Array.from(box.querySelectorAll('.wr-wchip')).forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.wch === curChar() ? 'true' : 'false');
+    });
+  }
+  function updateDoneUI(){
+    const btn = $('#wrDoneBtn');
+    if (!btn) return;
+    const d = isDone(curChar());
+    btn.setAttribute('aria-pressed', d ? 'true' : 'false');
+    btn.textContent = d ? '✓ 연습 완료됨' : '연습 완료 ✓';
+  }
+  function toggleDone(){
+    const ch = curChar();
+    if (!ch) return;
+    setDone(ch, !isDone(ch));
+    updateDoneUI();
+    refreshPickCap();
+  }
+
+  /* ---------- free-draw canvas ---------- */
+  function fitCanvas(){
+    const pad = $('#wrPad');
+    if (!pad) return;
+    const rect = pad.getBoundingClientRect();
+    const cssSize = Math.round(rect.width || 0);
+    if (cssSize < 40) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const px = Math.round(cssSize * dpr);
+    const cv = $('#wrCv'), gv = $('#wrGridCv');
+    if (cv.width !== px || cv.height !== px) { cv.width = px; cv.height = px; }
+    if (gv.width !== px || gv.height !== px) { gv.width = px; gv.height = px; }
+    W.dpr = dpr; W.size = cssSize;
+    const guide = $('#wrGuide');
+    if (guide) {
+      guide.style.fontSize = Math.round(cssSize * 0.72) + 'px';
+      guide.style.opacity = String(GUIDE_ALPHA[W.guide]);
+    }
+    drawGrid();
+    renderStrokes();
+  }
+  function drawGrid(){
+    const gv = $('#wrGridCv');
+    if (!gv) return;
+    const c = gv.getContext('2d');
+    const S = gv.width;
+    if (!S) return;
+    c.clearRect(0, 0, S, S);
+    if (W.grid === 'none') return;
+    const k = S / 360;
+    const inset = Math.max(1.5, 2 * k);
+    c.lineWidth = Math.max(1.2, 1.5 * k);
+    c.strokeStyle = '#d9dde4';
+    c.strokeRect(inset, inset, S - inset * 2, S - inset * 2);
+    c.lineWidth = Math.max(1, 1.2 * k);
+    c.strokeStyle = '#d4d8e0';
+    c.setLineDash([Math.max(4, 7 * k), Math.max(4, 6 * k)]);
+    c.beginPath();
+    c.moveTo(S / 2, inset); c.lineTo(S / 2, S - inset);
+    c.moveTo(inset, S / 2); c.lineTo(S - inset, S / 2);
+    if (W.grid === 'mi') {
+      c.moveTo(inset, inset); c.lineTo(S - inset, S - inset);
+      c.moveTo(S - inset, inset); c.lineTo(inset, S - inset);
+    }
+    c.stroke();
+    c.setLineDash([]);
+  }
+  function drawStroke(c, s){
+    const pts = s.pts;
+    if (!pts || !pts.length) return;
+    const Wpx = c.canvas.width, Hpx = c.canvas.height;
+    const base = Wpx * s.widthScale;
+    c.strokeStyle = s.color; c.fillStyle = s.color;
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    const P = [];
+    for (let i = 0; i < pts.length; i++) P.push({ x: pts[i].x * Wpx, y: pts[i].y * Hpx, w: pts[i].w });
+    if (P.length === 1) {
+      c.beginPath();
+      c.arc(P[0].x, P[0].y, Math.max(0.8, base * P[0].w / 2), 0, Math.PI * 2);
+      c.fill();
+      return;
+    }
+    for (let i = 0; i < P.length - 1; i++) {
+      const a = P[i], b = P[i + 1];
+      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      c.beginPath();
+      if (i === 0) c.moveTo(a.x, a.y);
+      else {
+        const pm = { x: (P[i - 1].x + a.x) / 2, y: (P[i - 1].y + a.y) / 2 };
+        c.moveTo(pm.x, pm.y);
+      }
+      c.quadraticCurveTo(a.x, a.y, mid.x, mid.y);
+      c.lineWidth = Math.max(1, base * ((a.w + b.w) / 2));
+      c.stroke();
+    }
+    const last = P[P.length - 1], prev = P[P.length - 2];
+    const pm = { x: (prev.x + last.x) / 2, y: (prev.y + last.y) / 2 };
+    c.beginPath();
+    c.moveTo(pm.x, pm.y);
+    c.lineTo(last.x, last.y);
+    c.lineWidth = Math.max(1, base * last.w);
+    c.stroke();
+  }
+  function renderStrokes(){
+    const cv = $('#wrCv');
+    if (!cv) return;
+    const c = cv.getContext('2d');
+    c.clearRect(0, 0, cv.width, cv.height);
+    for (let i = 0; i < W.strokes.length; i++) drawStroke(c, W.strokes[i]);
+    if (W.cur) drawStroke(c, W.cur);
+  }
+  function updateUndo(){
+    const none = W.strokes.length === 0;
+    const u = $('#wrUndo'), cl = $('#wrClear');
+    if (u) u.disabled = none;
+    if (cl) cl.disabled = none;
+  }
+  function evPoints(e){
+    if (e.getCoalescedEvents) {
+      try { const list = e.getCoalescedEvents(); if (list && list.length) return list; } catch (err) {}
+    }
+    return [e];
+  }
+  function addPoints(e){
+    const cv = $('#wrCv');
+    const rect = cv.getBoundingClientRect();
+    if (!rect.width) return;
+    const now = performance.now();
+    const evs = evPoints(e);
+    for (let i = 0; i < evs.length; i++) {
+      const ev = evs[i];
+      const x = clamp01((ev.clientX - rect.left) / rect.width);
+      const y = clamp01((ev.clientY - rect.top) / rect.height);
+      const px = x * W.size, py = y * W.size;
+      let w = 1;
+      if (W.cur.pen && typeof ev.pressure === 'number' && ev.pressure > 0) {
+        w = 0.55 + ev.pressure * 0.75;
+      } else {
+        const dt = Math.max(1, now - W.cur.lastT);
+        const dist = Math.hypot(px - W.cur.lastX, py - W.cur.lastY);
+        const v = dist / dt;
+        w = clamp(1.12 - v * 0.16, 0.7, 1.12);
+      }
+      if (W.cur.pts.length) {
+        const prevW = W.cur.pts[W.cur.pts.length - 1].w;
+        w = prevW * 0.6 + w * 0.4;
+      }
+      W.cur.pts.push({ x: x, y: y, w: w });
+      W.cur.lastT = now; W.cur.lastX = px; W.cur.lastY = py;
+    }
+    renderStrokes();
+  }
+  function onDown(e){
+    if (W.mode !== 'draw') return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (W.cur) return;
+    e.preventDefault();
+    try { $('#wrCv').setPointerCapture(e.pointerId); } catch (err) {}
+    W.cur = {
+      pointerId: e.pointerId, color: COLORS[W.color], widthScale: WIDTHS[W.width],
+      pts: [], lastT: performance.now(), lastX: 0, lastY: 0, pen: e.pointerType === 'pen'
+    };
+    addPoints(e);
+  }
+  function onMove(e){
+    if (!W.cur || e.pointerId !== W.cur.pointerId) return;
+    e.preventDefault();
+    addPoints(e);
+  }
+  function onUp(e){
+    if (!W.cur || (e.pointerId !== undefined && e.pointerId !== W.cur.pointerId)) return;
+    try { $('#wrCv').releasePointerCapture(e.pointerId); } catch (err) {}
+    if (W.cur.pts.length) W.strokes.push(W.cur);
+    W.cur = null;
+    renderStrokes();
+    updateUndo();
+  }
+  function undoStroke(){
+    if (!W.strokes.length) return;
+    W.strokes.pop();
+    renderStrokes();
+    updateUndo();
+  }
+  function clearPad(){
+    W.strokes = [];
+    W.cur = null;
+    renderStrokes();
+    updateUndo();
+  }
+
+  /* ---------- HanziWriter: stroke animation + quiz ---------- */
+  function killWriter(){
+    W.animRun++;
+    if (W.writer) { try { W.writer.cancelQuiz(); } catch (e) {} }
+    W.writer = null;
+    const t = $('#wrHwTarget');
+    if (t) t.innerHTML = '';
+    W.quiz = { total: 0, correct: 0, mistakes: 0, done: false, active: false, next: 0 };
+  }
+  function hwMsg(text){
+    const m = $('#wrHwMsg');
+    if (!m) return;
+    if (text) { m.hidden = false; m.textContent = text; } else { m.hidden = true; m.textContent = ''; }
+  }
+  let availPromise = null;
+  function loadAvailable(){
+    if (!cfg.availablePath) return Promise.resolve(null);
+    if (!availPromise) {
+      availPromise = fetch(cfg.availablePath)
+        .then(r => (r && r.ok) ? r.json() : null)
+        .catch(() => null);
+    }
+    return availPromise;
+  }
+  function fetchData(ch){
+    if (Object.prototype.hasOwnProperty.call(dataCache, ch)) return Promise.resolve(dataCache[ch]);
+    return loadAvailable().then(avail => {
+      if (Array.isArray(avail) && avail.indexOf(ch) < 0) { dataCache[ch] = null; return null; }
+      return fetch(cfg.strokePath(ch))
+        .then(r => (r && r.ok) ? r.json() : null)
+        .catch(() => null)
+        .then(d => { dataCache[ch] = d; return d; });
+    });
+  }
+  function setupHw(mode){
+    const ch = curChar();
+    if (!ch) return;
+    const token = ++W.token;
+    killWriter();
+    W.data = null;
+    hwMsg(mode === 'stroke' ? '획순 데이터를 불러오는 중…' : '획순 테스트를 준비하는 중…');
+    if (typeof window.HanziWriter === 'undefined') {
+      hwMsg('획순 라이브러리를 불러오지 못했어요. 자유 연습에서 직접 써 보세요.');
+      return;
+    }
+    fetchData(ch).then(data => {
+      if (token !== W.token || W.mode !== mode) return;
+      if (!data || !data.strokes || !data.strokes.length) {
+        hwMsg('‘' + ch + '’ 글자의 획순 데이터가 없어요. 자유 연습에서 직접 따라 써 보세요.');
+        return;
+      }
+      W.data = data;
+      hwMsg('');
+      const target = $('#wrHwTarget');
+      const box = $('#wrHw');
+      const avail = box && box.clientWidth ? box.clientWidth : 340;
+      const size = Math.max(240, Math.min(360, Math.floor(avail - 4)));
+      W.hwSize = size;
+      let writer;
+      try {
+        writer = window.HanziWriter.create(target, ch, {
+          width: size, height: size,
+          padding: Math.round(size * 0.05),
+          showOutline: true,
+          showCharacter: mode === 'stroke',
+          strokeColor: '#16181D',
+          outlineColor: '#D2D6DD',
+          radicalColor: '#1D3F8F',
+          drawingColor: '#1B7A3D',
+          drawingWidth: Math.max(6, Math.round(size / 46)),
+          highlightColor: '#D98E04',
+          highlightCompleteColor: '#1B7A3D',
+          strokeAnimationSpeed: W.speed,
+          delayBetweenStrokes: Math.max(50, Math.round(220 / W.speed)),
+          charDataLoader: function(char, onLoad, onError){ onLoad(data); }
+        });
+      } catch (err) {
+        hwMsg('획순 화면을 만들지 못했어요. 자유 연습을 이용해 주세요.');
+        return;
+      }
+      W.writer = writer;
+      if (mode === 'stroke') startStrokeView();
+      else startQuiz();
+    });
+  }
+  function setHwStat(html){
+    const el = $('#wrHwStat');
+    if (el) el.innerHTML = html;
+  }
+  function startStrokeView(){
+    const n = (W.data && W.data.strokes) ? W.data.strokes.length : 0;
+    setHwStat('총 <b>' + n + '</b>획 · 속도 <b>' + W.speed + 'x</b>');
+    playStrokeAnim();
+  }
+  function playStrokeAnim(){
+    if (!W.writer || W.mode !== 'stroke' || !W.data) return;
+    const n = W.data.strokes.length;
+    const run = ++W.animRun;
+    setHwStat('재생 중… 총 <b>' + n + '</b>획 · 속도 <b>' + W.speed + 'x</b>');
+    try {
+      W.writer.animateCharacter({
+        strokeAnimationSpeed: W.speed,
+        delayBetweenStrokes: Math.max(50, Math.round(220 / W.speed)),
+        onComplete: function(){
+          if (W.mode === 'stroke' && W.animRun === run) setHwStat('재생 완료 ✓ 총 <b>' + n + '</b>획 · 속도 <b>' + W.speed + 'x</b> — ▶ 다시 보기');
+        }
+      });
+    } catch (e) {}
+  }
+  function updateQuizStat(msg){
+    const el = $('#wrQuizStat');
+    if (!el) return;
+    const q = W.quiz;
+    const attempts = q.correct + q.mistakes;
+    const acc = attempts ? Math.round(q.correct / attempts * 100) : null;
+    el.innerHTML =
+      '<span>획 <b>' + q.correct + '</b> / ' + q.total + '</span>' +
+      '<span>틀린 횟수 <b>' + q.mistakes + '</b></span>' +
+      '<span>정확도 <b>' + (acc === null ? '—' : acc + '%') + '</b></span>' +
+      (msg ? '<span class="wr-msg">' + esc(msg) + '</span>' : '');
+  }
+  function beginQuiz(){
+    if (!W.writer || !W.data) return;
+    W.quiz = { total: W.data.strokes.length, correct: 0, mistakes: 0, done: false, active: true, next: 0 };
+    updateQuizStat('첫 획부터 순서대로 그어 보세요. 틀리면 힌트가 나와요.');
+    W.writer.quiz({
+      showHintAfterMisses: 1,
+      highlightOnComplete: true,
+      highlightCompleteColor: '#1B7A3D',
+      leniency: 1.2,
+      onCorrectStroke: function(strokeData){
+        const remaining = (strokeData && typeof strokeData.strokesRemaining === 'number') ? strokeData.strokesRemaining : 0;
+        W.quiz.correct = W.quiz.total - remaining;
+        W.quiz.next = W.quiz.total - remaining;
+        updateQuizStat();
+      },
+      onMistake: function(){
+        W.quiz.mistakes += 1;
+        updateQuizStat('틀렸어요 — 힌트를 보고 다시 그어 보세요.');
+      },
+      onComplete: function(summary){
+        W.quiz.done = true; W.quiz.active = false;
+        W.quiz.correct = W.quiz.total;
+        if (summary && typeof summary.totalMistakes === 'number') W.quiz.mistakes = summary.totalMistakes;
+        updateQuizStat('🎉 획순 완성! 틀린 횟수 ' + W.quiz.mistakes + '회');
+        setDone(curChar(), true);
+        updateDoneUI();
+        refreshPickCap();
+      }
+    });
+  }
+  function startQuiz(){ beginQuiz(); }
+  function quizHint(){
+    if (!W.writer || !W.quiz.active) return;
+    const n = W.quiz.next;
+    try { W.writer.highlightStroke(n); } catch (e) {}
+    updateQuizStat('힌트: ' + (n + 1) + '번째 획을 강조했어요.');
+  }
+  function restartQuiz(){
+    if (W.mode !== 'quiz') return;
+    if (!W.writer) { setupHw('quiz'); return; }
+    try { W.writer.cancelQuiz(); } catch (e) {}
+    beginQuiz();
+  }
+
+  /* ---------- mode / char loading / open-close ---------- */
+  function syncModeUI(){
+    Array.from(document.querySelectorAll('#wrModes button')).forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.wmode === W.mode ? 'true' : 'false');
+    });
+    const pad = $('#wrPad'), hw = $('#wrHw');
+    if (pad) pad.hidden = W.mode !== 'draw';
+    if (hw) hw.hidden = W.mode === 'draw';
+    const dc = $('#wrDrawCtrls'), sc = $('#wrStrokeCtrls'), qc = $('#wrQuizCtrls');
+    if (dc) dc.hidden = W.mode !== 'draw';
+    if (sc) sc.hidden = W.mode !== 'stroke';
+    if (qc) qc.hidden = W.mode !== 'quiz';
+  }
+  function setMode(mode){
+    if (mode !== 'draw' && mode !== 'stroke' && mode !== 'quiz') mode = 'draw';
+    W.mode = mode;
+    syncModeUI();
+    if (mode === 'draw') {
+      W.token++;
+      killWriter();
+      hwMsg('');
+      requestAnimationFrame(fitCanvas);
+    } else {
+      setupHw(mode);
+    }
+  }
+  function loadChar(opts){
+    opts = opts || {};
+    const it = curItem();
+    if (!it) return;
+    const ch = it.ch;
+    W.token++;
+    killWriter();
+    W.data = null;
+    W.strokes = []; W.cur = null;
+    W.ctx = null;
+    if (opts.word) W.ctx = opts.word;
+    else if (it.word) W.ctx = { hz: it.word, py: it.py, ko: it.ko };
+
+    const info = cfg.describe(it, W.group);
+    const cat = $('#wrCat'); if (cat) cat.textContent = info.cat || '';
+    const title = $('#wrTitle');
+    if (title) { title.textContent = ch; title.setAttribute('lang', cfg.lang); }
+    const sub = $('#wrSub'); if (sub) sub.textContent = info.sub || '';
+    const tip = $('#wrTip');
+    if (tip) { tip.textContent = info.tip || ''; tip.hidden = !info.tip; }
+    const guide = $('#wrGuide');
+    if (guide) { guide.textContent = ch; guide.setAttribute('lang', cfg.lang); }
+    const pos = $('#wrPos');
+    if (pos) pos.textContent = (W.idx + 1) + ' / ' + W.seq.length;
+    const prev = $('#wrPrev'), next = $('#wrNext');
+    if (prev) prev.disabled = W.seq.length < 2;
+    if (next) next.disabled = W.seq.length < 2;
+
+    renderWordChips();
+    markActiveChip();
+    updateDoneUI();
+    updateUndo();
+
+    syncModeUI();
+    fitCanvas();
+    if (W.mode !== 'draw') setupHw(W.mode);
+  }
+  function open(opts){
+    opts = opts || {};
+    ensureGroups();
+    $('#wrWrap').hidden = false;
+    W.open = true;
+    document.body.classList.add('wr-lock');
+
+    let seqId = opts.seqId || W.seqId || cfg.defaultSeq;
+    let g = W.groupsById[seqId] || W.groups[0];
+    let ch = opts.ch || null;
+    if (!ch) ch = null;
+    if (ch && !g.items.some(it => it.ch === ch)) {
+      const alt = W.groups.find(x => x.id !== '__custom' && x.items.some(it => it.ch === ch));
+      if (alt) g = alt; else g = null;
+    }
+    if (!g && ch) {
+      useCustomChar(ch, opts.word || null);
+      g = W.groupsById['__custom'];
+      seqId = '__custom';
+    }
+    if (!g) { g = W.groups[0]; }
+    if (opts.mode) W.mode = opts.mode;
+    setSeq(seqId, ch, { word: opts.word || null });
+    requestAnimationFrame(function(){ if (W.open && W.mode === 'draw') fitCanvas(); });
+    try { $('#wrClose').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function close(){
+    W.open = false;
+    const wrap = $('#wrWrap');
+    if (wrap) wrap.hidden = true;
+    document.body.classList.remove('wr-lock');
+    W.token++;
+    killWriter();
+    hwMsg('');
+    W.strokes = []; W.cur = null;
+  }
+
+  /* ---------- controls binding ---------- */
+  function syncPrefsUI(){
+    Array.from(document.querySelectorAll('#wrGridSel button')).forEach(b => b.setAttribute('aria-pressed', b.dataset.grid === W.grid ? 'true' : 'false'));
+    Array.from(document.querySelectorAll('#wrGuideSel button')).forEach(b => b.setAttribute('aria-pressed', b.dataset.guide === W.guide ? 'true' : 'false'));
+    Array.from(document.querySelectorAll('#wrColorSel button')).forEach(b => b.setAttribute('aria-pressed', b.dataset.color === W.color ? 'true' : 'false'));
+    Array.from(document.querySelectorAll('#wrWidthSel button')).forEach(b => b.setAttribute('aria-pressed', b.dataset.width === W.width ? 'true' : 'false'));
+    Array.from(document.querySelectorAll('#wrSpeedSel button')).forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.speed) === W.speed ? 'true' : 'false'));
+  }
+  function bindPill(id, dataKey, onPick){
+    const box = $('#' + id);
+    if (!box) return;
+    box.addEventListener('click', function(e){
+      const b = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (!b || b.disabled) return;
+      const v = b.dataset[dataKey];
+      if (!v) return;
+      onPick(v);
+      syncPrefsUI();
+      savePrefs();
+    });
+  }
+  function init(){
+    loadPrefs();
+    ensureGroups();
+
+    const closeBtn = $('#wrClose'); if (closeBtn) closeBtn.addEventListener('click', close);
+    const back = $('#wrBackdrop'); if (back) back.addEventListener('click', close);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && W.open) close(); });
+
+    const modes = $('#wrModes');
+    if (modes) modes.addEventListener('click', function(e){
+      const b = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (b && b.dataset.wmode) setMode(b.dataset.wmode);
+    });
+    const prev = $('#wrPrev'); if (prev) prev.addEventListener('click', () => step(-1));
+    const next = $('#wrNext'); if (next) next.addEventListener('click', () => step(1));
+
+    bindPill('wrGridSel', 'grid', v => { W.grid = v; drawGrid(); });
+    bindPill('wrGuideSel', 'guide', v => {
+      W.guide = v;
+      const guide = $('#wrGuide');
+      if (guide) guide.style.opacity = String(GUIDE_ALPHA[W.guide]);
+    });
+    bindPill('wrColorSel', 'color', v => { W.color = v; });
+    bindPill('wrWidthSel', 'width', v => { W.width = v; });
+    bindPill('wrSpeedSel', 'speed', v => {
+      W.speed = Number(v) || 1;
+      if (W.mode === 'stroke') playStrokeAnim();
+    });
+
+    const undo = $('#wrUndo'); if (undo) undo.addEventListener('click', undoStroke);
+    const clr = $('#wrClear'); if (clr) clr.addEventListener('click', clearPad);
+    const done = $('#wrDoneBtn'); if (done) done.addEventListener('click', toggleDone);
+
+    const play = $('#wrPlay'); if (play) play.addEventListener('click', playStrokeAnim);
+    const qb = $('#wrQuizBtn'); if (qb) qb.addEventListener('click', () => setMode('quiz'));
+    const qh = $('#wrQuizHint'); if (qh) qh.addEventListener('click', quizHint);
+    const qr = $('#wrQuizRestart'); if (qr) qr.addEventListener('click', restartQuiz);
+    const qback = $('#wrQuizBack'); if (qback) qback.addEventListener('click', () => setMode('stroke'));
+
+    const groups = $('#wrGroups');
+    if (groups) groups.addEventListener('click', function(e){
+      const b = e.target && e.target.closest ? e.target.closest('.wr-gchip') : null;
+      if (!b) return;
+      const g = W.groupsById[b.dataset.wgroup];
+      if (!g) return;
+      let ch = curChar();
+      if (!g.items.some(it => it.ch === ch)) ch = null;
+      setSeq(g.id, ch);
+    });
+    const chips = $('#wrChips');
+    if (chips) chips.addEventListener('click', function(e){
+      const b = e.target && e.target.closest ? e.target.closest('.wr-chip') : null;
+      if (!b) return;
+      const i = Number(b.dataset.idx);
+      if (!isFinite(i) || i < 0 || i >= W.seq.length) return;
+      W.idx = i;
+      loadChar();
+    });
+    const wchips = $('#wrWordChips');
+    if (wchips) wchips.addEventListener('click', function(e){
+      const b = e.target && e.target.closest ? e.target.closest('.wr-wchip') : null;
+      if (b && b.dataset.wch) goChar(b.dataset.wch);
+    });
+
+    const typeGo = function(){
+      const inp = $('#wrType');
+      if (!inp) return;
+      const v = String(inp.value || '').trim();
+      if (!v) return;
+      const ch = Array.from(v)[0];
+      inp.value = '';
+      goChar(ch);
+    };
+    const tgo = $('#wrTypeGo'); if (tgo) tgo.addEventListener('click', typeGo);
+    const tin = $('#wrType'); if (tin) tin.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); typeGo(); } });
+
+    const cv = $('#wrCv');
+    if (cv) {
+      cv.addEventListener('pointerdown', onDown);
+      cv.addEventListener('pointermove', onMove);
+      cv.addEventListener('pointerup', onUp);
+      cv.addEventListener('pointercancel', onUp);
+      cv.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    }
+    let rt = null;
+    window.addEventListener('resize', function(){
+      clearTimeout(rt);
+      rt = setTimeout(function(){ if (W.open && W.mode === 'draw') fitCanvas(); }, 120);
+    });
+
+    syncPrefsUI();
+    syncModeUI();
+    updateUndo();
+  }
+
+  return {
+    init: init,
+    open: open,
+    close: close,
+    isOpen: function(){ return W.open; },
+    state: function(){ return W; }
+  };
+}
+
+/* ---------- writing practice (가나·한자 쓰기 연습장) ---------- */
+const WRITING = createWritingPractice({
+  app: 'jp',
+  lang: 'ja',
+  defaultSeq: 'hira',
+  strokePath: function(ch){ return 'strokes/' + encodeURIComponent(ch) + '.json'; },
+  availablePath: 'strokes/available.json',
+  doneKey: function(ch){ return 'jlpt.write.done.' + ch; },
+  buildGroups: function(){
+    const hira = [], kata = [], daku = [], kanji = [];
+    DATA.hiraRows.forEach(r => r.forEach(ch => { if (ch) hira.push(ch); }));
+    DATA.kataRows.forEach(r => r.forEach(ch => { if (ch) kata.push(ch); }));
+    DATA.dakuon.forEach(g => g.cells.forEach(c => daku.push({ ch: c[0], r: c[1], base: g.base, label: g.label })));
+    DATA.kanji.forEach(g => g.list.forEach(k => kanji.push({ ch: k.k, group: g.name, kr: k.kr, on: k.on, kun: k.kun, words: k.words })));
+    return [
+      { id: 'hira', label: '히라가나', items: hira.map(ch => ({ ch: ch, romaji: DATA.hira[ch][0], tip: DATA.hira[ch][1], ex: DATA.hira[ch][2], exKr: DATA.hira[ch][3] })) },
+      { id: 'kata', label: '가타카나', items: kata.map(ch => ({ ch: ch, romaji: DATA.kata[ch][0], tip: DATA.kata[ch][1], ex: DATA.kata[ch][2], exKr: DATA.kata[ch][3] })) },
+      { id: 'daku', label: '탁음·반탁음', items: daku.map(x => ({ ch: x.ch, romaji: x.r, tip: x.label + ' — ' + x.base })) },
+      { id: 'kanji', label: '한자', items: kanji }
+    ];
+  },
+  describe: function(item, group){
+    if (group.id === 'kanji') {
+      const rd = '음독 ' + item.on + (item.kun && item.kun !== '—' ? ' · 훈독 ' + item.kun : '');
+      const wd = (item.words || []).map(w => w[0] + '(' + w[2] + ')').join(', ');
+      return { cat: '한자 · ' + item.group, sub: item.kr + ' · ' + rd, tip: wd ? '단어: ' + wd : '' };
+    }
+    if (group.id === 'daku') {
+      return { cat: '가나 · 탁음·반탁음', sub: item.romaji, tip: item.tip || '' };
+    }
+    if (group.id === 'hira' || group.id === 'kata') {
+      const nm = group.id === 'hira' ? '히라가나' : '가타카나';
+      return { cat: '가나 · ' + nm, sub: item.romaji + ' · 예: ' + item.ex + ' (' + item.exKr + ')', tip: item.tip || '' };
+    }
+    return { cat: '직접 입력', sub: '', tip: '번들에 획순 데이터가 없는 글자는 자유 연습으로 그려 보세요.' };
+  }
+});
+WRITING.init();
+
+/* writing-practice entry points (kana sheet · kana/kanji panes · kanji cards) */
+(function(){
+  const sw = $('#sheetWrite');
+  if (sw) sw.addEventListener('click', function(){
+    const ch = sw.dataset.ch || $('#sheetKana').textContent;
+    const sc = sw.dataset.script === 'kata' ? 'kata' : 'hira';
+    closeSheet();
+    WRITING.open({ seqId: sc, ch: ch });
+  });
+  const kh = $('#kanaWriteHira');
+  if (kh) kh.addEventListener('click', function(){ WRITING.open({ seqId: 'hira', ch: 'あ' }); });
+  const kk = $('#kanaWriteKata');
+  if (kk) kk.addEventListener('click', function(){ WRITING.open({ seqId: 'kata', ch: 'ア' }); });
+  const ka = $('#kanjiWriteAll');
+  if (ka) ka.addEventListener('click', function(){
+    const g = DATA.kanji[kanjiGroup] || DATA.kanji[0];
+    WRITING.open({ seqId: 'kanji', ch: g && g.list.length ? g.list[0].k : '' });
+  });
+  const kl = $('#kanjiList');
+  if (kl) kl.addEventListener('click', function(e){
+    const b = e.target && e.target.closest ? e.target.closest('.kwrite') : null;
+    if (!b) return;
+    WRITING.open({ seqId: 'kanji', ch: b.dataset.kwrite });
+  });
+})();
+
 /* ---------- boot ---------- */
 paintDday();
 renderRoadmap();
@@ -2281,5 +3327,6 @@ showTab(TAB_IDS.indexOf(savedTab) >= 0 ? savedTab : 'roadmap', false);
 </script>
 
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});});}</script>
+<script src="../shared/study-enhancer.js"></script>
 </body>
 </html>

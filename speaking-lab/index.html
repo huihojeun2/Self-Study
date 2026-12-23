@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>🗣️ 말하기·소통 연습실 — 5개 언어</title>
+<meta name="description" content="일본어·중국어·스페인어·영어·튀르키예어 실전 롤플레이 대화 시뮬레이터, 교과서 vs 원어민 말투·맞장구 비교, 쉐도잉 & 마이크 발음 체크 연습실">
+<meta name="theme-color" content="#14181F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="말하기 연습실">
+<style>
+:root{
+  color-scheme: light dark;
+  --ground:#F2F4F7; --card:#FFFFFF; --fill:#F3F4F6; --fill2:#ECEFF3;
+  --text:#111214; --quiet:#5F6670; --faint:#8D949E; --line:rgba(17,18,20,.09);
+  --key:#111214; --on-key:#FFFFFF;
+  --ok:#1B7A3D; --ok-bg:rgba(27,122,61,.12);
+  --mid:#8A5A00; --mid-bg:rgba(138,90,0,.12);
+  --bad:#B3261E; --bad-bg:rgba(179,38,30,.10);
+  --a1:#8E2A4B; --a2:#E36A8C;
+  --shadow:0 1px 2px rgba(17,18,20,.05), 0 8px 24px rgba(17,18,20,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0F1013; --card:#1A1C21; --fill:rgba(255,255,255,.07); --fill2:rgba(255,255,255,.04);
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490; --line:rgba(255,255,255,.09);
+    --key:#F4F5F7; --on-key:#111214;
+    --ok:#7FD99A; --ok-bg:rgba(127,217,154,.16);
+    --mid:#F3C56B; --mid-bg:rgba(243,197,107,.16);
+    --bad:#F08A82; --bad-bg:rgba(240,138,130,.16);
+    --shadow:0 1px 2px rgba(0,0,0,.25), 0 10px 28px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  font-variant-numeric:tabular-nums;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+}
+:focus-visible{outline:2px solid var(--key); outline-offset:2px; border-radius:10px}
+a{color:inherit; text-decoration:none}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+.skip{position:absolute; left:-9999px; top:0; background:var(--key); color:var(--on-key); padding:8px 12px; border-radius:0 0 10px 0; z-index:100}
+.skip:focus{left:0}
+
+.top, .tabs, main, .foot{max-width:920px; margin:0 auto; padding-left:16px; padding-right:16px}
+.top{padding-top:calc(16px + env(safe-area-inset-top)); padding-bottom:4px}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.back{
+  display:inline-flex; align-items:center; gap:4px; padding:8px 12px; border-radius:999px;
+  background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
+  font-size:12.5px; font-weight:800; color:var(--text);
+}
+.back:active{transform:translateY(1px)}
+.langchips{display:flex; gap:6px; flex-wrap:wrap}
+.langchip{
+  display:inline-flex; align-items:center; gap:5px; padding:7px 11px; min-height:36px;
+  border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--quiet);
+  font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; box-shadow:var(--shadow);
+  --a1:#555; --a2:#888;
+}
+.langchip .flag{font-size:15px; line-height:1}
+.langchip[aria-pressed="true"]{
+  background:linear-gradient(135deg, var(--a1), var(--a2)); color:#fff; border-color:transparent;
+  box-shadow:0 4px 14px rgba(0,0,0,.16);
+}
+.langchip:active{transform:translateY(1px)}
+.brand{display:flex; align-items:center; gap:12px}
+.brandmark{
+  width:50px; height:50px; flex:none; display:grid; place-items:center;
+  border-radius:15px; font-size:25px; line-height:1; color:#fff;
+  background:linear-gradient(135deg, var(--a1), var(--a2));
+  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset, var(--shadow);
+  transition:background .25s ease;
+}
+.eyebrow{margin:0; font-size:12px; font-weight:700; color:var(--quiet); letter-spacing:.02em}
+h1{margin:0; font-size:24px; font-weight:800; letter-spacing:-.03em; line-height:1.2}
+.lead{margin:12px 2px 0; font-size:13.5px; color:var(--quiet); line-height:1.55}
+
+.tabs{
+  display:flex; gap:8px; flex-wrap:wrap; padding-top:10px; padding-bottom:12px;
+}
+.tab{
+  flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  padding:11px 14px; min-height:46px; border-radius:14px; border:1px solid var(--line);
+  background:var(--card); color:var(--quiet); font:inherit; font-size:13.5px; font-weight:800;
+  cursor:pointer; box-shadow:var(--shadow); white-space:nowrap;
+}
+.tab[aria-selected="true"]{background:var(--key); color:var(--on-key); border-color:transparent}
+.tab:active{transform:translateY(1px)}
+
+.panel{padding-bottom:20px}
+.sec-head h2{margin:4px 0 6px; font-size:18px; font-weight:800; letter-spacing:-.02em}
+.sec-desc{margin:0 0 6px; font-size:13px; color:var(--quiet); line-height:1.6}
+.sec-meta{margin:8px 0 12px}
+.pill{display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:999px; background:var(--card); border:1px solid var(--line); font-size:12px; font-weight:700; color:var(--quiet); box-shadow:var(--shadow)}
+.pill.sm{padding:4px 9px; font-size:11.5px}
+
+.btn{
+  appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  border:1px solid var(--line); background:var(--card); color:var(--text);
+  border-radius:12px; padding:10px 14px; min-height:44px; font:inherit; font-size:13.5px; font-weight:800;
+  cursor:pointer;
+}
+.btn.key{background:var(--key); color:var(--on-key); border-color:transparent}
+.btn.ghost{background:transparent; box-shadow:none}
+.btn.sm{padding:7px 10px; min-height:36px; font-size:12.5px; border-radius:10px}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45; cursor:not-allowed}
+
+/* ---------- roleplay list ---------- */
+.rp-grid{display:grid; gap:12px}
+@media (min-width:720px){ .rp-grid{grid-template-columns:1fr 1fr} }
+.rp-card{
+  display:grid; grid-template-columns:46px 1fr auto; gap:12px; align-items:start;
+  width:100%; text-align:left; padding:14px; border-radius:18px;
+  background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
+  color:var(--text); font:inherit; cursor:pointer;
+  transition:transform .12s ease, border-color .12s ease;
+}
+.rp-card:hover{border-color:var(--a2)}
+.rp-card:active{transform:scale(.992)}
+.rp-card.done{border-color:var(--ok)}
+.rp-emoji{width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:24px; background:var(--fill); flex:none}
+.rp-info{min-width:0; display:flex; flex-direction:column; gap:2px}
+.rp-title{font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+.rp-place{font-size:11.5px; font-weight:700; color:var(--quiet)}
+.rp-desc{font-size:12.5px; color:var(--quiet); line-height:1.5; margin-top:2px}
+.rp-state{display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex:none}
+.rp-todo{font-size:11.5px; font-weight:800; color:var(--faint); white-space:nowrap}
+.rp-done{font-size:11px; font-weight:800; color:var(--ok); background:var(--ok-bg); padding:3px 8px; border-radius:999px; white-space:nowrap}
+
+/* ---------- roleplay play ---------- */
+.rp-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:4px 0 10px}
+.switch{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--quiet); cursor:pointer}
+.switch input{width:17px; height:17px; accent-color:var(--key)}
+.rp-head{margin-bottom:10px}
+.rp-head h2{margin:0 0 2px; font-size:19px; font-weight:800; letter-spacing:-.02em}
+.rp-progress{display:flex; align-items:center; gap:10px; margin-top:8px}
+.rp-progress .bar{flex:1; height:8px; border-radius:999px; background:var(--fill); overflow:hidden}
+.rp-progress .bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, var(--a1), var(--a2)); transition:width .25s ease}
+.rp-progress span{font-size:12px; font-weight:800; color:var(--quiet); white-space:nowrap}
+
+.chat{display:flex; flex-direction:column; gap:12px; margin:12px 0}
+.turn{display:flex; flex-direction:column; gap:8px}
+.bubble{
+  max-width:90%; padding:10px 12px; border-radius:16px; border:1px solid var(--line);
+  background:var(--fill); align-self:flex-start;
+}
+.bubble.partner{background:var(--card); box-shadow:var(--shadow); border-top-left-radius:6px}
+.bubble.me{
+  align-self:flex-end; background:linear-gradient(135deg, var(--a1), var(--a2)); color:#fff;
+  border:0; border-top-right-radius:6px; box-shadow:0 6px 18px rgba(0,0,0,.12);
+}
+.bubble .who{display:block; font-size:11px; font-weight:800; color:var(--quiet); margin-bottom:2px}
+.bubble.me .who{color:rgba(255,255,255,.82)}
+.bubble .say{margin:0; font-size:16px; font-weight:700; line-height:1.5; letter-spacing:0}
+.bubble .tr{margin:4px 0 0; font-size:12.5px; font-weight:500; color:var(--quiet); line-height:1.5}
+.bubble.me .tr{color:rgba(255,255,255,.88)}
+.bubble-row{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+.spk{
+  flex:none; display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  min-width:38px; min-height:34px; padding:4px 8px; border-radius:10px;
+  border:1px solid var(--line); background:var(--card); color:var(--text);
+  font:inherit; font-size:13px; font-weight:800; cursor:pointer;
+}
+.spk:active{transform:translateY(1px)}
+.bubble.me .spk{background:rgba(255,255,255,.2); color:#fff; border-color:transparent}
+
+.rp-opts{display:flex; flex-direction:column; gap:8px; margin:4px 0 0}
+.rp-opt{
+  display:flex; flex-direction:column; gap:2px; text-align:left; width:100%;
+  padding:12px 14px; border-radius:14px; border:1px solid var(--line);
+  background:var(--card); color:var(--text); font:inherit; cursor:pointer; box-shadow:var(--shadow);
+}
+.rp-opt:hover{border-color:var(--a2)}
+.rp-opt .opt-text{font-size:15.5px; font-weight:700; line-height:1.45}
+.rp-opt .opt-ko{font-size:12.5px; color:var(--quiet)}
+.rp-opt:disabled{cursor:default}
+.rp-opt.good{border-color:var(--ok); background:var(--ok-bg)}
+.rp-opt.mid{border-color:var(--mid); background:var(--mid-bg)}
+.rp-opt.bad{border-color:var(--bad); background:var(--bad-bg)}
+.rp-opt.picked{box-shadow:0 0 0 2px var(--key) inset}
+
+.feedback{
+  margin-top:12px; padding:14px; border-radius:16px; background:var(--card);
+  border:1.5px solid var(--line); box-shadow:var(--shadow);
+}
+.feedback.ok{border-color:var(--ok)}
+.feedback.mid{border-color:var(--mid)}
+.feedback.bad{border-color:var(--bad)}
+.fb-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.fb-badge{padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:800; background:var(--fill); color:var(--quiet)}
+.feedback.ok .fb-badge{background:var(--ok-bg); color:var(--ok)}
+.feedback.mid .fb-badge{background:var(--mid-bg); color:var(--mid)}
+.feedback.bad .fb-badge{background:var(--bad-bg); color:var(--bad)}
+.fb-grade{font-size:12.5px; font-weight:800; color:var(--quiet)}
+.fb-note{margin:8px 0 0; font-size:14px; line-height:1.65}
+.fb-ko{margin:5px 0 0; font-size:12.5px; color:var(--quiet)}
+.feedback .btn{margin-top:12px}
+
+/* ---------- roleplay done ---------- */
+.done-card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px 16px; box-shadow:var(--shadow); margin-top:6px}
+.done-top{display:flex; align-items:center; gap:12px}
+.done-emoji{font-size:38px; line-height:1}
+.done-top h2{margin:0; font-size:19px; font-weight:800; letter-spacing:-.02em}
+.score-box{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:14px 0 4px; padding:12px 14px; background:var(--fill); border-radius:14px}
+.score-num{white-space:nowrap}
+.score-num b{font-size:30px; font-weight:800; letter-spacing:-.02em}
+.score-num span{font-size:13px; font-weight:800; color:var(--quiet); margin-left:2px}
+.score-detail{font-size:12.5px; color:var(--quiet); line-height:1.55; font-weight:600}
+.done-actions{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 16px}
+.sub-h{margin:16px 0 8px; font-size:14.5px; font-weight:800}
+.script{display:flex; flex-direction:column; gap:12px}
+.script .turn{border-top:1px dashed var(--line); padding-top:10px}
+.script .turn:first-child{border-top:0; padding-top:0}
+.fb-inline{margin:0 0 0 2px; padding-left:10px; border-left:3px solid var(--line); font-size:12.5px; color:var(--quiet); line-height:1.55}
+.fb-inline b{color:var(--text)}
+.saved-note{margin:10px 2px 0; font-size:12px; color:var(--quiet); line-height:1.5}
+
+/* ---------- nuance ---------- */
+.filters{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 2px}
+.nfilter{
+  display:inline-flex; align-items:center; gap:5px; padding:8px 12px; min-height:38px;
+  border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--quiet);
+  font:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+}
+.nfilter.active{background:var(--key); color:var(--on-key); border-color:transparent}
+.nfilter .cnt{opacity:.7; font-weight:800}
+.filter-count{font-size:12px; color:var(--faint); margin:8px 2px 12px}
+.nu-list{display:flex; flex-direction:column; gap:12px}
+.nu-card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px; box-shadow:var(--shadow)}
+.nu-cat{font-size:11.5px; font-weight:800; color:var(--quiet); margin-bottom:8px}
+.nu-grid{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch}
+.nu-arrow{display:grid; place-items:center; color:var(--faint); font-size:18px; font-weight:800}
+.nu-side{padding:12px; border-radius:14px; background:var(--fill); display:flex; flex-direction:column; gap:5px; min-width:0}
+.nu-side.na{background:var(--fill2); border:1.5px solid var(--a2)}
+.nu-label{font-size:11.5px; font-weight:800; color:var(--quiet)}
+.nu-side.na .nu-label{color:var(--text)}
+.nu-text{margin:0; font-size:16px; font-weight:700; line-height:1.45; letter-spacing:0}
+.nu-ko{margin:0; font-size:12.5px; color:var(--quiet); line-height:1.45}
+.nu-side .spk{align-self:flex-start; font-size:12.5px; font-weight:800; padding:6px 10px; min-height:34px}
+.nu-tip{margin:10px 2px 0; font-size:13px; color:var(--quiet); line-height:1.6}
+@media (max-width:700px){
+  .nu-grid{grid-template-columns:1fr}
+  .nu-arrow{transform:rotate(90deg)}
+}
+
+/* ---------- shadowing ---------- */
+.sh-layout{display:grid; gap:14px}
+@media (min-width:840px){
+  .sh-layout{grid-template-columns:280px 1fr; align-items:start}
+  .sh-list{max-height:620px}
+}
+.sh-list-wrap{min-width:0}
+.sh-list-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; font-size:13px}
+.sh-list{display:flex; flex-direction:column; gap:6px; max-height:300px; overflow:auto; padding:2px 4px 2px 0}
+.sh-item{
+  display:flex; align-items:center; gap:8px; width:100%; text-align:left; padding:9px 10px;
+  border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--text);
+  font:inherit; cursor:pointer;
+}
+.sh-item.active{border-color:var(--a2); box-shadow:0 0 0 2px var(--a2) inset}
+.sh-item .num{font-size:11px; font-weight:800; color:var(--faint); min-width:20px; flex:none}
+.sh-item .txt{flex:1; min-width:0; font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sh-item .badge{flex:none; font-size:10.5px; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--ok-bg); color:var(--ok)}
+.sh-item .badge.self{background:var(--fill); color:var(--quiet)}
+.custom-add{display:flex; gap:6px; margin-top:8px}
+.custom-add input{
+  flex:1; min-width:0; min-height:44px; padding:10px 12px; border-radius:12px;
+  border:1px solid var(--line); background:var(--card); color:var(--text); font:inherit; font-size:13px;
+}
+.custom-add input::placeholder{color:var(--faint)}
+
+.sh-card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px 16px; box-shadow:var(--shadow); min-width:0}
+.sh-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.sh-tag{display:inline-block; padding:3px 9px; border-radius:999px; background:var(--fill); font-size:11.5px; font-weight:800; color:var(--quiet)}
+.sh-text{margin:12px 0 4px; font-size:22px; font-weight:800; line-height:1.45; letter-spacing:-.01em; word-break:normal; overflow-wrap:anywhere}
+.sh-py{margin:0 0 4px; font-size:13px; color:var(--quiet); font-weight:600}
+.sh-ko{margin:0 0 12px; font-size:14px; color:var(--quiet)}
+.sh-play{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 0}
+.sh-mic{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; padding-top:12px; border-top:1px solid var(--line)}
+.micbtn{min-height:48px; padding:12px 18px; font-size:14px}
+.micbtn.recording{background:var(--bad); color:#fff; border-color:transparent}
+.mic-status{font-size:12.5px; color:var(--quiet); font-weight:700}
+.notice{margin-top:10px; padding:11px 12px; border-radius:12px; background:var(--mid-bg); color:var(--mid); font-size:12.5px; font-weight:600; line-height:1.55}
+.result{margin-top:12px; padding:13px; border-radius:16px; background:var(--fill); border:1px solid var(--line)}
+.res-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.res-score{white-space:nowrap}
+.res-score b{font-size:28px; font-weight:800; letter-spacing:-.02em}
+.res-score span{font-size:13px; font-weight:800; color:var(--quiet)}
+.res-msg{font-size:13px; font-weight:800}
+.res-block{margin-top:10px}
+.res-label{display:block; font-size:11.5px; font-weight:800; color:var(--quiet); margin-bottom:3px}
+.res-label small{font-weight:600}
+#resTranscript{margin:0; font-size:15px; font-weight:700; word-break:normal; overflow-wrap:anywhere}
+.diff{margin:0; font-size:16px; font-weight:700; line-height:1.9; word-break:normal; overflow-wrap:anywhere}
+.tk{display:inline-block; padding:1px 4px; border-radius:6px; margin:1px 2px 1px 0}
+.tk.hit{background:var(--ok-bg); color:var(--ok)}
+.tk.miss{background:var(--bad-bg); color:var(--bad); text-decoration:underline wavy}
+.res-best{margin:8px 0 0; font-size:12px; color:var(--quiet)}
+.fallback{margin-top:12px; padding:13px; border-radius:16px; border:1px dashed var(--line); background:var(--card)}
+.fallback h3{margin:0 0 4px; font-size:14px; font-weight:800}
+.fallback p{margin:0 0 8px; font-size:12.5px; color:var(--quiet); line-height:1.55}
+.timer-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.timer-count{font-size:15px; font-weight:800}
+.selfcheck{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:10px; font-size:12px; color:var(--quiet)}
+.selfcheck .btn.sel{border-color:var(--ok); background:var(--ok-bg); color:var(--ok)}
+.rec-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px}
+.rec-row audio{height:36px; max-width:100%}
+.rec-status{font-size:12px; color:var(--quiet); font-weight:700}
+
+.toast{
+  position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+  z-index:90; max-width:92vw; padding:10px 16px; border-radius:999px;
+  background:var(--key); color:var(--on-key); font-size:13px; font-weight:700; text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.foot{padding-top:22px; padding-bottom:10px; font-size:12px; color:var(--faint); text-align:center; line-height:1.6}
+.foot a{text-decoration:underline; text-underline-offset:2px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="topbar">
+    <a class="back" id="backLink" href="../index.html">← 허브로</a>
+    <div class="langchips" id="langChips" role="group" aria-label="언어 선택"></div>
+  </div>
+  <div class="brand">
+    <span class="brandmark" aria-hidden="true">🗣️</span>
+    <div>
+      <p class="eyebrow">5개 언어 · 말하기·소통 연습실</p>
+      <h1>말하기·소통 연습실</h1>
+    </div>
+  </div>
+  <p class="lead" id="leadText">실전 롤플레이 대화, 교과서와 다른 원어민 말투·맞장구, 쉐도잉 &amp; 마이크 발음 체크를 한곳에서 연습해요.</p>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="연습 모드">
+  <button type="button" class="tab" role="tab" id="tab-roleplay" data-tab="roleplay" aria-controls="panel-roleplay" aria-selected="true">🎭 실전 롤플레이</button>
+  <button type="button" class="tab" role="tab" id="tab-nuance" data-tab="nuance" aria-controls="panel-nuance" aria-selected="false" tabindex="-1">💬 말투 &amp; 맞장구</button>
+  <button type="button" class="tab" role="tab" id="tab-shadowing" data-tab="shadowing" aria-controls="panel-shadowing" aria-selected="false" tabindex="-1">🎙️ 쉐도잉 &amp; 발음</button>
+</nav>
+
+<main id="main">
+
+  <!-- ================= 1. 실전 롤플레이 ================= -->
+  <section class="panel" id="panel-roleplay" role="tabpanel" aria-labelledby="tab-roleplay">
+    <div id="rpList">
+      <div class="sec-head">
+        <h2>🎭 실전 롤플레이</h2>
+        <p class="sec-desc">상대방이 먼저 말을 걸면 🔊로 듣고, 상황에 맞는 내 대사를 골라 대화를 이어 가요. 선택할 때마다 정중한 표현 · 친근한 말투 · 어색한 직역의 뉘앙스 차이를 짚어 줘요.</p>
+        <div class="sec-meta"><span class="pill" id="rpMeta"></span></div>
+      </div>
+      <div class="rp-grid" id="rpCards"></div>
+    </div>
+
+    <div id="rpPlay" hidden>
+      <div class="rp-top">
+        <button type="button" class="btn ghost sm" id="rpBackBtn">← 시나리오 목록</button>
+        <label class="switch"><input type="checkbox" id="rpAuto" checked> <span>상대 말 🔊 자동 재생</span></label>
+      </div>
+      <div class="rp-head">
+        <h2 id="rpPlayTitle"></h2>
+        <p class="sec-desc" id="rpPlayPlace"></p>
+        <div class="rp-progress">
+          <div class="bar"><i id="rpBarFill"></i></div>
+          <span id="rpProgressText"></span>
+        </div>
+      </div>
+      <div class="chat" id="rpChat" aria-live="polite"></div>
+      <div id="rpOptions" class="rp-opts" role="group" aria-label="내 대사 선택"></div>
+      <div id="rpFeedback" class="feedback" hidden>
+        <div class="fb-head">
+          <span class="fb-badge" id="rpFbBadge"></span>
+          <span class="fb-grade" id="rpFbGrade"></span>
+        </div>
+        <p class="fb-note" id="rpFbNote"></p>
+        <p class="fb-ko" id="rpFbKo"></p>
+        <button type="button" class="btn key" id="rpNextBtn">다음 턴 →</button>
+      </div>
+    </div>
+
+    <div id="rpDone" hidden>
+      <div class="done-card">
+        <div class="done-top">
+          <span class="done-emoji" id="rpDoneEmoji" aria-hidden="true">🎉</span>
+          <div>
+            <h2 id="rpDoneTitle">대화 완성!</h2>
+            <p class="sec-desc" id="rpDoneSub"></p>
+          </div>
+        </div>
+        <div class="score-box">
+          <div class="score-num"><b id="rpDoneScore">0</b><span id="rpDoneMax">/ 8</span></div>
+          <div class="score-detail" id="rpDoneDetail"></div>
+        </div>
+        <div class="done-actions">
+          <button type="button" class="btn key" id="rpRetryBtn">🔁 다시 하기</button>
+          <button type="button" class="btn" id="rpDoneListBtn">📋 다른 시나리오 보기</button>
+        </div>
+        <h3 class="sub-h">전체 대화 스크립트 복습</h3>
+        <div id="rpScript" class="script"></div>
+        <p class="saved-note" id="rpSavedNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 원어민 말투 & 맞장구 ================= -->
+  <section class="panel" id="panel-nuance" role="tabpanel" aria-labelledby="tab-nuance" hidden>
+    <div class="sec-head">
+      <h2>💬 원어민 말투 &amp; 맞장구</h2>
+      <p class="sec-desc">교과서 표현과 실제 원어민이 입에 올리는 말투를 나란히 비교해요. 맞장구·필러를 섞으면 대화가 훨씬 자연스럽게 이어져요.</p>
+    </div>
+    <div class="filters" id="nuanceFilters" role="group" aria-label="카테고리 필터"></div>
+    <p class="filter-count" id="nuanceCount"></p>
+    <div class="nu-list" id="nuanceList"></div>
+  </section>
+
+  <!-- ================= 3. 쉐도잉 & 발음 체크 ================= -->
+  <section class="panel" id="panel-shadowing" role="tabpanel" aria-labelledby="tab-shadowing" hidden>
+    <div class="sec-head">
+      <h2>🎙️ 쉐도잉 &amp; 발음 체크</h2>
+      <p class="sec-desc">원어민 문장을 0.75x · 1.0x로 듣고 바로 따라 말해 보세요. 마이크로 받아쓴 내 말과 원문을 비교해 유사도와 놓친 부분을 알려 줘요.</p>
+    </div>
+    <div class="sh-layout">
+      <div class="sh-list-wrap">
+        <div class="sh-list-head"><b>연습 문장</b><span class="pill sm" id="shProgress"></span></div>
+        <div class="sh-list" id="shList"></div>
+        <div class="custom-add">
+          <label for="customInput" class="sr-only">직접 입력할 문장</label>
+          <input id="customInput" type="text" placeholder="직접 입력할 문장 (예: 오늘 날씨가 좋네요)" maxlength="120" autocomplete="off">
+          <button type="button" class="btn sm" id="customAddBtn">➕ 추가</button>
+        </div>
+      </div>
+
+      <div class="sh-card" id="shCard">
+        <div class="sh-top">
+          <span class="sh-tag" id="shTag"></span>
+          <button type="button" class="btn ghost sm" id="shDelBtn" hidden>🗑 직접 입력 문장 삭제</button>
+        </div>
+        <p class="sh-text" id="shText" lang="ja"></p>
+        <p class="sh-py" id="shPy" hidden></p>
+        <p class="sh-ko" id="shKo"></p>
+        <div class="sh-play">
+          <button type="button" class="btn" id="shPlaySlow">🔊 0.75x 듣기</button>
+          <button type="button" class="btn" id="shPlayNormal">🔊 1.0x 듣기</button>
+        </div>
+        <div class="sh-mic">
+          <button type="button" class="btn key micbtn" id="micBtn">🎙️ 따라 말하기 (마이크)</button>
+          <span class="mic-status" id="micStatus" aria-live="polite"></span>
+        </div>
+        <div class="notice" id="micNotice" hidden></div>
+
+        <div class="result" id="resultBox" hidden>
+          <div class="res-head">
+            <span class="res-score"><b id="resScore">0</b><span>%</span></span>
+            <span class="res-msg" id="resMsg"></span>
+          </div>
+          <div class="res-block">
+            <span class="res-label">🎙️ 인식된 내 말</span>
+            <p id="resTranscript"></p>
+          </div>
+          <div class="res-block">
+            <span class="res-label">📖 원문과 비교 <small>(초록=맞음 · 빨강=놓침)</small></span>
+            <p id="resDiff" class="diff"></p>
+          </div>
+          <p class="res-best" id="resBest"></p>
+        </div>
+
+        <div class="fallback" id="fallbackBox" hidden>
+          <h3>🕒 쉐도잉 타이머로 연습하기</h3>
+          <p>마이크 받아쓰기 없이도 연습할 수 있어요. 문장을 듣고, 카운트다운 뒤 나오는 말하기 시간에 소리 내어 따라 말해 보세요.</p>
+          <div class="timer-row">
+            <button type="button" class="btn sm" id="timerBtn">▶ 타이머 시작</button>
+            <span class="timer-count" id="timerCount" aria-live="polite"></span>
+          </div>
+          <div class="selfcheck" id="selfCheck" hidden>
+            <span>스스로 점검해 보세요:</span>
+            <button type="button" class="btn sm" data-self="1">😅 아직</button>
+            <button type="button" class="btn sm" data-self="2">🙂 괜찮아요</button>
+            <button type="button" class="btn sm" data-self="3">🔥 완벽해요</button>
+          </div>
+          <div class="rec-row">
+            <button type="button" class="btn sm" id="recBtn">🎤 내 목소리 녹음해 비교</button>
+            <audio id="recPlayer" controls hidden></audio>
+            <span class="rec-status" id="recStatus"></span>
+          </div>
+        </div>
+        <p class="saved-note" id="shSavedNote"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  말하기 연습 기록은 이 기기의 브라우저에 저장돼요 (<code>langhub.speaking.*</code>) · <a href="../index.html">← 언어 학습 허브</a>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+window.SPEAKING_DATA = {"meta":{"jp":{"name":"일본어","flag":"🇯🇵","code":"ja-JP","a1":"#8E2A4B","a2":"#E36A8C","blurb":"です・ます체와 반말의 온도 차이를 몸에 익히는 일본어 말하기 연습"},"zh":{"name":"중국어","flag":"🇨🇳","code":"zh-CN","a1":"#8A4A0B","a2":"#E8A33D","blurb":"간결한 회화체와 공손한 '请·可以' 표현을 익히는 중국어 말하기 연습"},"es":{"name":"스페인어","flag":"🇪🇸","code":"es-ES","a1":"#0F5B4E","a2":"#38A38C","blurb":"'tú'와 'usted', 그리고 Bueno·Pues·O sea 같은 필러를 익히는 스페인어 말하기 연습"},"en":{"name":"영어","flag":"🇺🇸","code":"en-US","a1":"#1E3A8A","a2":"#3B82F6","blurb":"격식 있는 표현과 자연스러운 구어체, 그리고 Actually·You know 같은 필러를 익히는 영어 말하기 연습"},"tr":{"name":"튀르키예어","flag":"🇹🇷","code":"tr-TR","a1":"#8E1219","a2":"#DC2F3B","blurb":"'siz' 존댓말과 'sen' 반말, 그리고 Yani·Aynen·Gerçekten 같은 맞장구를 익히는 튀르키예어 말하기 연습"}},"roleplay":{"jp":[{"id":"jp-airport","emoji":"🛫","title":"공항 체크인","place":"空港 · 체크인 카운터","level":"A2","desc":"여권 제시부터 탑승구 안내까지 — 직원에게 맞는 말투 고르기","turns":[{"sp":"공항 직원","t":"お次の方、パスポートと航空券をお願いします。","ko":"다음 분, 여권과 항공권 부탁드립니다.","opts":[{"k":"polite","g":2,"t":"はい、こちらです。よろしくお願いします。","ko":"네, 여기 있습니다. 잘 부탁드립니다.","n":"가장 무난한 정중 표현이에요. 'こちらです'로 공손하게 건넵니다."},{"k":"casual","g":1,"t":"あ、はい、これ。","ko":"아, 네, 이거.","n":"친구끼리는 OK지만 직원에게 'これ'는 가리키는 말이라 살짝 무례하게 들려요."},{"k":"wrong","g":0,"t":"パスポートをください。","ko":"여권을 주세요.","n":"직역 실수! 'ください'는 달라는 뜻이라 직원에게 여권을 요구하는 꼴이 돼요."}]},{"sp":"공항 직원","t":"少々お待ちください……お荷物はいくつですか？","ko":"잠시만요…… 짐은 몇 개이신가요?","opts":[{"k":"polite","g":2,"t":"スーツケースが二つです。","ko":"캐리어가 두 개입니다.","n":"'二つです'로 깔끔하게. 큰 짐은 '荷物'보다 'スーツケース'가 자연스러워요."},{"k":"casual","g":1,"t":"えっと、二つかな。","ko":"음, 두 개일까나.","n":"혼잣말 같은 말투예요. 직원에게는 '二つです'로 끝내요."},{"k":"wrong","g":0,"t":"荷物は二つをください。","ko":"짐 두 개를 주세요.","n":"'ください'는 요청이에요. 내 짐 개수를 말할 땐 '二つです'."}]},{"sp":"공항 직원","t":"窓側と通路側、どちらになさいますか？","ko":"창가와 통로 중 어느 쪽으로 하시겠어요?","opts":[{"k":"polite","g":2,"t":"窓側をお願いします。","ko":"창가 쪽으로 부탁드립니다.","n":"'~をお願いします'가 가장 자연스러운 희망 표현이에요."},{"k":"casual","g":1,"t":"窓側でいいです。","ko":"창가로 괜찮아요.","n":"틀리진 않지만 'でいいです'는 '굳이 따지자면' 뉘앙스라 살짝 퉁명스러워요."},{"k":"wrong","g":0,"t":"窓側が欲しいです。","ko":"창가를 원합니다.","n":"'欲しい'는 물건을 원할 때 써요. 좌석 선택은 'お願いします'로 말해요."}]},{"sp":"공항 직원","t":"ありがとうございます。搭乗口はB12です。お気をつけて。","ko":"감사합니다. 탑승구는 B12입니다. 조심히 다녀오세요.","opts":[{"k":"polite","g":2,"t":"ありがとうございます。行ってきます。","ko":"감사합니다. 다녀오겠습니다.","n":"감사 인사 + 자연스러운 마무리. '失礼します'도 좋아요."},{"k":"casual","g":1,"t":"あざっす。","ko":"수고요~ (초간단).","n":"너무 가벼운 표현이에요. 직원에게는 'ありがとうございます'."},{"k":"wrong","g":0,"t":"おかげさまで。","ko":"덕분에요.","n":"격식 인사지만 이 상황엔 어울리지 않아요. 그냥 'ありがとうございます'로 충분해요."}]}]},{"id":"jp-restaurant","emoji":"🍜","title":"식당에서 주문하기","place":"レストラン · 席案内から会計まで","level":"A2","desc":"인원 말하기, 좌석 선택, 주문, 더치페이 계산까지","turns":[{"sp":"점원","t":"いらっしゃいませ。何名様ですか？","ko":"어서 오세요. 몇 분이세요?","opts":[{"k":"polite","g":2,"t":"二人です。","ko":"두 명입니다.","n":"'二人です'가 자연스러워요. '名'는 점원이 쓸 때 어울립니다."},{"k":"casual","g":1,"t":"二人。","ko":"두 명.","n":"단어만 던지면 퉁명스러워요. '二人です'로 말해요."},{"k":"wrong","g":0,"t":"何名様です。","ko":"몇 분이십니까.","n":"점원의 말을 그대로 따라 하면 의미가 반대가 돼요."}]},{"sp":"점원","t":"禁煙席と喫煙席、どちらがよろしいですか？","ko":"금연석과 흡연석 중 어디가 좋으세요?","opts":[{"k":"polite","g":2,"t":"禁煙席でお願いします。","ko":"금연석으로 부탁드립니다.","n":"'~でお願いします'가 가장 매끄러운 선택 표현이에요."},{"k":"casual","g":1,"t":"禁煙で。","ko":"금연으로.","n":"친구끼리는 OK. 점원에겐 '禁煙席でお願いします'."},{"k":"wrong","g":0,"t":"禁煙席を禁煙したいです。","ko":"금연석을 금연하고 싶어요.","n":"단어를 그대로 끼워 맞춘 실수예요. '禁煙席でお願いします'라고 해요."}]},{"sp":"점원","t":"ご注文はお決まりですか？","ko":"주문하시겠어요?","opts":[{"k":"polite","g":2,"t":"ラーメンと餃子を一つずつお願いします。","ko":"라멘과 교자를 하나씩 부탁드립니다.","n":"'~を一つずつお願いします'로 깔끔하게 주문해요."},{"k":"casual","g":1,"t":"ラーメンと餃子、一つずつで。","ko":"라멘과 교자, 하나씩으로.","n":"캐주얼한 라멘집에선 자연스러워요. 정식당에선 'お願いします'를 붙여요."},{"k":"wrong","g":0,"t":"ラーメンと餃子を食べたいをください。","ko":"라멘과 교자를 먹고 싶다를 주세요.","n":"'~たい'와 'ください'를 섞은 오류예요. 'お願いします'로 주문해요."}]},{"sp":"점원","t":"お会計はご一緒ですか、別々ですか？","ko":"계산은 같이 하시나요, 따로 하시나요?","opts":[{"k":"polite","g":2,"t":"別々でお願いします。","ko":"따로 부탁드립니다.","n":"더치페이는 '別々でお願いします'. 자연스러운 정답이에요."},{"k":"casual","g":1,"t":"別々でいいよ。","ko":"따로 괜찮아.","n":"'いいよ'는 친구에게 쓰는 말투예요. 점원에겐 'お願いします'."},{"k":"wrong","g":0,"t":"一人でお会計してください。","ko":"혼자 계산해 주세요.","n":"상대에게 계산하라는 말로 오해돼요. 각자 내는 건 '別々で'."}]}]},{"id":"jp-hotel","emoji":"🏨","title":"호텔 체크인","place":"ホテル · フロント","level":"A2","desc":"예약 확인, 짐 보관 부탁, 조식 시간 묻기까지","turns":[{"sp":"프런트 직원","t":"いらっしゃいませ。ご予約のお名前をお願いします。","ko":"어서 오세요. 예약하신 성함 부탁드립니다.","opts":[{"k":"polite","g":2,"t":"チョン・フィホで予約しました。","ko":"전휘호로 예약했습니다.","n":"'~で予約しました'가 자연스러워요."},{"k":"casual","g":1,"t":"チョン・フィホ。","ko":"전휘호.","n":"이름만 말하면 무뚝뚝해요. '~で予約しました'를 붙여요."},{"k":"wrong","g":0,"t":"私の名前はチョン・フィホをください。","ko":"제 이름은 전휘호를 주세요.","n":"어색한 조합이에요. '~で予約しました'라고 말해요."}]},{"sp":"프런트 직원","t":"チェックインは3時からですが、お荷物はお預かりできます。","ko":"체크인은 3시부터인데 짐은 맡아 드릴 수 있습니다.","opts":[{"k":"polite","g":2,"t":"では、荷物を預かっていただけますか。","ko":"그럼 짐 좀 맡아 주실 수 있을까요?","n":"'~ていただけますか'가 가장 공손한 부탁이에요."},{"k":"casual","g":1,"t":"荷物、預かってくれる？","ko":"짐 맡아 줄 수 있어?","n":"친구 같은 반말이에요. 호텔 직원에겐 '~ていただけますか'."},{"k":"wrong","g":0,"t":"荷物を預かってあげてください。","ko":"짐을 맡아 드려 주세요.","n":"'~てあげる'는 내가 상대에게 해주는 표현이라 주객이 바뀌어요."}]},{"sp":"프런트 직원","t":"朝食は7時から10時までです。何時頃お越しになりますか？","ko":"조식은 7시부터 10시까지입니다. 몇 시쯤 오시겠어요?","opts":[{"k":"polite","g":2,"t":"8時頃に参ります。","ko":"8시쯤 가겠습니다.","n":"'参ります'는 겸사말로 정중해요. '行きます'도 OK."},{"k":"casual","g":1,"t":"8時に行くね。","ko":"8시에 갈게.","n":"'ね'는 친구에게 쓰는 말투예요. 직원에겐 '8時頃に参ります'."},{"k":"wrong","g":0,"t":"8時に来てください。","ko":"8시에 오세요.","n":"상대에게 오라는 뜻이 돼요. 내가 갈 땐 '参ります'/'行きます'."}]},{"sp":"프런트 직원","t":"ありがとうございます。何かご不明な点はありますか？","ko":"감사합니다. 궁금한 점 있으신가요?","opts":[{"k":"polite","g":2,"t":"いいえ、大丈夫です。ありがとうございます。","ko":"아니요, 괜찮습니다. 감사합니다.","n":"깔끔한 마무리예요. '大丈夫です'가 자연스러워요."},{"k":"casual","g":1,"t":"ううん、ないよ。","ko":"응, 없어.","n":"친구에게 쓰는 말이에요. 직원에게는 'いいえ、大丈夫です'."},{"k":"wrong","g":0,"t":"はい、不明な点はありません。","ko":"네, 불명한 점은 없습니다.","n":"'不明'은 공문·서류 느낌의 한자어예요. 회화에선 '特にありません'."}]}]},{"id":"jp-directions","emoji":"🗺️","title":"길 묻기","place":"街中 · 道を尋ねる","level":"A2","desc":"낯선 사람에게 공손하게 묻고, 안내를 되짚어 확인하기","turns":[{"sp":"지나가는 사람","t":"何かお探しですか？","ko":"뭐 찾으세요?","opts":[{"k":"polite","g":2,"t":"すみません、東京駅へはどう行けばいいですか。","ko":"죄송합니다, 도쿄역은 어떻게 가면 되나요?","n":"'~へはどう行けばいいですか'는 길 묻기의 표준 표현이에요."},{"k":"casual","g":1,"t":"あの、東京駅どこ？","ko":"저기, 도쿄역 어디?","n":"친구 사이엔 OK지만 처음 보는 사람에겐 'すみません、~はどこですか'."},{"k":"wrong","g":0,"t":"東京駅はどこに行きますか。","ko":"도쿄역은 어디로 갑니까?","n":"역이 어디로 가냐고 묻는 꼴이 돼요. 'どこですか' 또는 'どう行けばいいですか'."}]},{"sp":"지나가는 사람","t":"東京駅ですか。この道をまっすぐ行って、二つ目の角を右です。","ko":"도쿄역이요? 이 길을 똑바로 가서 두 번째 모퉁이에서 오른쪽이에요.","opts":[{"k":"polite","g":2,"t":"この道をまっすぐですね。ありがとうございます。","ko":"이 길로 쭉이군요. 감사합니다.","n":"상대 말을 되짚어 확인하면 훨씬 자연스러워요."},{"k":"casual","g":1,"t":"なるほど、まっすぐね。","ko":"아, 쭉이구나.","n":"'ね'는 친구·아랫사람 감각이에요. 모르는 사람에겐 'ですね'로."},{"k":"wrong","g":0,"t":"右ですか、左ですか、どっちでもいいです。","ko":"오른쪽이에요, 왼쪽이에요? 어느 쪽이든 좋아요.","n":"상대 안내를 무시하는 꼴이에요. '右ですね。ありがとうございます'."}]},{"sp":"지나가는 사람","t":"歩いて10分ぐらいですよ。地下鉄でも行けますが。","ko":"걸어서 10분쯤이에요. 지하철로도 갈 수 있어요.","opts":[{"k":"polite","g":2,"t":"歩いて行きます。ありがとうございます。","ko":"걸어서 가겠습니다. 감사합니다.","n":"상황에 맞는 자연스러운 선택이에요."},{"k":"casual","g":1,"t":"歩いて行くよ。さんきゅー。","ko":"걸어 갈게. 땡큐.","n":"영어 섞기 + 반말이에요. 모르는 사람에게는 'ありがとうございます'."},{"k":"wrong","g":0,"t":"10分を歩いてください。","ko":"10분을 걸어 주세요.","n":"상대에게 걷으라는 명령이 됐어요. '歩いて10分ですか。わかりました'."}]},{"sp":"지나가는 사람","t":"気をつけて行ってくださいね。","ko":"조심해서 가세요.","opts":[{"k":"polite","g":2,"t":"はい、そうします。ありがとうございました。","ko":"네, 그럴게요. 감사했습니다.","n":"'ありがとうございました'로 마무리해요."},{"k":"casual","g":1,"t":"うん、ありがとね。","ko":"응, 고마워.","n":"다정하지만 가벼워요. 낯선 사람에겐 'ありがとうございました'."},{"k":"wrong","g":0,"t":"はい、行ってきます。","ko":"네, 다녀오겠습니다.","n":"집을 나설 때 쓰는 인사라 길 안내엔 어울리지 않아요."}]}]},{"id":"jp-business","emoji":"🤝","title":"비즈니스 첫 인사","place":"会社 · 名刺交換","level":"B1","desc":"처음 만난 거래처 사람과 격식 있게 인사하고 명함 교환하기","turns":[{"sp":"거래처 담당자","t":"はじめまして。田中と申します。よろしくお願いいたします。","ko":"처음 뵙겠습니다. 다나카라고 합니다. 잘 부탁드립니다.","opts":[{"k":"polite","g":2,"t":"はじめまして。チョン・フィホと申します。よろしくお願いいたします。","ko":"처음 뵙겠습니다. 전휘호라고 합니다. 잘 부탁드립니다.","n":"자기소개 '~と申します' + 'お願いいたします'로 격식을 맞춰요."},{"k":"casual","g":1,"t":"はじめまして、フィホです。よろしく。","ko":"처음 뵙겠습니다, 휘호입니다. 잘 부탁해.","n":"반말 + 'よろしく'는 거래처 첫 인사에선 너무 가벼워요."},{"k":"wrong","g":0,"t":"よろしくお願いします。田中さんは何歳ですか。","ko":"잘 부탁합니다. 다나카 씨는 몇 살이세요?","n":"첫 대화에서 나이를 묻는 건 실례예요. 회사·직책 얘기부터 해요."}]},{"sp":"거래처 담당자","t":"チョン様、こちらは営業部の佐藤です。","ko":"정 님, 이쪽은 영업부의 사토입니다.","opts":[{"k":"polite","g":2,"t":"佐藤様ですね。はじめまして、よろしくお願いいたします。","ko":"사토 님이시군요. 처음 뵙겠습니다, 잘 부탁드립니다.","n":"상대 이름을 '様'로 부르고 정중하게 인사해요."},{"k":"casual","g":1,"t":"あ、佐藤さん、どうも。","ko":"아, 사토 씨, 안녕하세요.","n":"'どうも'만으로는 비즈니스 첫 인사에 어색해요."},{"k":"wrong","g":0,"t":"佐藤をください。","ko":"사토를 주세요.","n":"사람을 'ください'? 완전한 직역 실수예요. '佐藤様ですね。よろしくお願いします'."}]},{"sp":"거래처 담당자","t":"どうぞ、名刺をいただけますか。","ko":"이쪽 명함을 받을 수 있을까요?","opts":[{"k":"polite","g":2,"t":"はい、どうぞ。今後ともよろしくお願いいたします。","ko":"네, 여기 있습니다. 앞으로도 잘 부탁드립니다.","n":"명함을 건네며 'どうぞ' + '今後とも'. 자연스러운 비즈니스 표현이에요."},{"k":"casual","g":1,"t":"あ、はい、これ名刺。","ko":"아, 네, 이거 명함.","n":"'これ'는 명함엔 너무 캐주얼해요. 비즈니스에선 'どうぞ'."},{"k":"wrong","g":0,"t":"名刺をどうぞもらってください。","ko":"명함을 부디 받아 주세요.","n":"'もらってください'가 어색해요. 건넬 땐 'どうぞ'로 충분합니다."}]},{"sp":"거래처 담당자","t":"ありがとうございます。今後ともよろしくお願いいたします。","ko":"감사합니다. 앞으로도 잘 부탁드립니다.","opts":[{"k":"polite","g":2,"t":"こちらこそ、よろしくお願いいたします。","ko":"저야말로 잘 부탁드립니다.","n":"'こちらこそ'로 받아주는 표준 마무리예요."},{"k":"casual","g":1,"t":"あいにく、よろしく〜。","ko":"아쉽게도, 잘 부탁해~.","n":"비즈니스 자리엔 맞지 않는 가벼운 말투예요."},{"k":"wrong","g":0,"t":"よろしくお願いしません。","ko":"잘 부탁하지 않겠습니다.","n":"'しません'이 부정이 돼 '부탁 안 합니다'가 됐어요. 'お願いいたします'가 맞아요."}]}]},{"id":"jp-plans","emoji":"📅","title":"친구와 약속 잡기","place":"友達と · 週末の約束","level":"A2","desc":"친구 사이 반말로 영화 약속 잡기 — 반말과 공손체의 차이 체감","turns":[{"sp":"친구","t":"ねえ、今度の週末、空いてる？","ko":"저기, 이번 주말 시간 있어?","opts":[{"k":"casual","g":2,"t":"うん、空いてるよ。どうしたの？","ko":"응, 있어. 왜?","n":"친구 사이 자연스러운 반말이에요."},{"k":"polite","g":1,"t":"はい、空いています。どうされましたか？","ko":"네, 비어 있습니다. 무슨 일이세요?","n":"틀리진 않지만 친구 사이엔 너무 격식적이에요."},{"k":"wrong","g":0,"t":"いいえ、暇です。","ko":"아니요, 한가합니다.","n":"'空いてる？'를 부정으로 받아 '시간 없다'가 됐어요. 'うん、空いてるよ'."}]},{"sp":"친구","t":"映画を見に行かない？新作が公開されたんだ。","ko":"영화 보러 갈래? 신작이 개봉했어.","opts":[{"k":"casual","g":2,"t":"いいね、行こう！何時から？","ko":"좋아, 가자! 몇 시부터?","n":"제안 수락은 'いいね、行こう！'가 자연스러워요."},{"k":"polite","g":1,"t":"はい、ぜひ参りましょう。","ko":"네, 꼭 가겠습니다.","n":"친구 사이엔 딱딱해요. 'ぜひ'는 OK지만 '参りましょう'는 과해요."},{"k":"wrong","g":0,"t":"映画を見に行ってください。","ko":"영화 보러 가세요.","n":"상대에게 가라는 말이 됐어요. 수락은 '行こう'."}]},{"sp":"친구","t":"土曜の午後はどう？三時からの回があるよ。","ko":"토요일 오후 어때? 3시 회차가 있어.","opts":[{"k":"casual","g":2,"t":"土曜の三時、いいね。どこで待ち合わせる？","ko":"토요일 3시, 좋아. 어디서 만날까?","n":"날짜·시간 확인 + 약속 장소 묻기가 자연스러워요."},{"k":"polite","g":1,"t":"土曜日の午後三時で大丈夫です。","ko":"토요일 오후 3시로 괜찮습니다.","n":"뜻은 통하지만 친구 사이엔 딱딱해요."},{"k":"wrong","g":0,"t":"土曜の午後は三時を待ち合わせます。","ko":"토요일 오후는 3시를 만나기로 합니다.","n":"'を待ち合わせます'가 어색해요. '三時に待ち合わせる'가 맞아요."}]},{"sp":"친구","t":"駅の改札の前で待ち合わせよう。","ko":"역 개찰구 앞에서 만나자.","opts":[{"k":"casual","g":2,"t":"りょーかい！じゃ、三時にね。","ko":"오케이! 그럼 3시에.","n":"'りょーかい'는 친구끼리 자주 쓰는 채팅 말투예요."},{"k":"polite","g":1,"t":"かしこまりました。三時に参ります。","ko":"알겠습니다. 3시에 가겠습니다.","n":"비즈니스 말투예요. 친구에겐 과해요."},{"k":"wrong","g":0,"t":"改札の前を待ち合わせましょう。","ko":"개찰구 앞을 만납시다.","n":"조사 실수예요. 장소는 'で' → '改札の前で'."}]}]}],"zh":[{"id":"zh-airport","emoji":"🛫","title":"공항 체크인","place":"机场 · 值机柜台","level":"A2","desc":"여권 제시부터 탑승구 안내까지 — 짧고 명확하게 주고받기","turns":[{"sp":"공항 직원","t":"您好，请出示您的护照和机票。","ko":"안녕하세요, 여권과 항공권을 보여 주세요.","opts":[{"k":"polite","g":2,"t":"好的，给您。谢谢。","ko":"네, 여기 있습니다. 감사합니다.","n":"'给您'가 '여기요/드릴게요'의 가장 자연스러운 표현이에요."},{"k":"casual","g":1,"t":"嗯，给。","ko":"응, 줘.","n":"한 단어만 던지면 무뚝뚝해요. '好的，给您'."},{"k":"wrong","g":0,"t":"请您的护照。","ko":"당신의 여권을 청합니다.","n":"단어 직역 오류예요. 상대에게 '보여 달라'가 아니라 내가 낼 땐 '给您'."}]},{"sp":"공항 직원","t":"请问您有行李要托运吗？","ko":"부칠 짐이 있으세요?","opts":[{"k":"polite","g":2,"t":"有，一个箱子。","ko":"있어요, 캐리어 하나요.","n":"'有'로 간단히 대답하고 개수를 말해요."},{"k":"casual","g":1,"t":"有啊，一个。","ko":"있어, 하나.","n":"친구한테는 OK. 직원에게는 '有，一个箱子'처럼 명확하게."},{"k":"wrong","g":0,"t":"没有行李，我要托运你的箱子。","ko":"짐이 없어요. 당신의 짐을 부치고 싶어요.","n":"뜻이 반대로 뒤집힌 어색한 문장이에요. '我要托运一个箱子'."}]},{"sp":"공항 직원","t":"您想要靠窗还是靠过道的座位？","ko":"창가와 통로 중 어느 자리 원하세요?","opts":[{"k":"polite","g":2,"t":"靠窗吧，谢谢。","ko":"창가로 할게요, 감사합니다.","n":"'~吧'로 부드럽게 선택을 표현해요."},{"k":"casual","g":1,"t":"窗户。","ko":"창문.","n":"단어만 말하면 어색해요. '靠窗的座位'라고 해요."},{"k":"wrong","g":0,"t":"我要窗户，不要过道和窗户。","ko":"창문을 원해요, 통로와 창문은 싫어요.","n":"앞뒤가 안 맞는 말이에요. '靠窗吧'로 간단히."}]},{"sp":"공항 직원","t":"好的，这是您的登机牌，登机口是B12。","ko":"네, 탑승권입니다. 탑승구는 B12입니다.","opts":[{"k":"polite","g":2,"t":"谢谢您，辛苦啦。","ko":"감사합니다, 수고하셨어요.","n":"'辛苦啦'는 상대 노고에 대한 자연스러운 덕담이에요."},{"k":"casual","g":1,"t":"嗯，谢了。","ko":"응, 고마워.","n":"가볍게 들려요. 직원에게는 '谢谢您'."},{"k":"wrong","g":0,"t":"不客气。","ko":"천만에요.","n":"'不客气'는 상대가 나에게 감사할 때 쓰는 말이에요. 여기선 '谢谢'."}]}]},{"id":"zh-restaurant","emoji":"🥟","title":"식당에서 주문하기","place":"饭馆 · 点菜与结账","level":"A2","desc":"인원 말하기, 자리 선택, 주문, 더치페이 계산까지","turns":[{"sp":"종업원","t":"欢迎光临！几位？","ko":"어서 오세요! 몇 분이세요?","opts":[{"k":"polite","g":2,"t":"两位，谢谢。","ko":"두 명이요, 감사합니다.","n":"'两位'가 자연스러운 인원 표현이에요."},{"k":"casual","g":1,"t":"二个。","ko":"두 개.","n":"사람 수엔 '位'를 써요. 구어로는 '两个'도 쓰지만 '两位'가 정중해요."},{"k":"wrong","g":0,"t":"几位。","ko":"몇 분.","n":"종업원 말을 그대로 따라 하면 되묻는 꼴이 돼요."}]},{"sp":"종업원","t":"要包间还是大厅？","ko":"룸으로 하시겠어요, 홀로 하시겠어요?","opts":[{"k":"polite","g":2,"t":"大厅就行。","ko":"홀 자리면 됩니다.","n":"'~就行'는 '~면 충분해요'의 자연스러운 표현이에요."},{"k":"casual","g":1,"t":"大厅。","ko":"홀.","n":"단어만 던지는 건 퉁명스러워요. '大厅就行'."},{"k":"wrong","g":0,"t":"我要你的大厅。","ko":"당신의 홀을 원합니다.","n":"'你的'를 붙이면 어색해요. '大厅就行'."}]},{"sp":"종업원","t":"可以点菜了吗？","ko":"주문하시겠어요?","opts":[{"k":"polite","g":2,"t":"来一个宫保鸡丁，一碗米饭，谢谢。","ko":"궁보계정 하나, 밥 한 공기요, 감사합니다.","n":"주문은 '来一个/一碗'이 가장 회화적이에요."},{"k":"casual","g":1,"t":"宫保鸡丁，米饭，快点儿。","ko":"궁보계정, 밥, 빨리요.","n":"'快点儿'는 재촉하는 말이라 무례하게 들릴 수 있어요."},{"k":"wrong","g":0,"t":"我要吃宫保鸡丁做米饭。","ko":"궁보계정을 먹고 밥을 만듭니다.","n":"어순·동사가 어색해요. '来一个宫保鸡丁，一碗米饭'."}]},{"sp":"종업원","t":"一共八十八块。请问分开付还是一起付？","ko":"모두 88위안입니다. 따로 계산하시겠어요, 같이 하시겠어요?","opts":[{"k":"polite","g":2,"t":"分开付，麻烦你了。","ko":"따로 계산할게요, 수고 끼쳐요.","n":"'分开付'가 더치페이, '麻烦你了'는 자연스러운 부탁 마무리예요."},{"k":"casual","g":1,"t":"各付各的。","ko":"각자 내요.","n":"뜻은 통하지만 식당에선 '分开付'가 더 매끄러워요."},{"k":"wrong","g":0,"t":"请付我的钱。","ko":"제 돈을 내 주세요.","n":"상대에게 내 돈을 내라는 말이 됐어요. '我分开付'."}]}]},{"id":"zh-hotel","emoji":"🏨","title":"호텔 체크인","place":"酒店 · 前台","level":"A2","desc":"예약 확인, 짐 보관, 조식·체크아웃 안내까지","turns":[{"sp":"프런트 직원","t":"您好，请告诉我您的预订名字。","ko":"안녕하세요, 예약하신 성함을 알려 주세요.","opts":[{"k":"polite","g":2,"t":"您好，我用全辉浩的名字预订了。","ko":"안녕하세요, 전휘호라는 이름으로 예약했습니다.","n":"'用~的名字预订'으로 예약자 이름을 말해요."},{"k":"casual","g":1,"t":"全辉浩。","ko":"전휘호.","n":"이름만 말하면 무뚝뚝해요. '我预订了，名字是全辉浩'."},{"k":"wrong","g":0,"t":"我的名字是预订。","ko":"제 이름은 예약입니다.","n":"어순이 뒤집혀 '내 이름 = 예약'이 됐어요."}]},{"sp":"프런트 직원","t":"您的房间还没准备好，可以先把行李寄存在前台。","ko":"방이 아직 준비 안 됐는데, 짐을 먼저 프런트에 맡길 수 있습니다.","opts":[{"k":"polite","g":2,"t":"好的，麻烦您了。","ko":"네, 부탁드립니다.","n":"'麻烦您了'가 공손한 부탁 표현이에요."},{"k":"casual","g":1,"t":"那放这儿吧。","ko":"그럼 여기 둘게요.","n":"캐주얼해요. '可以寄存在这里吗？'라고 분명히 물어보면 더 좋아요."},{"k":"wrong","g":0,"t":"你可以把行李寄存在我这儿。","ko":"당신이 짐을 저에게 맡기세요.","n":"주객이 바뀌어 '제가 맡아줄게요'가 됐어요."}]},{"sp":"프런트 직원","t":"早餐七点到十点，在二楼餐厅。","ko":"조식은 7시~10시, 2층 식당입니다.","opts":[{"k":"polite","g":2,"t":"知道了，谢谢。几点退房？","ko":"알겠습니다, 감사합니다. 체크아웃은 몇 시예요?","n":"확인 질문을 자연스럽게 이어 붙였어요."},{"k":"casual","g":1,"t":"哦，行。","ko":"아, 알겠어.","n":"너무 짧아요. '知道了，谢谢'."},{"k":"wrong","g":0,"t":"我要吃早餐，把早餐给我。","ko":"조식을 먹고 싶으니 조식을 주세요.","n":"너무 직설적·직역이에요. '知道了，谢谢'로 충분해요."}]},{"sp":"프런트 직원","t":"请问还有什么需要吗？","ko":"더 필요한 것 있으세요?","opts":[{"k":"polite","g":2,"t":"没有了，谢谢您的帮助。","ko":"아니요, 도와주셔서 감사합니다.","n":"깔끔한 마무리예요."},{"k":"casual","g":1,"t":"没了，拜。","ko":"없어, 바이.","n":"친구에게나 쓰는 인사예요. 직원에게는 '没有了，谢谢'."},{"k":"wrong","g":0,"t":"有事，请帮助我。","ko":"일이 있어요, 도와주세요.","n":"부탁이 있다는 뜻으로 바뀌어 상황과 어긋나요."}]}]},{"id":"zh-directions","emoji":"🗺️","title":"길 묻기","place":"街上 · 问路","level":"A2","desc":"'请问~怎么走'로 묻고, 안내를 되짚어 확인하기","turns":[{"sp":"지나가는 사람","t":"你好，你在找什么吗？","ko":"안녕하세요, 뭘 찾고 계세요?","opts":[{"k":"polite","g":2,"t":"你好，请问地铁站怎么走？","ko":"안녕하세요, 지하철역은 어떻게 가나요?","n":"'请问~怎么走'가 길 묻기의 표준 표현이에요."},{"k":"casual","g":1,"t":"地铁站在哪儿？","ko":"지하철역 어디야?","n":"'请问'를 빼면 조금 퉁명스러워요. 낯선 사람에겐 '请问'."},{"k":"wrong","g":0,"t":"你在地铁站怎么走？","ko":"당신은 지하철역에서 어떻게 걸어요?","n":"주어를 '你'로 하면 상대가 어디로 걷는지 묻는 꼴이 돼요. '地铁站怎么走？'"}]},{"sp":"지나가는 사람","t":"地铁站啊，一直往前走，第二个路口右转。","ko":"지하철역이요? 쭉 직진해서 두 번째 골목에서 오른쪽이에요.","opts":[{"k":"polite","g":2,"t":"一直走，第二个路口右转，对吧？谢谢。","ko":"쭉 가서 두 번째에서 우회전, 맞죠? 감사합니다.","n":"되짚어 확인하는 '对吧？'가 자연스러워요."},{"k":"casual","g":1,"t":"哦，直走，右转。","ko":"아, 직진, 우회전.","n":"알았다는 반응은 OK지만 확인이 없으면 불안해요."},{"k":"wrong","g":0,"t":"右转还是左转？我都无所谓。","ko":"우회전이야 좌회전이야? 난 다 상관없어.","n":"'상관없어'라고 하면 무례하게 들려요."}]},{"sp":"지나가는 사람","t":"走路大概十分钟。你也可以坐地铁。","ko":"걸어서 10분쯤. 지하철을 타도 돼요.","opts":[{"k":"polite","g":2,"t":"那我走过去吧。谢谢你。","ko":"그럼 걸어가겠습니다. 고마워요.","n":"'那我走过去吧'가 자연스러운 결정 표현이에요."},{"k":"casual","g":1,"t":"走呗。","ko":"걸어.","n":"'呗'는 친구 사이 권유예요. 낯선 사람에겐 어색해요."},{"k":"wrong","g":0,"t":"你走路十分钟。","ko":"당신이 10분 걸으세요.","n":"상대에게 걸으라는 말이 됐어요. '那我走过去吧'."}]},{"sp":"지나가는 사람","t":"不客气，路上小心。","ko":"별말씀을요, 길 조심히 가세요.","opts":[{"k":"polite","g":2,"t":"好的，再见！","ko":"네, 안녕히 계세요!","n":"'再见'로 깔끔하게 인사해요."},{"k":"casual","g":1,"t":"拜拜～","ko":"바이바이~","n":"친구 사이 표현이에요. 낯선 사람에겐 '谢谢，再见'."},{"k":"wrong","g":0,"t":"再见，我想你。","ko":"안녕, 보고 싶을 거야.","n":"낯선 사람에게 어울리지 않는 표현이에요."}]}]},{"id":"zh-business","emoji":"🤝","title":"비즈니스 첫 인사","place":"公司 · 初次见面","level":"B1","desc":"직함으로 부르기, 자기소개, 명함 교환까지","turns":[{"sp":"거래처 담당자","t":"您好，我是山田公司的王经理。很高兴认识您。","ko":"안녕하세요, 야마다 회사의 왕 매니저입니다. 만나 뵙게 되어 반갑습니다.","opts":[{"k":"polite","g":2,"t":"您好，王经理。我是韩国全辉浩，很高兴认识您。","ko":"안녕하세요, 왕 매니저. 한국의 전휘호입니다, 만나서 반갑습니다.","n":"'王经理'처럼 직함으로 부르고 자기소개를 붙여요."},{"k":"casual","g":1,"t":"你好你好，我叫全辉浩。","ko":"안녕안녕, 전휘호라고 해.","n":"'你好' 반복은 캐주얼해요. 첫 비즈니스엔 '您好'."},{"k":"wrong","g":0,"t":"你好，你是王经理吗？你多大？","ko":"안녕하세요, 왕 매니저예요? 나이가 몇이세요?","n":"첫 비즈니스 자리에서 나이를 묻는 건 실례예요."}]},{"sp":"거래처 담당자","t":"这是我们市场部的李小姐。","ko":"이쪽은 저희 마케팅부의 리 씨입니다.","opts":[{"k":"polite","g":2,"t":"李小姐，您好，请多关照。","ko":"리 씨, 안녕하세요. 잘 부탁드립니다.","n":"'请多关照'가 첫 만남의 정석 마무리예요."},{"k":"casual","g":1,"t":"哦，你好。","ko":"아, 안녕.","n":"너무 가벼워요. '您好，请多关照'."},{"k":"wrong","g":0,"t":"李小姐，请给我你的名片。","ko":"리 씨, 명함 주세요.","n":"명령조의 '给我'예요. '可以交换一下名片吗？'로 부탁해요."}]},{"sp":"거래처 담당자","t":"听说您在医疗AI领域工作？","ko":"의료 AI 분야에서 일하신다고 들었습니다.","opts":[{"k":"polite","g":2,"t":"是的，我在医疗影像AI方面做了三年。","ko":"네, 의료 영상 AI 쪽에서 3년 했습니다.","n":"'在~方面做了三年'으로 경력 답변을 매끄럽게 해요."},{"k":"casual","g":1,"t":"对，搞AI的。","ko":"응, AI 하는 중.","n":"'搞'는 구어체로 살짝 가벼워요. 비즈니스엔 '从事~工作'."},{"k":"wrong","g":0,"t":"是的，我医疗AI三年。","ko":"네, 저 의료 AI 3년.","n":"동사가 빠진 어색한 문장이에요. '做了三年'."}]},{"sp":"거래처 담당자","t":"期待我们的合作。保持联系！","ko":"협력을 기대합니다. 연락하고 지내요!","opts":[{"k":"polite","g":2,"t":"我也很期待，今后请多多关照。","ko":"저도 기대됩니다. 앞으로 잘 부탁드립니다.","n":"'今后请多多关照'가 비즈니스 마무리 정석이에요."},{"k":"casual","g":1,"t":"好的，拜拜～","ko":"좋아, 바이~","n":"비즈니스에선 너무 가벼워요."},{"k":"wrong","g":0,"t":"我不期待，但是保持联系。","ko":"기대 안 돼요, 하지만 연락해요.","n":"'不期待'가 부정이라 무례하게 들려요."}]}]},{"id":"zh-plans","emoji":"📅","title":"친구와 약속 잡기","place":"朋友之间 · 周末约会","level":"A2","desc":"친구끼리 가볍게 영화 약속 잡기","turns":[{"sp":"친구","t":"嘿，这周末有空吗？","ko":"야, 이번 주말 시간 있어?","opts":[{"k":"casual","g":2,"t":"有空啊，怎么了？","ko":"있어, 왜?","n":"친구끼리 '有空啊'가 자연스러워요."},{"k":"polite","g":1,"t":"是的，我周末有空。请问有什么事吗？","ko":"네, 주말에 시간 있습니다. 무슨 일이세요?","n":"친구에게 '请问'는 너무 딱딱해요."},{"k":"wrong","g":0,"t":"没有空，我很忙。","ko":"시간 없어, 바빠.","n":"질문하자마자 거절부터 하면 대화가 끊겨요. '有空啊，怎么了？'."}]},{"sp":"친구","t":"一起去看电影怎么样？新片上映了。","ko":"같이 영화 보러 가는 거 어때? 신작 개봉했어.","opts":[{"k":"casual","g":2,"t":"好啊，走起！几点的？","ko":"좋아, 가자! 몇 시 거야?","n":"'走起'는 친구끼리 쓰는 신나는 수락 표현이에요."},{"k":"polite","g":1,"t":"好的，我很愿意去看电影。","ko":"네, 영화 보러 가고 싶습니다.","n":"뜻은 통하지만 너무 격식적이에요."},{"k":"wrong","g":0,"t":"你去看电影吧。","ko":"너 영화 보러 가.","n":"상대만 가라는 말이 됐어요. '一起去看吧'."}]},{"sp":"친구","t":"周六下午怎么样？三点有场次。","ko":"토요일 오후 어때? 3시 회차 있어.","opts":[{"k":"casual","g":2,"t":"周六三点，可以。在哪儿见？","ko":"토요일 3시, 좋아. 어디서 만나?","n":"'在哪儿见？'가 약속 장소 묻기예요."},{"k":"polite","g":1,"t":"周六下午三点可以。","ko":"토요일 오후 3시 괜찮습니다.","n":"OK지만 '在哪儿见？'까지 이어야 대화가 이어져요."},{"k":"wrong","g":0,"t":"周六三点我见面你。","ko":"토요일 3시 내가 너를 만난다.","n":"어순 오류예요. '我们三点见' 또는 '在哪儿见？'."}]},{"sp":"친구","t":"地铁站门口见吧。","ko":"지하철역 입구에서 만나.","opts":[{"k":"casual","g":2,"t":"好嘞，三点见！","ko":"좋아, 3시에 봐!","n":"'好嘞'는 밝은 대답, '~见'는 약속 마무리예요."},{"k":"polite","g":1,"t":"明白了，我会准时到达。","ko":"알겠습니다, 제시간에 도착할게요.","n":"너무 공식적이에요."},{"k":"wrong","g":0,"t":"我看见地铁站。","ko":"지하철역이 보여.","n":"'见'를 '보다'로만 써서 어색해요. 만나자는 건 '在门口见'."}]}]}],"es":[{"id":"es-airport","emoji":"🛫","title":"공항 체크인","place":"Aeropuerto · mostrador de facturación","level":"A2","desc":"여권 제시부터 탑승구 안내까지 — 직원에게 맞는 말투 고르기","turns":[{"sp":"공항 직원","t":"Buenos días, ¿me enseña su pasaporte y su billete, por favor?","ko":"안녕하세요, 여권과 항공권 좀 보여 주시겠어요?","opts":[{"k":"polite","g":2,"t":"Buenos días, aquí tiene. Gracias.","ko":"안녕하세요, 여기 있습니다. 감사합니다.","n":"'aquí tiene'가 '여기 있습니다'의 가장 자연스러운 표현이에요."},{"k":"casual","g":1,"t":"Sí, mira.","ko":"응, 봐.","n":"'mira'는 반말·친구용이에요. 직원에게는 'aquí tiene'."},{"k":"wrong","g":0,"t":"Quiero tu pasaporte, por favor.","ko":"당신 여권을 원해요.","n":"주객이 바뀐 직역 실수예요. 내 여권을 보여줄 땐 'aquí tiene'."}]},{"sp":"공항 직원","t":"¿Cuántas maletas va a facturar?","ko":"짐은 몇 개 부치실 건가요?","opts":[{"k":"polite","g":2,"t":"Una maleta, por favor.","ko":"캐리어 하나요.","n":"간단히 개수만 말하면 자연스러워요."},{"k":"casual","g":1,"t":"Una, nada más.","ko":"하나, 그게 다야.","n":"친구한테는 OK. 직원에게는 'Una maleta, por favor'."},{"k":"wrong","g":0,"t":"Factura una maleta para mí.","ko":"내 대신 짐 하나 부쳐 줘.","n":"상대에게 부탁하는 명령이 됐어요. 'Una maleta'라고 말해요."}]},{"sp":"공항 직원","t":"¿Ventana o pasillo?","ko":"창가요, 통로요?","opts":[{"k":"polite","g":2,"t":"Ventana, si es posible.","ko":"가능하면 창가로요.","n":"'si es posible'을 붙이면 부드러워요."},{"k":"casual","g":1,"t":"Ventana.","ko":"창가.","n":"단어만 던지면 딱딱해요. 'Ventana, por favor'로."},{"k":"wrong","g":0,"t":"La ventana es mi ventana.","ko":"창문은 내 창문이야.","n":"뜻이 어색하게 튀어요. 'Ventana, por favor'면 충분해요."}]},{"sp":"공항 직원","t":"Listo. Su puerta de embarque es la B12. ¡Buen viaje!","ko":"됐습니다. 탑승구는 B12입니다. 좋은 여행 되세요!","opts":[{"k":"polite","g":2,"t":"Muchas gracias. ¡Hasta luego!","ko":"정말 감사합니다. 안녕히 계세요!","n":"깔끔한 인사예요."},{"k":"casual","g":1,"t":"Vale, adiós.","ko":"알았어, 잘 가.","n":"'adiós'는 일상용은 OK지만 직원에겐 'hasta luego'가 무난해요."},{"k":"wrong","g":0,"t":"De nada.","ko":"천만에요.","n":"상대 감사에 답하는 말이에요. 여기선 내가 감사하니까 'gracias'."}]}]},{"id":"es-restaurant","emoji":"🥘","title":"식당에서 주문하기","place":"Restaurante · mesa y cuenta","level":"A2","desc":"인원·예약 확인, 주문, 계산 요청까지","turns":[{"sp":"웨이터","t":"Buenas tardes, ¿mesa para cuántas personas?","ko":"안녕하세요, 몇 분 자리요?","opts":[{"k":"polite","g":2,"t":"Para dos, por favor.","ko":"두 명이요.","n":"'para dos'로 자연스럽게 말해요."},{"k":"casual","g":1,"t":"Dos.","ko":"둘.","n":"단어만 던지지 말고 'Para dos'로 말해요."},{"k":"wrong","g":0,"t":"¿Para cuántas personas?","ko":"몇 분이세요?","n":"웨이터 말을 그대로 따라 하면 되묻는 꼴이 돼요."}]},{"sp":"웨이터","t":"¿Tienen reserva?","ko":"예약하셨나요?","opts":[{"k":"polite","g":2,"t":"Sí, a nombre de Jeon.","ko":"네, 전 이름으로 했습니다.","n":"'a nombre de ~'가 예약자 이름 표현이에요."},{"k":"casual","g":1,"t":"Sí, creo que sí.","ko":"네, 아마요.","n":"'creo que sí'는 불확실해요. 예약이 있으면 'Sí, a nombre de...'."},{"k":"wrong","g":0,"t":"Sí, soy reserva.","ko":"네, 저는 예약입니다.","n":"'reserva'를 사람처럼 써서 어색해요. 'Tengo una reserva a nombre de Jeon'."}]},{"sp":"웨이터","t":"¿Qué van a tomar?","ko":"무엇을 드시겠어요?","opts":[{"k":"polite","g":2,"t":"Una paella de marisco y una ensalada, por favor.","ko":"해물 파에야 하나와 샐러드 하나요.","n":"'por favor'로 주문 마무리해요."},{"k":"casual","g":1,"t":"Paella y ensalada.","ko":"파에야랑 샐러드.","n":"짧고 캐주얼해요. '...por favor'를 붙이면 훨씬 정중해요."},{"k":"wrong","g":0,"t":"Quiero comer la carta.","ko":"메뉴판을 먹고 싶어요.","n":"'la carta'는 메뉴판이에요. 'Quiero pedir una paella'가 맞아요."}]},{"sp":"웨이터","t":"¿Algo más?","ko":"더 필요한 거 있으세요?","opts":[{"k":"polite","g":2,"t":"No, gracias. La cuenta, por favor.","ko":"아니요, 감사합니다. 계산서 주세요.","n":"'la cuenta, por favor'가 계산 요청 표준이에요."},{"k":"casual","g":1,"t":"Nada más, gracias.","ko":"그게 다예요, 감사합니다.","n":"OK이지만 계산을 이어서 말하면 더 매끄러워요."},{"k":"wrong","g":0,"t":"Sí, nada.","ko":"네, 아무것도 없어요.","n":"'Sí'와 'nada'가 충돌해요. 'No, nada más'."}]}]},{"id":"es-hotel","emoji":"🏨","title":"호텔 체크인","place":"Hotel · recepción","level":"A2","desc":"예약 확인, 짐 보관, 조식·체크아웃 묻기까지","turns":[{"sp":"프런트 직원","t":"Buenas noches, ¿a nombre de quién es la reserva?","ko":"안녕하세요, 예약자 성함이 어떻게 되세요?","opts":[{"k":"polite","g":2,"t":"A nombre de Jeon Hwiho, por favor.","ko":"전휘호 이름으로요.","n":"'a nombre de ~'를 그대로 쓰면 자연스러워요."},{"k":"casual","g":1,"t":"Jeon Hwiho.","ko":"전휘호.","n":"이름만 말하기보다 'A nombre de...'로 말해요."},{"k":"wrong","g":0,"t":"Mi nombre reserva.","ko":"제 이름은 예약입니다.","n":"어색한 조합이에요. 'A nombre de Jeon Hwiho'."}]},{"sp":"프런트 직원","t":"La habitación está casi lista. ¿Puede esperar diez minutos?","ko":"방이 거의 준비됐어요. 10분만 기다릴 수 있나요?","opts":[{"k":"polite","g":2,"t":"Sí, claro. ¿Puedo dejar aquí el equipaje?","ko":"네, 물론이죠. 여기 짐을 맡길 수 있을까요?","n":"'¿Puedo...?'로 질문을 이어 가요."},{"k":"casual","g":1,"t":"Vale, espero.","ko":"응, 기다릴게.","n":"캐주얼해요. 'Sí, claro'가 무난해요."},{"k":"wrong","g":0,"t":"Sí, espero diez minutos para ti.","ko":"당신을 위해 10분 기다려 줄게.","n":"'para ti'가 어색해요. '¿Puedo esperar aquí?' 정도로."}]},{"sp":"프런트 직원","t":"El desayuno es de siete a diez en el segundo piso.","ko":"조식은 7시~10시, 2층입니다.","opts":[{"k":"polite","g":2,"t":"Gracias. ¿A qué hora es el check-out?","ko":"감사합니다. 체크아웃은 몇 시예요?","n":"확인 질문을 적극적으로 이어 붙여요."},{"k":"casual","g":1,"t":"Ah, vale.","ko":"아, 알았어.","n":"너무 짧아요. 'Gracias, ¿a qué hora es el check-out?'."},{"k":"wrong","g":0,"t":"Quiero desayuno en mi piso.","ko":"내 층에서 조식을 원해요.","n":"'piso'는 층이에요. 뜻이 달라져요."}]},{"sp":"프런트 직원","t":"¿Necesita algo más?","ko":"더 필요한 거 있으세요?","opts":[{"k":"polite","g":2,"t":"No, nada más. Muchas gracias.","ko":"아니요, 그게 다예요. 정말 감사합니다.","n":"깔끔한 마무리예요."},{"k":"casual","g":1,"t":"Na, vale.","ko":"없어, 알았어.","n":"너무 가벼워요."},{"k":"wrong","g":0,"t":"Sí, necesito su ayuda nada.","ko":"네, 아무 도움도 필요 없어요.","n":"'sí'와 'nada'가 모순이에요. 'No, gracias'."}]}]},{"id":"es-directions","emoji":"🗺️","title":"길 묻기","place":"En la calle · pedir direcciones","level":"A2","desc":"'Perdone, ¿cómo llego a~?'로 묻고 되짚어 확인하기","turns":[{"sp":"지나가는 사람","t":"Hola, ¿busca algo?","ko":"안녕하세요, 뭐 찾으세요?","opts":[{"k":"polite","g":2,"t":"Sí, perdone, ¿cómo llego a la estación de metro?","ko":"네, 실례합니다, 지하철역에 어떻게 가나요?","n":"'perdone' + '¿cómo llego a...?'가 길 묻기 정석이에요."},{"k":"casual","g":1,"t":"Oye, ¿dónde está el metro?","ko":"저기, 지하철 어디야?","n":"'oye'는 친구·동년배용이에요. 낯선 사람에겐 'perdone'."},{"k":"wrong","g":0,"t":"Sí, quiero tu estación.","ko":"네, 당신의 역을 원해요.","n":"어색한 소유 표현이에요. '¿cómo llego a la estación?'."}]},{"sp":"지나가는 사람","t":"Siga todo recto y gire a la derecha en la segunda calle.","ko":"쭉 가서 두 번째 길에서 오른쪽으로 도세요.","opts":[{"k":"polite","g":2,"t":"Todo recto y a la derecha en la segunda, ¿verdad? Gracias.","ko":"쭉 가서 두 번째에서 오른쪽, 맞죠? 감사합니다.","n":"되짚어 확인하는 '¿verdad?'가 자연스러워요."},{"k":"casual","g":1,"t":"Vale, recto, derecha.","ko":"알았어, 직진, 오른쪽.","n":"OK지만 '¿verdad?'로 확인해 보면 더 안심돼요."},{"k":"wrong","g":0,"t":"¿Derecha o izquierda? Me da igual.","ko":"오른쪽이야 왼쪽이야? 난 상관없어.","n":"무례하게 들려요."}]},{"sp":"지나가는 사람","t":"Son unos diez minutos andando. También hay metro.","ko":"걸어서 10분쯤이에요. 지하철도 있어요.","opts":[{"k":"polite","g":2,"t":"Voy andando, entonces. Muchas gracias.","ko":"그럼 걸어갈게요. 감사합니다.","n":"'entonces'로 자연스럽게 결정을 표현해요."},{"k":"casual","g":1,"t":"Vale, voy andando.","ko":"알았어, 걸어갈게.","n":"OK예요. 'entonces'를 넣으면 더 자연스러워요."},{"k":"wrong","g":0,"t":"Camina diez minutos tú.","ko":"당신이 10분 걸으세요.","n":"상대에게 걷으라는 명령이 됐어요."}]},{"sp":"지나가는 사람","t":"De nada. ¡Buen camino!","ko":"천만에요. 좋은 길 되세요!","opts":[{"k":"polite","g":2,"t":"Igualmente, ¡hasta luego!","ko":"마찬가지로요, 안녕히 계세요!","n":"'igualmente'로 인사를 받아줘요."},{"k":"casual","g":1,"t":"Chao.","ko":"잘 가.","n":"가벼운 작별이에요. 낯선 사람에겐 'hasta luego'가 무난해요."},{"k":"wrong","g":0,"t":"Te quiero.","ko":"사랑해.","n":"낯선 사람에게 쓸 말이 아니에요."}]}]},{"id":"es-business","emoji":"🤝","title":"비즈니스 첫 인사","place":"Oficina · primer encuentro","level":"B1","desc":"usted 존댓말로 자기소개하고 동료 소개 받기","turns":[{"sp":"거래처 담당자","t":"Encantado. Soy Carlos Martínez, director de marketing.","ko":"만나서 반갑습니다. 마케팅 디렉터 카를로스 마르티네스입니다.","opts":[{"k":"polite","g":2,"t":"Encantado, Carlos. Me llamo Jeon Hwiho.","ko":"반갑습니다, 카를로스. 전휘호라고 합니다.","n":"'Encantado'로 인사를 받고 'Me llamo...'로 자기소개해요."},{"k":"casual","g":1,"t":"Hola, ¿qué tal? Soy Hwiho.","ko":"안녕, 어때? 나 휘호야.","n":"친구 같은 인사예요. 첫 비즈니스엔 'Encantado'."},{"k":"wrong","g":0,"t":"¿Cuántos años tienes, Carlos?","ko":"카를로스, 몇 살이야?","n":"첫 비즈니스 자리에서 반말로 나이를 묻는 건 실례예요."}]},{"sp":"거래처 담당자","t":"Le presento a Ana, de nuestra oficina en Madrid.","ko":"마드리드 사무소의 아나를 소개합니다.","opts":[{"k":"polite","g":2,"t":"Mucho gusto, Ana. Encantado de conocerla.","ko":"반갑습니다, 아나. 만나 뵙게 되어 영광입니다.","n":"'Mucho gusto' + 'Encantado de conocerla'로 격식 인사를 맞춰요."},{"k":"casual","g":1,"t":"Hola, Ana.","ko":"안녕, 아나.","n":"너무 짧아요."},{"k":"wrong","g":0,"t":"Dame tu tarjeta ahora.","ko":"지금 명함 줘.","n":"명령조예요. '¿Me da su tarjeta, por favor?'로 부탁해요."}]},{"sp":"거래처 담당자","t":"¿En qué sector trabaja usted?","ko":"어떤 분야에서 일하세요?","opts":[{"k":"polite","g":2,"t":"Trabajo en inteligencia artificial aplicada a la medicina.","ko":"의료에 적용되는 인공지능 분야에서 일합니다.","n":"'trabajar en + 분야'로 자연스럽게 답해요."},{"k":"casual","g":1,"t":"En IA médica, ¿y tú?","ko":"의료 AI 쪽, 넌?","n":"'¿y tú?'는 반말이에요. 첫 비즈니스엔 '¿y usted?'."},{"k":"wrong","g":0,"t":"Soy trabajo en médico.","ko":"나는 일은 의사야.","n":"'soy'와 'trabajo'가 겹친 문법 오류예요. 'Trabajo en...'."}]},{"sp":"거래처 담당자","t":"Esperamos trabajar con usted. ¡Mantengamos el contacto!","ko":"함께 일하게 되길 기대합니다. 연락하고 지내요!","opts":[{"k":"polite","g":2,"t":"Igualmente, será un placer. ¡Hasta pronto!","ko":"저도요, 영광일 겁니다. 곧 뵙겠습니다!","n":"'Igualmente' + 'será un placer'가 격식 마무리예요."},{"k":"casual","g":1,"t":"Vale, nos vemos.","ko":"알았어, 또 봐.","n":"가벼워요. 비즈니스엔 'Hasta pronto'."},{"k":"wrong","g":0,"t":"No quiero contacto.","ko":"연락하고 싶지 않아요.","n":"정반대 의미예요. 'Igualmente'로 받아주세요."}]}]},{"id":"es-plans","emoji":"📅","title":"친구와 약속 잡기","place":"Con amigos · plan de fin de semana","level":"A2","desc":"tú 반말로 영화 약속 잡기 — 친구 사이의 온도","turns":[{"sp":"친구","t":"¿Estás libre este fin de semana?","ko":"이번 주말 시간 있어?","opts":[{"k":"casual","g":2,"t":"Sí, ¿qué pasa?","ko":"응, 왜?","n":"친구끼리 '¿qué pasa?'가 자연스러워요."},{"k":"polite","g":1,"t":"Sí, estoy libre. ¿En qué puedo ayudarle?","ko":"네, 한가합니다. 무엇을 도와드릴까요?","n":"친구에게 너무 격식적이에요."},{"k":"wrong","g":0,"t":"No, estoy ocupado siempre.","ko":"안 돼, 난 항상 바빠.","n":"대화를 바로 끊어요. 'Sí, ¿qué pasa?'."}]},{"sp":"친구","t":"¿Vamos al cine? Estrenan una película nueva.","ko":"영화 보러 갈래? 신작 개봉한대.","opts":[{"k":"casual","g":2,"t":"¡Buena idea! ¿A qué hora?","ko":"좋아! 몇 시?","n":"'¡Buena idea!'가 신나는 수락 표현이에요."},{"k":"polite","g":1,"t":"Sí, me gustaría ir al cine con usted.","ko":"네, 당신과 영화관에 가고 싶습니다.","n":"'usted'를 친구에게 쓰면 어색해요."},{"k":"wrong","g":0,"t":"Ve al cine tú.","ko":"너 영화 보러 가.","n":"상대만 가라는 말이에요. '¡Vamos!'라고 같이 가요."}]},{"sp":"친구","t":"El sábado por la tarde, ¿te va bien? Hay función a las tres.","ko":"토요일 오후 어때? 3시 회차 있어.","opts":[{"k":"casual","g":2,"t":"El sábado a las tres me va bien. ¿Dónde quedamos?","ko":"토요일 3시 괜찮아. 어디서 만날까?","n":"'¿Dónde quedamos?'가 만날 곳 묻기예요."},{"k":"polite","g":1,"t":"El sábado por la tarde es aceptable.","ko":"토요일 오후는 수용 가능합니다.","n":"딱딱해요. 'me va bien'이 자연스러워요."},{"k":"wrong","g":0,"t":"Sábado tres yo encuentro tú.","ko":"토요일 셋 나는 너를 만난다.","n":"어순·인칭 오류예요. 'Quedamos el sábado a las tres'."}]},{"sp":"친구","t":"Quedamos en la puerta del metro.","ko":"지하철 입구에서 만나자.","opts":[{"k":"casual","g":2,"t":"¡Vale, a las tres!","ko":"좋아, 3시에!","n":"자연스러운 약속 마무리예요."},{"k":"polite","g":1,"t":"De acuerdo, estaré puntual.","ko":"알겠습니다, 제시간에 도착할게요.","n":"격식적이지만 틀리진 않아요."},{"k":"wrong","g":0,"t":"Veo la puerta del metro.","ko":"지하철 문이 보여.","n":"'ver'를 '보다'로만 써서 어색해요. 만나자는 건 'quedamos'."}]}]}],"en":[{"id":"en-airport","emoji":"🛫","title":"공항 체크인","place":"Airport · check-in counter","level":"A2","desc":"여권 제시부터 탑승구 안내까지 — 직원에게 맞는 말투 고르기","turns":[{"sp":"공항 직원","t":"Good morning. May I see your passport and ticket, please?","ko":"안녕하세요. 여권과 항공권 좀 보여 주시겠어요?","opts":[{"k":"polite","g":2,"t":"Good morning. Here you are.","ko":"안녕하세요. 여기 있습니다.","n":"'Here you are'가 물건을 건넬 때 가장 자연스러운 표현이에요."},{"k":"casual","g":1,"t":"Yeah, here.","ko":"응, 여기.","n":"'Yeah, here'는 친구한테 쓰는 말투예요. 직원에겐 'Here you are'."},{"k":"wrong","g":0,"t":"Please give me your passport.","ko":"당신 여권을 주세요.","n":"주객이 바뀐 직역 실수예요. 내가 보여줄 땐 'Here you are'."}]},{"sp":"공항 직원","t":"How many bags are you checking?","ko":"짐은 몇 개 부치시나요?","opts":[{"k":"polite","g":2,"t":"Just one suitcase.","ko":"캐리어 하나뿐이에요.","n":"'Just one'으로 간단히 대답해요."},{"k":"casual","g":1,"t":"One.","ko":"하나.","n":"단어만 던지면 퉁명스러워요. 'Just one suitcase'."},{"k":"wrong","g":0,"t":"I check your bag.","ko":"내가 당신 가방을 부칩니다.","n":"상대 가방을 부친다는 뜻이 됐어요. 'One bag, please'."}]},{"sp":"공항 직원","t":"Would you like a window or an aisle seat?","ko":"창가와 통로 중 어느 좌석이 좋으세요?","opts":[{"k":"polite","g":2,"t":"A window seat, please.","ko":"창가 좌석으로요.","n":"'A window seat, please'가 무난해요."},{"k":"casual","g":1,"t":"Window.","ko":"창가.","n":"OK하지만 'please'를 붙이면 부드러워요."},{"k":"wrong","g":0,"t":"I want window.","ko":"나는 창문 원해.","n":"관사·명사가 빠진 어색한 문장이에요. 'A window seat, please'."}]},{"sp":"공항 직원","t":"Here's your boarding pass. Boarding is at gate B12.","ko":"탑승권입니다. 탑승구는 B12입니다.","opts":[{"k":"polite","g":2,"t":"Thank you very much. Have a good day.","ko":"정말 감사합니다. 좋은 하루 되세요.","n":"감사 + 마무리 인사예요."},{"k":"casual","g":1,"t":"Thanks, bye.","ko":"고마워, 잘 가.","n":"가볍지만 OK. 'Have a good day'가 더 정중해요."},{"k":"wrong","g":0,"t":"You're welcome.","ko":"천만에요.","n":"상대가 감사할 때 쓰는 말이에요. 여기선 내가 'Thank you'."}]}]},{"id":"en-restaurant","emoji":"🍝","title":"식당에서 주문하기","place":"Restaurant · table and check","level":"A2","desc":"인원 말하기, 자리 선택, 주문, 계산 요청까지","turns":[{"sp":"서버","t":"Hi, welcome! How many in your party?","ko":"안녕하세요, 어서 오세요! 몇 분이세요?","opts":[{"k":"polite","g":2,"t":"Two, please.","ko":"두 명이요.","n":"'Two, please'가 자연스러워요."},{"k":"casual","g":1,"t":"Two.","ko":"둘.","n":"단어만 던지지 말고 'please'를 붙여요."},{"k":"wrong","g":0,"t":"How many?","ko":"몇 명?","n":"되묻는 꼴이 돼요. 'Two, please'."}]},{"sp":"서버","t":"Booth or table?","ko":"부스요, 테이블이요?","opts":[{"k":"polite","g":2,"t":"A booth, please, if one's available.","ko":"부스로요, 가능하면요.","n":"'if one's available'을 붙이면 부드러워요."},{"k":"casual","g":1,"t":"Booth.","ko":"부스.","n":"OK예요. 'A booth, please'."},{"k":"wrong","g":0,"t":"I am booth.","ko":"저는 부스입니다.","n":"어색한 직역이에요. 'A booth, please'."}]},{"sp":"서버","t":"Are you ready to order?","ko":"주문하시겠어요?","opts":[{"k":"polite","g":2,"t":"Yes, I'll have the pasta, please.","ko":"네, 파스타로 할게요.","n":"주문은 'I'll have ~'가 가장 자연스러워요."},{"k":"casual","g":1,"t":"Pasta.","ko":"파스타.","n":"너무 짧아요. 'I'll have the pasta'."},{"k":"wrong","g":0,"t":"I want to eat pasta now.","ko":"지금 파스타를 먹고 싶어요.","n":"직역투예요. 'I'll have the pasta, please'가 자연스러워요."}]},{"sp":"서버","t":"How was everything?","ko":"식사는 어떠셨어요?","opts":[{"k":"polite","g":2,"t":"Everything was great, thank you. Could we get the check?","ko":"모두 좋았어요, 감사합니다. 계산서 주시겠어요?","n":"'Could we get the check?'가 계산 요청 정석이에요."},{"k":"casual","g":1,"t":"Good. Check, please.","ko":"좋아. 계산서.","n":"괜찮지만 'Everything was great'가 더 정중해요."},{"k":"wrong","g":0,"t":"Yes, I pay you now.","ko":"네, 지금 당신에게 돈을 냅니다.","n":"어색한 표현이에요. 'Could we get the check?'"}]}]},{"id":"en-hotel","emoji":"🏨","title":"호텔 체크인","place":"Hotel · front desk","level":"A2","desc":"예약 확인, 짐 보관, 조식·체크아웃 묻기까지","turns":[{"sp":"프런트 직원","t":"Good evening. Do you have a reservation?","ko":"안녕하세요. 예약하셨나요?","opts":[{"k":"polite","g":2,"t":"Yes, under the name Jeon Hwiho.","ko":"네, 전휘호 이름으로요.","n":"'under the name ~'이 예약자 이름 표현이에요."},{"k":"casual","g":1,"t":"Yeah, Jeon Hwiho.","ko":"응, 전휘호.","n":"OK하지만 'under the name'이 더 명확해요."},{"k":"wrong","g":0,"t":"I am reservation.","ko":"저는 예약입니다.","n":"'~입니다' 직역 오류예요. 'I have a reservation'."}]},{"sp":"프런트 직원","t":"Your room isn't quite ready yet, but we can hold your bags.","ko":"방이 아직 준비 안 됐지만 짐은 맡아 드릴 수 있어요.","opts":[{"k":"polite","g":2,"t":"That would be great, thank you.","ko":"그러면 정말 좋겠어요, 감사합니다.","n":"'That would be great'가 공손한 수락 표현이에요."},{"k":"casual","g":1,"t":"Cool, thanks.","ko":"좋아, 고마워.","n":"캐주얼하지만 OK예요."},{"k":"wrong","g":0,"t":"You hold my bags now.","ko":"지금 내 가방을 들어요.","n":"명령조예요. 'Could you hold my bags?'로 부탁해요."}]},{"sp":"프런트 직원","t":"Breakfast is from 7 to 10 on the second floor.","ko":"조식은 7시~10시, 2층입니다.","opts":[{"k":"polite","g":2,"t":"Great, thank you. What time is checkout?","ko":"좋아요, 감사합니다. 체크아웃은 몇 시예요?","n":"확인 질문을 자연스럽게 이어 붙였어요."},{"k":"casual","g":1,"t":"Okay.","ko":"알았어.","n":"너무 짧아요."},{"k":"wrong","g":0,"t":"I eat breakfast in your floor.","ko":"당신 층에서 조식 먹어요.","n":"'your floor'가 어색해요. 'on the second floor'."}]},{"sp":"프런트 직원","t":"Is there anything else I can help you with?","ko":"더 도와드릴 일 있으세요?","opts":[{"k":"polite","g":2,"t":"No, that's all. Thank you so much.","ko":"아니요, 그게 다예요. 정말 감사합니다.","n":"깔끔한 마무리예요."},{"k":"casual","g":1,"t":"Nope, thanks.","ko":"없어, 고마워.","n":"가볍지만 OK예요."},{"k":"wrong","g":0,"t":"Yes, nothing.","ko":"네, 아무것도 없어요.","n":"모순이에요. 'No, that's all'."}]}]},{"id":"en-directions","emoji":"🗺️","title":"길 묻기","place":"On the street · asking directions","level":"A2","desc":"'Excuse me, how do I get to~?'로 묻고 되짚어 확인하기","turns":[{"sp":"지나가는 사람","t":"Hi, are you looking for something?","ko":"안녕하세요, 뭐 찾고 계세요?","opts":[{"k":"polite","g":2,"t":"Yes, excuse me. How do I get to the subway station?","ko":"네, 실례합니다. 지하철역에 어떻게 가나요?","n":"'Excuse me' + 'How do I get to...?'가 정석이에요."},{"k":"casual","g":1,"t":"Hey, where's the subway?","ko":"야, 지하철 어디야?","n":"'Hey'는 가벼워요. 낯선 사람에겐 'Excuse me'."},{"k":"wrong","g":0,"t":"I want your subway.","ko":"당신의 지하철을 원해요.","n":"어색한 소유 표현이에요. 'Where's the subway station?'."}]},{"sp":"지나가는 사람","t":"Go straight and turn right at the second street.","ko":"쭉 가서 두 번째 길에서 오른쪽으로 도세요.","opts":[{"k":"polite","g":2,"t":"Straight and right at the second, right? Thank you.","ko":"직진해서 두 번째에서 오른쪽, 맞죠? 감사합니다.","n":"되짚어 확인하는 'right?'가 자연스러워요."},{"k":"casual","g":1,"t":"Got it, straight, right.","ko":"알았어, 직진, 오른쪽.","n":"OK예요."},{"k":"wrong","g":0,"t":"Right or left? I don't care.","ko":"오른쪽이야 왼쪽이야? 난 상관없어.","n":"무례하게 들려요."}]},{"sp":"지나가는 사람","t":"It's about a ten-minute walk. You can also take the subway.","ko":"걸어서 10분쯤이에요. 지하철을 타도 돼요.","opts":[{"k":"polite","g":2,"t":"I'll walk, then. Thanks a lot.","ko":"그럼 걸어갈게요. 정말 고마워요.","n":"'then'으로 자연스럽게 결정을 표현해요."},{"k":"casual","g":1,"t":"I'll walk.","ko":"걸어갈게.","n":"OK예요."},{"k":"wrong","g":0,"t":"You walk ten minutes.","ko":"당신이 10분 걸으세요.","n":"상대에게 걷으라는 명령이 됐어요. 'I'll walk'."}]},{"sp":"지나가는 사람","t":"You're welcome. Have a nice day!","ko":"천만에요. 좋은 하루 되세요!","opts":[{"k":"polite","g":2,"t":"You too, thanks!","ko":"당신도요, 감사합니다!","n":"'You too'로 인사를 받아줘요."},{"k":"casual","g":1,"t":"Yeah, bye.","ko":"응, 잘 가.","n":"가벼워요."},{"k":"wrong","g":0,"t":"I love you.","ko":"사랑해요.","n":"낯선 사람에게 어울리지 않아요."}]}]},{"id":"en-business","emoji":"🤝","title":"비즈니스 첫 인사","place":"Office · first meeting","level":"B1","desc":"첫 만남에서 자기소개하고 스몰토크 이어 가기","turns":[{"sp":"거래처 담당자","t":"Nice to meet you. I'm Carlos, marketing director.","ko":"만나서 반갑습니다. 마케팅 디렉터 카를로스입니다.","opts":[{"k":"polite","g":2,"t":"Nice to meet you, Carlos. I'm Hwiho Jeon.","ko":"반갑습니다, 카를로스. 전휘호입니다.","n":"'Nice to meet you' + 자기소개가 표준이에요."},{"k":"casual","g":1,"t":"Hey, I'm Hwiho.","ko":"안녕, 나 휘호야.","n":"친구 같은 인사예요. 첫 비즈니스엔 'Nice to meet you'."},{"k":"wrong","g":0,"t":"How old are you, Carlos?","ko":"카를로스, 몇 살이야?","n":"첫 비즈니스 자리에서 나이를 묻는 건 실례예요."}]},{"sp":"거래처 담당자","t":"This is Ana from our Madrid office.","ko":"마드리드 사무소의 아나입니다.","opts":[{"k":"polite","g":2,"t":"Nice to meet you, Ana. I've heard great things about your team.","ko":"반갑습니다, 아나. 팀에 대한 좋은 이야기를 많이 들었어요.","n":"'I've heard great things about...'가 자연스러운 스몰토크예요."},{"k":"casual","g":1,"t":"Hi Ana.","ko":"안녕 아나.","n":"너무 짧아요."},{"k":"wrong","g":0,"t":"Give me your card now.","ko":"지금 명함 줘.","n":"명령조예요. 'May I have your card?'로 부탁해요."}]},{"sp":"거래처 담당자","t":"What field do you work in?","ko":"어떤 분야에서 일하세요?","opts":[{"k":"polite","g":2,"t":"I work in AI for medical imaging.","ko":"의료 영상 AI 분야에서 일합니다.","n":"'I work in + 분야'가 자연스러워요."},{"k":"casual","g":1,"t":"AI stuff.","ko":"AI 쪽이요.","n":"너무 캐주얼해요. 'I work in medical AI'."},{"k":"wrong","g":0,"t":"I am work medical AI.","ko":"나는 일 의료 AI.","n":"be동사 + 동사원형 오류예요. 'I work in medical AI'."}]},{"sp":"거래처 담당자","t":"We'd love to work with you. Let's stay in touch!","ko":"함께 일하고 싶습니다. 연락하고 지내요!","opts":[{"k":"polite","g":2,"t":"Likewise. I'd be glad to. Have a great day!","ko":"저도요. 기꺼이요. 좋은 하루 보내세요!","n":"'Likewise' + 'I'd be glad to'가 격식 마무리예요."},{"k":"casual","g":1,"t":"Sure, see ya.","ko":"그래, 또 봐.","n":"가벼워요."},{"k":"wrong","g":0,"t":"I don't want to stay in touch.","ko":"연락하고 지내고 싶지 않아요.","n":"정반대 의미예요."}]}]},{"id":"en-plans","emoji":"📅","title":"친구와 약속 잡기","place":"With a friend · weekend plans","level":"A2","desc":"친구끼리 가볍게 영화 약속 잡기","turns":[{"sp":"친구","t":"Hey, are you free this weekend?","ko":"야, 이번 주말 시간 있어?","opts":[{"k":"casual","g":2,"t":"Yeah, what's up?","ko":"응, 왜?","n":"친구끼리 'Yeah, what's up?'가 자연스러워요."},{"k":"polite","g":1,"t":"Yes, I am free. How may I help you?","ko":"네, 한가합니다. 무엇을 도와드릴까요?","n":"친구에게 너무 격식적이에요."},{"k":"wrong","g":0,"t":"No, I'm always busy.","ko":"안 돼, 난 항상 바빠.","n":"대화를 끊어요."}]},{"sp":"친구","t":"Wanna go see a movie? There's a new one out.","ko":"영화 보러 갈래? 신작 나왔어.","opts":[{"k":"casual","g":2,"t":"Sure, let's go! What time?","ko":"좋아, 가자! 몇 시?","n":"'Sure, let's go!'로 신나게 수락해요."},{"k":"polite","g":1,"t":"Yes, I would be delighted to attend a film with you.","ko":"네, 기꺼이 함께 영화를 보겠습니다.","n":"친구에게 너무 딱딱해요."},{"k":"wrong","g":0,"t":"You go see the movie.","ko":"너 영화 보러 가.","n":"상대만 가라는 말이에요. 'Let's go'."}]},{"sp":"친구","t":"How about Saturday afternoon? There's a 3 p.m. showing.","ko":"토요일 오후 어때? 3시 상영 있어.","opts":[{"k":"casual","g":2,"t":"Saturday at three works for me. Where should we meet?","ko":"토요일 3시 괜찮아. 어디서 만날까?","n":"'works for me' + 'Where should we meet?'가 자연스러워요."},{"k":"polite","g":1,"t":"Saturday afternoon is acceptable.","ko":"토요일 오후는 괜찮습니다.","n":"딱딱해요."},{"k":"wrong","g":0,"t":"Saturday three I meet you.","ko":"토요일 셋 나는 너를 만난다.","n":"어색한 어순이에요. 'Let's meet at three on Saturday'."}]},{"sp":"친구","t":"Let's meet at the subway entrance.","ko":"지하철 입구에서 만나자.","opts":[{"k":"casual","g":2,"t":"Sounds good, see you at three!","ko":"좋아, 3시에 봐!","n":"'Sounds good'이 자연스러운 마무리예요."},{"k":"polite","g":1,"t":"Understood. I will arrive punctually.","ko":"이해했습니다. 정시에 도착하겠습니다.","n":"너무 격식적이에요."},{"k":"wrong","g":0,"t":"I see the subway entrance.","ko":"지하철 입구가 보여.","n":"'see'를 '보다'로만 썼어요. 만나자는 건 'meet'."}]}]}],"tr":[{"id":"tr-airport","emoji":"🛫","title":"공항 체크인","place":"Havalimanı · check-in bankosu","level":"A2","desc":"여권 제시부터 탑승구 안내까지 — 'Buyurun'으로 시작하는 정중한 대화","turns":[{"sp":"공항 직원","t":"İyi günler. Pasaportunuzu ve biletinizi gösterebilir misiniz?","ko":"안녕하세요. 여권과 항공권을 보여 주시겠어요?","opts":[{"k":"polite","g":2,"t":"İyi günler. Buyurun, burada.","ko":"안녕하세요. 여기 있습니다.","n":"'Buyurun'은 뭔가를 건넬 때 쓰는 필수 표현이에요."},{"k":"casual","g":1,"t":"Al, burada.","ko":"가져가, 여기.","n":"'Al'은 반말(sen)이에요. 직원에게는 'Buyurun'."},{"k":"wrong","g":0,"t":"Pasaportunu ver lütfen.","ko":"네 여권을 줘.","n":"주객이 바뀌었어요. 내가 보여줄 땐 'Buyurun'."}]},{"sp":"공항 직원","t":"Kaç bagajınız var?","ko":"짐이 몇 개세요?","opts":[{"k":"polite","g":2,"t":"Bir bavulum var.","ko":"캐리어 하나 있습니다.","n":"'var'로 간단히 개수를 말해요."},{"k":"casual","g":1,"t":"Bir tane.","ko":"한 개.","n":"OK하지만 'Bir bavulum var'가 더 자연스러워요."},{"k":"wrong","g":0,"t":"Senin bavulun var mı?","ko":"당신 짐 있어요?","n":"상대에게 되묻는 꼴이 돼요. 'Bir bavulum var'."}]},{"sp":"공항 직원","t":"Cam kenarı mı, koridor mu istersiniz?","ko":"창가요, 통로요?","opts":[{"k":"polite","g":2,"t":"Cam kenarı, lütfen.","ko":"창가로요.","n":"'lütfen'으로 공손하게 말해요."},{"k":"casual","g":1,"t":"Cam kenarı.","ko":"창가.","n":"OK예요. 'lütfen'을 붙여요."},{"k":"wrong","g":0,"t":"Pencere istiyorum.","ko":"창문을 원합니다.","n":"'pencere'는 실제 창문이에요. 좌석은 'cam kenarı'."}]},{"sp":"공항 직원","t":"Buyurun biniş kartınız. Biniş kapısı B12.","ko":"탑승권입니다. 탑승구는 B12입니다.","opts":[{"k":"polite","g":2,"t":"Teşekkür ederim, iyi günler.","ko":"감사합니다, 안녕히 계세요.","n":"'Teşekkür ederim' + 'iyi günler'로 깔끔하게."},{"k":"casual","g":1,"t":"Sağ ol.","ko":"고마워.","n":"'Sağ ol'은 반말·친구용이에요. 직원에게는 'Teşekkür ederim'."},{"k":"wrong","g":0,"t":"Rica ederim.","ko":"천만에요.","n":"상대가 감사할 때 쓰는 말이에요. 여기선 'Teşekkür ederim'."}]}]},{"id":"tr-restaurant","emoji":"🥙","title":"식당에서 주문하기","place":"Restoran · sipariş ve hesap","level":"A2","desc":"인원 말하기, 자리 선택, 주문, 계산 요청까지","turns":[{"sp":"웨이터","t":"Hoş geldiniz! Kaç kişisiniz?","ko":"어서 오세요! 몇 분이세요?","opts":[{"k":"polite","g":2,"t":"İki kişiyiz.","ko":"두 명입니다.","n":"'İki kişiyiz'가 자연스러워요."},{"k":"casual","g":1,"t":"İki.","ko":"둘.","n":"단어만 던지지 말고 'İki kişiyiz'."},{"k":"wrong","g":0,"t":"Kaç kişi?","ko":"몇 명?","n":"웨이터 말을 그대로 따라 하면 되묻는 꼴이에요."}]},{"sp":"웨이터","t":"İçeride mi, dışarıda mı oturmak istersiniz?","ko":"실내요, 야외요?","opts":[{"k":"polite","g":2,"t":"İçeride, lütfen.","ko":"실내로요.","n":"'lütfen'으로 부드럽게 말해요."},{"k":"casual","g":1,"t":"İçeride.","ko":"실내.","n":"OK예요."},{"k":"wrong","g":0,"t":"Senin içindesin.","ko":"당신이 안에 있어요.","n":"어색한 직역이에요. 'İçeride oturmak istiyorum'."}]},{"sp":"웨이터","t":"Ne alırsınız?","ko":"무엇으로 하시겠어요?","opts":[{"k":"polite","g":2,"t":"Bir kebap ve bir ayran, lütfen.","ko":"케밥 하나와 아이란 하나요.","n":"주문은 'Bir ... lütfen'으로 말해요."},{"k":"casual","g":1,"t":"Kebap, ayran.","ko":"케밥, 아이란.","n":"짧고 캐주얼해요."},{"k":"wrong","g":0,"t":"Menüyü yemek istiyorum.","ko":"메뉴판을 먹고 싶어요.","n":"'menü'는 메뉴판이에요. 'Bir kebap istiyorum'."}]},{"sp":"웨이터","t":"Afiyet olsun. Başka bir şey ister misiniz?","ko":"맛있게 드세요. 더 필요한 거 있으세요?","opts":[{"k":"polite","g":2,"t":"Hayır, teşekkürler. Hesabı alabilir miyim?","ko":"아니요, 감사합니다. 계산서 받을 수 있을까요?","n":"'Hesabı alabilir miyim?'가 계산 요청 정석이에요."},{"k":"casual","g":1,"t":"Yok, sağ ol.","ko":"없어, 고마워.","n":"'sağ ol'은 반말이에요. 'teşekkürler'가 무난해요."},{"k":"wrong","g":0,"t":"Evet, hiçbir şey.","ko":"네, 아무것도 없어요.","n":"'evet'와 'hiçbir şey'가 충돌해요. 'Hayır, başka bir şey yok'."}]}]},{"id":"tr-hotel","emoji":"🏨","title":"호텔 체크인","place":"Otel · resepsiyon","level":"A2","desc":"예약 확인, 짐 보관, 조식·체크아웃 묻기까지","turns":[{"sp":"프런트 직원","t":"İyi akşamlar, rezervasyon kimin adına?","ko":"안녕하세요, 예약자 성함은요?","opts":[{"k":"polite","g":2,"t":"Jeon Hwiho adına.","ko":"전휘호 이름으로요.","n":"'~ adına'가 예약자 이름 표현이에요."},{"k":"casual","g":1,"t":"Jeon Hwiho.","ko":"전휘호.","n":"OK하지만 'adına'를 붙여요."},{"k":"wrong","g":0,"t":"Benim adım rezervasyon.","ko":"제 이름은 예약입니다.","n":"어색한 조합이에요. 'Rezervasyonum var, adım Jeon Hwiho'."}]},{"sp":"프런트 직원","t":"Odanız henüz hazır değil, ama çantalarınızı alabiliriz.","ko":"방이 아직 준비 안 됐지만 짐은 맡을 수 있어요.","opts":[{"k":"polite","g":2,"t":"Çok iyi olur, teşekkür ederim.","ko":"정말 좋겠어요, 감사합니다.","n":"'Çok iyi olur'가 자연스러운 수락 표현이에요."},{"k":"casual","g":1,"t":"Tamam, sağ ol.","ko":"알았어, 고마워.","n":"반말이에요. 'teşekkür ederim'."},{"k":"wrong","g":0,"t":"Çantalarımı sen al.","ko":"내 짐을 네가 가져.","n":"명령조·반말이에요. 'Çantalarımı alabilir misiniz?'"}]},{"sp":"프런트 직원","t":"Kahvaltı yedi ile on arası, ikinci katta.","ko":"조식은 7시~10시, 2층입니다.","opts":[{"k":"polite","g":2,"t":"Teşekkürler. Çıkış saati kaçta?","ko":"감사합니다. 체크아웃은 몇 시예요?","n":"질문을 자연스럽게 이어 붙였어요."},{"k":"casual","g":1,"t":"Tamam.","ko":"알았어.","n":"너무 짧아요."},{"k":"wrong","g":0,"t":"Kahvaltıyı senin katında yerim.","ko":"당신 층에서 조식 먹을게.","n":"'senin katında'가 반말·어색해요. 'ikinci katta'."}]},{"sp":"프런트 직원","t":"Başka bir isteğiniz var mı?","ko":"다른 요청 있으세요?","opts":[{"k":"polite","g":2,"t":"Hayır, hepsi bu. Çok teşekkür ederim.","ko":"아니요, 그게 다예요. 정말 감사합니다.","n":"깔끔한 마무리예요."},{"k":"casual","g":1,"t":"Yok, tamam.","ko":"없어, 알았어.","n":"가벼워요."},{"k":"wrong","g":0,"t":"Evet, hiçbir şey.","ko":"네, 아무것도 없어요.","n":"모순이에요. 'Hayır, hepsi bu'."}]}]},{"id":"tr-directions","emoji":"🗺️","title":"길 묻기","place":"Sokakta · yol sormak","level":"A2","desc":"'Affedersiniz, ~ nasıl gidebilirim?'로 묻고 되짚어 확인하기","turns":[{"sp":"지나가는 사람","t":"Merhaba, bir şey mi arıyorsunuz?","ko":"안녕하세요, 뭐 찾으세요?","opts":[{"k":"polite","g":2,"t":"Affedersiniz, metro istasyonuna nasıl gidebilirim?","ko":"실례합니다, 지하철역에 어떻게 가나요?","n":"'Affedersiniz' + 'nasıl gidebilirim?'가 정석이에요."},{"k":"casual","g":1,"t":"Metro nerede?","ko":"지하철 어디야?","n":"'Affedersiniz' 없이 반말체 느낌이에요. 낯선 사람에겐 공손하게."},{"k":"wrong","g":0,"t":"Sen metro nereye gidiyorsun?","ko":"너 지하철 어디로 가?","n":"주객이 바뀌었어요. 'Metro istasyonuna nasıl giderim?'"}]},{"sp":"지나가는 사람","t":"Düz gidin, ikinci sokakta sağa dönün.","ko":"직진해서 두 번째 거리에서 오른쪽으로 도세요.","opts":[{"k":"polite","g":2,"t":"Düz, sonra ikinci sokakta sağa. Doğru mu? Teşekkürler.","ko":"직진, 그리고 두 번째에서 오른쪽. 맞죠? 감사합니다.","n":"되짚어 확인하는 'Doğru mu?'가 자연스러워요."},{"k":"casual","g":1,"t":"Tamam, düz, sağ.","ko":"알았어, 직진, 오른쪽.","n":"OK예요."},{"k":"wrong","g":0,"t":"Sağ mı sol mu? Fark etmez.","ko":"오른쪽이야 왼쪽이야? 상관없어.","n":"무례하게 들려요."}]},{"sp":"지나가는 사람","t":"Yürüyerek on dakika. Metroyla da gidebilirsiniz.","ko":"걸어서 10분. 지하철로도 갈 수 있어요.","opts":[{"k":"polite","g":2,"t":"O zaman yürüyerek gideyim. Teşekkür ederim.","ko":"그럼 걸어서 갈게요. 감사합니다.","n":"'O zaman'으로 자연스럽게 결정을 표현해요."},{"k":"casual","g":1,"t":"Tamam, yürürüm.","ko":"알았어, 걸어갈게.","n":"OK예요."},{"k":"wrong","g":0,"t":"Sen on dakika yürü.","ko":"너 10분 걸어.","n":"상대에게 걷으라는 명령이에요. 'Ben yürüyerek giderim'."}]},{"sp":"지나가는 사람","t":"Rica ederim. İyi yolculuklar!","ko":"천만에요. 좋은 여행 되세요!","opts":[{"k":"polite","g":2,"t":"Size de, hoşça kalın!","ko":"당신도요, 안녕히 계세요!","n":"'Size de'로 인사를 받아줘요."},{"k":"casual","g":1,"t":"Görüşürüz.","ko":"또 봐.","n":"친구 사이 표현이에요. 낯선 사람에겐 'hoşça kalın'."},{"k":"wrong","g":0,"t":"Seni seviyorum.","ko":"사랑해.","n":"낯선 사람에게 쓸 말이 아니에요."}]}]},{"id":"tr-business","emoji":"🤝","title":"비즈니스 첫 인사","place":"Ofis · ilk tanışma","level":"B1","desc":"'siz' 존댓말로 자기소개하고 동료를 소개받기","turns":[{"sp":"거래처 담당자","t":"Memnun oldum. Ben Carlos Martinez, pazarlama müdürüyüm.","ko":"반갑습니다. 마케팅 매니저 카를로스 마르티네스입니다.","opts":[{"k":"polite","g":2,"t":"Ben de memnun oldum. Ben Jeon Hwiho.","ko":"저도 반갑습니다. 전휘호입니다.","n":"'Ben de memnun oldum'으로 인사를 받아요."},{"k":"casual","g":1,"t":"Selam, ben Hwiho.","ko":"안녕, 나 휘호야.","n":"친구 같은 인사예요. 첫 비즈니스엔 'Memnun oldum'."},{"k":"wrong","g":0,"t":"Kaç yaşındasın Carlos?","ko":"카를로스, 몇 살이야?","n":"반말로 나이를 묻는 건 첫 자리에서 실례예요."}]},{"sp":"거래처 담당자","t":"Bu, Madrid ofisimizden Ana.","ko":"마드리드 사무소의 아나입니다.","opts":[{"k":"polite","g":2,"t":"Merhaba Ana, tanıştığımıza memnun oldum.","ko":"안녕하세요 아나, 만나서 반갑습니다.","n":"'tanıştığımıza memnun oldum'이 격식 인사예요."},{"k":"casual","g":1,"t":"Selam Ana.","ko":"안녕 아나.","n":"너무 짧아요."},{"k":"wrong","g":0,"t":"Kartını hemen ver.","ko":"명함 바로 줘.","n":"명령조·반말이에요. 'Kartınızı alabilir miyim?'"}]},{"sp":"거래처 담당자","t":"Hangi alanda çalışıyorsunuz?","ko":"어떤 분야에서 일하세요?","opts":[{"k":"polite","g":2,"t":"Tıbbi görüntüleme için yapay zekâ alanında çalışıyorum.","ko":"의료 영상용 인공지능 분야에서 일합니다.","n":"'~ alanında çalışıyorum'으로 자연스럽게 답해요."},{"k":"casual","g":1,"t":"Yapay zekâ işte.","ko":"그냥 AI 쪽.","n":"'işte'가 가벼워요."},{"k":"wrong","g":0,"t":"Ben çalışıyorum medical AI.","ko":"나 일해 의료 AI.","n":"영어를 어색하게 섞은 문법 오류예요. 'Tıbbi yapay zekâ alanında çalışıyorum'."}]},{"sp":"거래처 담당자","t":"Sizinle çalışmayı çok isteriz. İrtibatta kalalım!","ko":"함께 일하고 싶습니다. 연락하고 지내요!","opts":[{"k":"polite","g":2,"t":"Ben de çok isterim. Görüşmek üzere!","ko":"저도요. 또 뵙겠습니다!","n":"'Ben de çok isterim' + 'Görüşmek üzere'가 자연스러운 마무리예요."},{"k":"casual","g":1,"t":"Tamam, görüşürüz.","ko":"알았어, 또 봐.","n":"가벼워요."},{"k":"wrong","g":0,"t":"İrtibatta kalmak istemiyorum.","ko":"연락하고 싶지 않아요.","n":"정반대 의미예요."}]}]},{"id":"tr-plans","emoji":"📅","title":"친구와 약속 잡기","place":"Arkadaşlarla · hafta sonu planı","level":"A2","desc":"'sen' 반말로 영화 약속 잡기 — 친구 사이의 온도","turns":[{"sp":"친구","t":"Bu hafta sonu boş musun?","ko":"이번 주말 시간 있어?","opts":[{"k":"casual","g":2,"t":"Evet, boşum. Ne var?","ko":"응, 있어. 왜?","n":"친구끼리 'Ne var?'가 자연스러워요."},{"k":"polite","g":1,"t":"Evet, boşum. Size nasıl yardımcı olabilirim?","ko":"네, 한가합니다. 무엇을 도와드릴까요?","n":"친구에게 너무 격식적이에요."},{"k":"wrong","g":0,"t":"Hayır, her zaman meşgulüm.","ko":"아니, 난 항상 바빠.","n":"대화를 끊어요."}]},{"sp":"친구","t":"Sinemaya gidelim mi? Yeni bir film vizyona girdi.","ko":"영화 보러 갈래? 신작 개봉했어.","opts":[{"k":"casual","g":2,"t":"Harika fikir! Saat kaçta?","ko":"좋은 생각이야! 몇 시에?","n":"'Harika fikir!'가 신나는 수락 표현이에요."},{"k":"polite","g":1,"t":"Evet, sizinle sinemaya gitmek isterim.","ko":"네, 당신과 영화관에 가고 싶습니다.","n":"'sizinle'를 친구에게 쓰면 거리감이 생겨요."},{"k":"wrong","g":0,"t":"Sen sinemaya git.","ko":"너 영화관 가.","n":"상대만 가라는 말이에요. 'Hadi gidelim!'"}]},{"sp":"친구","t":"Cumartesi öğleden sonra nasıl? Üçte bir seans var.","ko":"토요일 오후 어때? 3시 회차 있어.","opts":[{"k":"casual","g":2,"t":"Cumartesi üç uygun. Nerede buluşalım?","ko":"토요일 3시 좋아. 어디서 만날까?","n":"'Nerede buluşalım?'가 만날 곳 묻기예요."},{"k":"polite","g":1,"t":"Cumartesi öğleden sonra uygundur.","ko":"토요일 오후는 적절합니다.","n":"딱딱해요."},{"k":"wrong","g":0,"t":"Cumartesi üç ben seni buluşurum.","ko":"토요일 셋 나는 너를 만난다.","n":"어색한 활용이에요. 'Cumartesi üçte buluşalım'."}]},{"sp":"친구","t":"Metro girişinde buluşalım.","ko":"지하철 입구에서 만나자.","opts":[{"k":"casual","g":2,"t":"Tamam, üçte görüşürüz!","ko":"좋아, 3시에 봐!","n":"자연스러운 약속 마무리예요."},{"k":"polite","g":1,"t":"Anlaşıldı, tam zamanında gelirim.","ko":"알겠습니다, 정시에 가겠습니다.","n":"너무 격식적이에요."},{"k":"wrong","g":0,"t":"Metro girişini görüyorum.","ko":"지하철 입구가 보여.","n":"'görmek'을 '보다'로만 썼어요. 만나자는 건 'buluşalım'."}]}]}]},"nuance":{"jp":[{"id":"jp-n1","cat":"back","tb":{"t":"はい、わかりました。","ko":"네, 알겠습니다."},"na":{"t":"なるほど、そうですね。","ko":"아, 그렇군요."},"tip":"'なるほど'는 상대 말에 '아, 그렇구나' 하고 수긍하는 맞장구예요. 'そうですね'로 이어 주면 대화가 부드럽게 넘어가요. (윗사람에게 남발하면 다소 가벼울 수 있어요.)"},{"id":"jp-n2","cat":"back","tb":{"t":"あのう……","ko":"저기요……"},"na":{"t":"えっと……","ko":"음……"},"tip":"'えっと'는 생각날 때 끼워 넣는 필러예요. 'あのう'는 말을 걸 때 쓰는 '저기요'라 용도가 달라요."},{"id":"jp-n3","cat":"back","tb":{"t":"本当ですか。","ko":"정말입니까?"},"na":{"t":"へえ、そうなんですね。","ko":"와, 그러시군요."},"tip":"'へえ'로 놀라움을 표현하고 'そうなんですね'로 맞장구쳐요. '本当ですか'만 반복하면 추궁처럼 들려요."},{"id":"jp-n4","cat":"back","tb":{"t":"同意します。","ko":"동의합니다."},"na":{"t":"わかります、それ。","ko":"공감돼요, 그거."},"tip":"'わかります'는 '공감돼요'라는 맞장구예요. '同意します'는 회의록·서류체라 일상 대화에선 딱딱해요."},{"id":"jp-n5","cat":"back","tb":{"t":"少し変だと思います。","ko":"조금 이상하다고 생각합니다."},"na":{"t":"なんか変だと思う。","ko":"왠지 이상한 것 같아."},"tip":"'なんか'는 '왠지/뭔가'로 말을 부드럽게 여는 필러예요. 단정을 누그러뜨려 줘요."},{"id":"jp-n6","cat":"req","tb":{"t":"～してください。","ko":"~해 주세요."},"na":{"t":"～していただけますか。","ko":"~해 주실 수 있을까요?"},"tip":"'~してください'는 지시처럼 들려요. 부탁은 '~していただけますか'가 공손해요."},{"id":"jp-n7","cat":"req","tb":{"t":"できません。","ko":"할 수 없습니다."},"na":{"t":"ちょっと難しいです。","ko":"좀 어려울 것 같아요."},"tip":"거절은 'できません'보다 '難しいです'로 완곡하게 말해요."},{"id":"jp-n8","cat":"req","tb":{"t":"いりません。","ko":"필요 없습니다."},"na":{"t":"大丈夫です、ありがとうございます。","ko":"괜찮습니다, 감사합니다."},"tip":"권유를 거절할 땐 '大丈夫です'. 'いりません'은 퉁명스럽게 들려요."},{"id":"jp-n9","cat":"req","tb":{"t":"すみません、質問があります。","ko":"죄송합니다, 질문이 있습니다."},"na":{"t":"すみません、ちょっと聞いてもいいですか。","ko":"죄송합니다, 잠깐 여쭤봐도 될까요?"},"tip":"질문 전 'ちょっと聞いてもいいですか'가 훨씬 부드러워요."},{"id":"jp-n10","cat":"req","tb":{"t":"もう一度言ってください。","ko":"다시 한 번 말해 주세요."},"na":{"t":"すみません、もう一回お願いできますか。","ko":"죄송하지만 한 번 더 부탁드릴 수 있을까요?"},"tip":"되묻는 부탁은 'もう一回お願いできますか'가 자연스러워요."},{"id":"jp-n11","cat":"emo","tb":{"t":"大変ですね。","ko":"힘드시네요."},"na":{"t":"それは大変でしたね。","ko":"그거 힘드셨겠어요."},"tip":"이미 지나간 일엔 과거형 'でしたね'로 시제를 맞춰요."},{"id":"jp-n12","cat":"emo","tb":{"t":"頑張ってください。","ko":"힘내세요."},"na":{"t":"無理しないでくださいね。","ko":"무리하지 마세요."},"tip":"'頑張って'도 OK지만 부담을 줄여 줄 때는 '無理しないでくださいね'가 더 다정해요."},{"id":"jp-n13","cat":"emo","tb":{"t":"おめでとうございます。","ko":"축하합니다."},"na":{"t":"よかったですね！","ko":"잘됐네요!"},"tip":"큰 일엔 'おめでとう', 가벼운 기쁨엔 'よかったですね'가 자연스러운 공감이에요."},{"id":"jp-n14","cat":"emo","tb":{"t":"気の毒です。","ko":"안타깝습니다."},"na":{"t":"あー、それはつらいですね。","ko":"아, 그거 힘들겠네요."},"tip":"'気の毒です'는 다소 문어적·딱딱해요. 회화에선 'つらいですね'가 자연스러워요."},{"id":"jp-n15","cat":"emo","tb":{"t":"嬉しいです。","ko":"기쁩니다."},"na":{"t":"めっちゃ嬉しい！","ko":"엄청 기뻐!"},"tip":"구어에선 'めっちゃ'로 감정을 강조해요. 친한 사이에서만 쓰세요."},{"id":"jp-n16","cat":"conn","tb":{"t":"それでは、本題に入ります。","ko":"그럼 본론으로 들어가겠습니다."},"na":{"t":"じゃあ、本題なんだけど。","ko":"그럼, 본론인데."},"tip":"'じゃあ'가 회화에서 자연스러운 전환어예요. 'それでは'는 격식 자리용."},{"id":"jp-n17","cat":"conn","tb":{"t":"また今度話しましょう。","ko":"또 다음에 이야기합시다."},"na":{"t":"また今度ゆっくり話そう。","ko":"다음에 천천히 얘기하자."},"tip":"'ゆっくり'를 붙이면 '편할 때 오래 보자'는 다정한 약속이 돼요."},{"id":"jp-n18","cat":"conn","tb":{"t":"ちなみに、……","ko":"참고로……"},"na":{"t":"そういえば、……","ko":"그러고 보니……"},"tip":"'そういえば'는 화제 전환 필러예요. 'ちなみに'는 보충 설명을 덧붙일 때 써요."},{"id":"jp-n19","cat":"conn","tb":{"t":"ところで、……","ko":"그런데……"},"na":{"t":"あ、そうだ。","ko":"아, 맞다."},"tip":"생각났을 때 'あ、そうだ'로 화제를 꺼내면 대화가 자연스럽게 이어져요."},{"id":"jp-n20","cat":"conn","tb":{"t":"いかがですか。","ko":"어떠십니까?"},"na":{"t":"～はどう？","ko":"~는 어때?"},"tip":"권유는 'いかがですか'보다 'どうですか/どう？'가 회화에 자연스러워요. 윗사람에겐 'いかがですか'."}],"zh":[{"id":"zh-n1","cat":"back","tb":{"t":"是的，我同意。","ko":"네, 동의합니다."},"na":{"t":"对啊，没错。","ko":"맞아, 그렇지."},"tip":"짧은 맞장구 '对啊'가 회화를 생동감 있게 이어 줘요. '我同意'는 회의·문어체 느낌이에요."},{"id":"zh-n2","cat":"back","tb":{"t":"请稍等，我想一想。","ko":"잠시만요, 생각해 볼게요."},"na":{"t":"嗯……那个，怎么说呢。","ko":"음…… 저기, 뭐랄까."},"tip":"생각날 때 '那个/怎么说呢'를 넣으면 자연스러운 필러가 돼요."},{"id":"zh-n3","cat":"back","tb":{"t":"真的吗？为什么？","ko":"정말이에요? 왜요?"},"na":{"t":"怪不得！","ko":"어쩐지!"},"tip":"'怪不得'는 앞뒤 상황을 연결하며 '어쩐지 그럴 만하네' 하고 수긍하는 맞장구예요."},{"id":"zh-n4","cat":"back","tb":{"t":"顺便补充一点。","ko":"참고로 보충하자면."},"na":{"t":"对了，还有一件事。","ko":"맞다, 하나 더 있어."},"tip":"'对了'는 생각났을 때 화제를 전환하는 자연스러운 필러예요."},{"id":"zh-n5","cat":"back","tb":{"t":"但是，情况不一样。","ko":"그러나 상황이 다릅니다."},"na":{"t":"其实，情况不太一样。","ko":"사실, 상황이 좀 달라."},"tip":"'其实'는 앞말을 부드럽게 정정·보충할 때 써요. '但是'만 쓰면 딱딱하게 대립해요."},{"id":"zh-n6","cat":"req","tb":{"t":"请给我这个。","ko":"이것을 주세요."},"na":{"t":"可以给我这个吗？","ko":"이거 주실 수 있을까요?"},"tip":"'可以~吗？' 의문형이 훨씬 공손한 부탁이에요."},{"id":"zh-n7","cat":"req","tb":{"t":"我不可以。","ko":"저는 할 수 없습니다."},"na":{"t":"可能不太方便。","ko":"좀 어려울 것 같아요."},"tip":"거절은 '不可以'보다 '不太方便'로 완곡하게 말해요."},{"id":"zh-n8","cat":"req","tb":{"t":"不需要。","ko":"필요 없습니다."},"na":{"t":"不用了，谢谢。","ko":"괜찮아요, 고마워요."},"tip":"권유를 거절할 땐 '不用了，谢谢'가 부드러워요."},{"id":"zh-n9","cat":"req","tb":{"t":"请再说一遍。","ko":"다시 말해 주세요."},"na":{"t":"不好意思，能再说一遍吗？","ko":"죄송하지만 다시 한 번 말씀해 주실 수 있나요?"},"tip":"'不好意思' + '能~吗'을 붙이면 부탁이 훨씬 부드러워요."},{"id":"zh-n10","cat":"req","tb":{"t":"帮忙。","ko":"도와주세요."},"na":{"t":"麻烦你了。","ko":"수고 끼쳐요 / 부탁드려요."},"tip":"'麻烦你了'는 부탁 전후에 꼭 붙이는 매너 표현이에요."},{"id":"zh-n11","cat":"emo","tb":{"t":"很遗憾。","ko":"유감입니다."},"na":{"t":"太可惜了。","ko":"아, 너무 아깝다."},"tip":"'太可惜了'가 회화에서 자연스러운 안타까움 표현이에요."},{"id":"zh-n12","cat":"emo","tb":{"t":"加油！","ko":"힘내세요!"},"na":{"t":"别太累了，注意身体。","ko":"무리하지 말고 몸 조심해."},"tip":"'加油'도 OK지만 배려를 담아 '别太累了'라고 하면 더 다정해요."},{"id":"zh-n13","cat":"emo","tb":{"t":"我很高兴。","ko":"매우 기쁩니다."},"na":{"t":"太好了！","ko":"잘됐다!"},"tip":"기쁨을 함께 나눌 땐 '太好了！'가 훨씬 생동감 있어요."},{"id":"zh-n14","cat":"emo","tb":{"t":"我理解你的心情。","ko":"당신의 마음을 이해합니다."},"na":{"t":"我懂你的感受。","ko":"네 기분 이해해."},"tip":"'我懂你的感受'가 구어에서 더 따뜻하게 공감돼요."},{"id":"zh-n15","cat":"emo","tb":{"t":"这是一件严重的事情。","ko":"이것은 심각한 일입니다."},"na":{"t":"这也太难了。","ko":"이거 너무 힘들다."},"tip":"친구의 고충엔 '太难了'로 감정에 공감해 줘요."},{"id":"zh-n16","cat":"conn","tb":{"t":"那么，下一个话题。","ko":"그럼 다음 화제로."},"na":{"t":"那，我们说下一个吧。","ko":"그럼 다음 거 얘기하자."},"tip":"전환할 땐 '那~吧'가 회화에서 자연스러워요."},{"id":"zh-n17","cat":"conn","tb":{"t":"另外，……","ko":"또한……"},"na":{"t":"还有，……","ko":"그리고, ……"},"tip":"'还有'가 말로 덧붙일 때 쓰는 자연스러운 연결어예요."},{"id":"zh-n18","cat":"conn","tb":{"t":"回到刚才的话题。","ko":"아까 화제로 돌아가서."},"na":{"t":"说回刚才的事。","ko":"아까 얘기로 돌아가면."},"tip":"'说回~'가 회화에서 자연스러운 화제 복귀 표현이에요."},{"id":"zh-n19","cat":"conn","tb":{"t":"最后，……","ko":"마지막으로……"},"na":{"t":"总之，……","ko":"아무튼/요컨대……"},"tip":"'总之'는 말을 정리하는 필러예요. '最后'는 순서의 마지막."},{"id":"zh-n20","cat":"conn","tb":{"t":"你觉得怎么样？","ko":"어떻게 생각하세요?"},"na":{"t":"你觉得呢？","ko":"어떻게 생각해?"},"tip":"'你觉得呢？'가 짧고 자연스러운 의견 묻기예요."}],"es":[{"id":"es-n1","cat":"back","tb":{"t":"Sí, estoy de acuerdo.","ko":"네, 동의합니다."},"na":{"t":"Sí, claro.","ko":"응, 당연하지 / 맞아."},"tip":"'claro'는 짧고 힘 있는 맞장구예요. 회의에선 'estoy de acuerdo'도 좋아요."},{"id":"es-n2","cat":"back","tb":{"t":"¿De verdad?","ko":"정말이에요?"},"na":{"t":"¿En serio?","ko":"진짜?"},"tip":"'¿En serio?'가 회화에서 훨씬 자주 쓰이는 놀라움 표현이에요."},{"id":"es-n3","cat":"back","tb":{"t":"Escuche…","ko":"들어 보세요…"},"na":{"t":"Mira…","ko":"있잖아…"},"tip":"말을 걸 때 'Mira'/'Oye'가 자연스러워요. 윗사람에겐 'Mire'/'Oiga'. 말문을 열 땐 'Bueno…', 이유를 이을 땐 'Pues…'를 자주 써요."},{"id":"es-n4","cat":"back","tb":{"t":"Es decir, ……","ko":"즉, ……"},"na":{"t":"O sea, ……","ko":"그러니까, ……"},"tip":"'O sea'는 말을 정리하며 다시 풀어 말할 때 쓰는 필러예요."},{"id":"es-n5","cat":"back","tb":{"t":"Interesante.","ko":"흥미롭네요."},"na":{"t":"¡Qué guay!","ko":"와, 멋지다!"},"tip":"'¡Qué guay!'는 스페인 회화에서 자주 쓰는 감탄이에요. 라틴아메리카에선 '¡Qué chido!'/'¡Qué padre!' 등."},{"id":"es-n6","cat":"req","tb":{"t":"Quiero un café.","ko":"커피 한 잔 원합니다."},"na":{"t":"¿Me pone un café, por favor?","ko":"커피 한 잔 주시겠어요?"},"tip":"주문은 '¿Me pone~?'가 부드러워요. 'Quiero'만 쓰면 직설적으로 들려요."},{"id":"es-n7","cat":"req","tb":{"t":"No puedo.","ko":"할 수 없습니다."},"na":{"t":"Mejor no.","ko":"안 하는 게 좋겠어요."},"tip":"거절은 'No puedo'보다 'Mejor no'/'Me complica un poco'로 완곡하게."},{"id":"es-n8","cat":"req","tb":{"t":"No quiero.","ko":"원하지 않습니다."},"na":{"t":"No, gracias, estoy bien.","ko":"아니요, 됐어요, 괜찮아요."},"tip":"권유를 거절할 땐 'No, gracias' + 'estoy bien'이 매너 있어요."},{"id":"es-n9","cat":"req","tb":{"t":"Repite, por favor.","ko":"다시 말해."},"na":{"t":"¿Lo puede repetir, por favor?","ko":"다시 한 번 말씀해 주시겠어요?"},"tip":"'Repite'는 tú 명령이에요. 공손하게 '¿Lo puede repetir?'."},{"id":"es-n10","cat":"req","tb":{"t":"Una pregunta.","ko":"질문 하나."},"na":{"t":"Perdona, ¿te puedo preguntar una cosa?","ko":"저기, 하나만 물어봐도 될까?"},"tip":"'Perdona/Oye, ¿te puedo preguntar una cosa?'가 자연스러운 질문 꺼내기예요."},{"id":"es-n11","cat":"emo","tb":{"t":"Lo siento mucho.","ko":"정말 죄송합니다."},"na":{"t":"Qué pena / Qué lástima.","ko":"아, 아깝다 / 안타깝다."},"tip":"상대의 안타까운 소식엔 'Qué pena'로 함께 아쉬워해 줘요. 'Lo siento'는 사과에도 써요."},{"id":"es-n12","cat":"emo","tb":{"t":"Ánimo.","ko":"힘내."},"na":{"t":"No te agobies.","ko":"무리하지 마 / 조급해하지 마."},"tip":"'Ánimo'도 OK지만 부담을 덜어 줄 땐 'No te agobies'가 다정해요."},{"id":"es-n13","cat":"emo","tb":{"t":"Me alegro mucho.","ko":"매우 기쁩니다."},"na":{"t":"¡Qué bien! / ¡Me alegro un montón!","ko":"와 잘됐다! / 정말 기뻐!"},"tip":"'¡Qué bien!'가 가벼운 기쁨 공감, 'un montón'은 강조 구어 표현이에요."},{"id":"es-n14","cat":"emo","tb":{"t":"Te comprendo.","ko":"당신을 이해합니다."},"na":{"t":"Te entiendo perfectamente.","ko":"완전 이해해."},"tip":"'Te entiendo'가 회화에서 더 자연스러운 공감 표현이에요."},{"id":"es-n15","cat":"emo","tb":{"t":"Es terrible.","ko":"끔찍합니다."},"na":{"t":"Qué mal.","ko":"아, 진짜 안됐다."},"tip":"상대의 힘든 상황엔 'Qué mal'로 짧게 공감해 줘요."},{"id":"es-n16","cat":"conn","tb":{"t":"Por cierto, ……","ko":"그런데, ……"},"na":{"t":"Oye, ……","ko":"저기, ……"},"tip":"화제를 바꿀 때 'Oye'/'Mira'를 앞에 붙이면 자연스러워요."},{"id":"es-n17","cat":"conn","tb":{"t":"Además, ……","ko":"게다가, ……"},"na":{"t":"Y encima, ……","ko":"게다가, ……"},"tip":"'Y encima'는 '게다가 (더 나쁜 일까지)'라는 구어 뉘앙스가 있어요."},{"id":"es-n18","cat":"conn","tb":{"t":"En resumen, ……","ko":"요약하면, ……"},"na":{"t":"En fin, ……","ko":"아무튼, ……"},"tip":"말을 정리할 땐 'En fin'/'Total'이 회화에서 자연스러워요."},{"id":"es-n19","cat":"conn","tb":{"t":"¿Qué piensas?","ko":"어떻게 생각하세요?"},"na":{"t":"¿Tú qué crees?","ko":"너는 어떻게 생각해?"},"tip":"'¿Tú qué crees?'가 회화에서 자연스러운 의견 묻기예요."},{"id":"es-n20","cat":"conn","tb":{"t":"Volviendo al tema, ……","ko":"화제로 돌아가서, ……"},"na":{"t":"Y volviendo a lo de antes, ……","ko":"아까 얘기로 돌아가면, ……"},"tip":"화제를 되돌릴 땐 'volviendo a lo de antes'가 자연스러워요."},{"id":"es-n21","cat":"back","tb":{"t":"Por eso, ……","ko":"그래서……"},"na":{"t":"Bueno, pues por eso, ……","ko":"음, 그래서 말이야……"},"tip":"'Pues'는 '그러니까/그래서'로 문장을 부드럽게 잇는 필러예요. 'Bueno…'는 '음, 글쎄' 하고 말을 꺼낼 때 씁니다. 스페인어 회화에서 정말 자주 들려요."}],"en":[{"id":"en-n1","cat":"back","tb":{"t":"Yes, I agree.","ko":"네, 동의합니다."},"na":{"t":"Exactly.","ko":"바로 그거야 / 맞아."},"tip":"'Exactly'는 짧고 힘 있는 맞장구예요. 'Yes, I agree'는 회의·격식 자리에 더 맞아요."},{"id":"en-n2","cat":"back","tb":{"t":"Really?","ko":"정말이에요?"},"na":{"t":"No way! / Seriously?","ko":"말도 안 돼! / 진짜?"},"tip":"'No way!'는 놀라움을 크게 표현, 'Seriously?'는 살짝 의심 섞인 놀라움이에요."},{"id":"en-n3","cat":"back","tb":{"t":"Well…","ko":"음…"},"na":{"t":"You know…","ko":"있잖아…"},"tip":"'You know'는 상대와 공감대를 만들며 말을 꺼내는 필러예요. 너무 자주 쓰면 습관처럼 들려요."},{"id":"en-n4","cat":"back","tb":{"t":"I understand.","ko":"이해합니다."},"na":{"t":"Got it, makes sense.","ko":"아, 이해돼."},"tip":"'Got it'/'Makes sense'가 회화에서 훨씬 자연스러운 이해·수긍 표현이에요."},{"id":"en-n5","cat":"back","tb":{"t":"In fact, ……","ko":"사실은……"},"na":{"t":"Actually, ……","ko":"사실은……"},"tip":"'Actually'는 앞말을 부드럽게 정정할 때 써요. 'In fact'는 보충·강조에 가까워요."},{"id":"en-n6","cat":"back","tb":{"t":"Frankly speaking, ……","ko":"솔직히 말하면……"},"na":{"t":"To be honest, ……","ko":"솔직히 말하면……"},"tip":"'To be honest'가 일상에서 훨씬 자주 쓰여요. 'Frankly'는 살짝 단호하게 들려요."},{"id":"en-n7","cat":"req","tb":{"t":"Give me some water.","ko":"물 좀 줘."},"na":{"t":"Could I get some water, please?","ko":"물 좀 받을 수 있을까요?"},"tip":"부탁은 'Could I get~, please?'가 표준이에요. 'Give me'는 명령조예요."},{"id":"en-n8","cat":"req","tb":{"t":"I can't.","ko":"할 수 없습니다."},"na":{"t":"That might be tough. / I'd rather not.","ko":"그건 좀 어려울 것 같아요."},"tip":"거절은 'That might be tough'나 'I'd rather not'으로 완곡하게 말해요."},{"id":"en-n9","cat":"req","tb":{"t":"No.","ko":"아니요."},"na":{"t":"I'm good, thanks.","ko":"괜찮아요, 감사합니다."},"tip":"권유를 거절할 땐 'I'm good, thanks'가 가장 부드러워요."},{"id":"en-n10","cat":"req","tb":{"t":"Repeat, please.","ko":"다시 말해 주세요."},"na":{"t":"Sorry, could you say that again?","ko":"죄송하지만 다시 한 번 말씀해 주시겠어요?"},"tip":"'Sorry, could you say that again?'가 자연스러워요."},{"id":"en-n11","cat":"req","tb":{"t":"Question.","ko":"질문."},"na":{"t":"Quick question—……","ko":"하나만 빠르게 물어볼게요—"},"tip":"'Quick question'이 회의·대화에서 질문을 부드럽게 꺼내는 표현이에요."},{"id":"en-n12","cat":"emo","tb":{"t":"That's unfortunate.","ko":"유감입니다."},"na":{"t":"Oh no, that's rough. / That sucks.","ko":"아, 진짜 힘들겠다."},"tip":"'That's rough'가 공감 표현, 'That sucks'는 더 캐주얼한 구어예요."},{"id":"en-n13","cat":"emo","tb":{"t":"Cheer up.","ko":"힘내."},"na":{"t":"Hang in there. / Take it easy.","ko":"조금만 더 버텨. / 무리하지 마."},"tip":"'Hang in there'는 계속되는 힘든 상황에, 'Take it easy'는 쉬라는 배려의 말이에요."},{"id":"en-n14","cat":"emo","tb":{"t":"I'm happy.","ko":"기쁩니다."},"na":{"t":"I'm so happy for you!","ko":"정말 잘됐다!"},"tip":"상대의 기쁜 소식엔 'I'm so happy for you!'로 함께 기뻐해요."},{"id":"en-n15","cat":"emo","tb":{"t":"I understand you.","ko":"당신을 이해합니다."},"na":{"t":"I know how you feel.","ko":"기분이 어떨지 알아."},"tip":"'I know how you feel'이 더 따뜻한 공감 표현이에요."},{"id":"en-n16","cat":"emo","tb":{"t":"It is very bad.","ko":"매우 나쁩니다."},"na":{"t":"That's the worst.","ko":"최악이네."},"tip":"공감하며 맞장구칠 땐 'That's the worst'/'That's awful'이 자연스러워요."},{"id":"en-n17","cat":"conn","tb":{"t":"By the way, ……","ko":"그런데……"},"na":{"t":"Oh, and… / Speaking of which…","ko":"아, 그리고… / 그러고 보니…"},"tip":"'Oh, and'이 자연스러운 화제 전환이에요. 'Speaking of which'는 앞말과 연결할 때."},{"id":"en-n18","cat":"conn","tb":{"t":"In addition, ……","ko":"게다가……"},"na":{"t":"Plus, ……","ko":"거기다……"},"tip":"회화에선 'Plus'나 'Also'가 'In addition'보다 자연스러워요."},{"id":"en-n19","cat":"conn","tb":{"t":"In conclusion, ……","ko":"결론적으로……"},"na":{"t":"Anyway, …… / So yeah, ……","ko":"아무튼…… / 그래서 말이야……"},"tip":"말을 정리할 땐 'Anyway'/'So yeah'가 회화에서 자연스러워요."},{"id":"en-n20","cat":"conn","tb":{"t":"What do you think?","ko":"어떻게 생각하세요?"},"na":{"t":"What's your take? / How do you feel about it?","ko":"어떻게 생각해? / 어떻게 느껴?"},"tip":"'What's your take?'는 회의·캐주얼 대화 모두에 잘 어울리는 의견 묻기예요."},{"id":"en-n21","cat":"conn","tb":{"t":"Returning to the topic, ……","ko":"화제로 돌아가서……"},"na":{"t":"Going back to what you said…","ko":"아까 말씀하신 걸로 돌아가면…"},"tip":"'Going back to what you said'가 자연스러운 화제 복귀 표현이에요."}],"tr":[{"id":"tr-n1","cat":"back","tb":{"t":"Evet, katılıyorum.","ko":"네, 동의합니다."},"na":{"t":"Aynen.","ko":"그렇지 / 맞아."},"tip":"'Aynen'은 '완전 공감'이라는 짧은 맞장구예요. 격식 자리에선 'Kesinlikle katılıyorum'이 좋아요."},{"id":"tr-n2","cat":"back","tb":{"t":"Doğru mu?","ko":"맞아요?"},"na":{"t":"Gerçekten mi?","ko":"정말이에요?"},"tip":"'Gerçekten mi?'가 회화에서 자연스러운 놀라움 표현이에요."},{"id":"tr-n3","cat":"back","tb":{"t":"Şey……","ko":"음……"},"na":{"t":"Yani……","ko":"그러니까……"},"tip":"'Yani'는 말을 정리하거나 생각날 때 쓰는 필수 필러예요. '그니까', '있잖아'처럼 써요."},{"id":"tr-n4","cat":"back","tb":{"t":"Anladım.","ko":"이해했습니다."},"na":{"t":"Ha, anladım. / Tamam, anladım.","ko":"아, 알겠어요."},"tip":"'Ha, anladım'처럼 감탄사를 붙이면 훨씬 대화처럼 들려요."},{"id":"tr-n5","cat":"back","tb":{"t":"Haklısınız.","ko":"맞는 말씀이세요."},"na":{"t":"Doğru söylüyorsunuz.","ko":"맞는 말씀하세요."},"tip":"둘 다 공손한 맞장구예요. 'Doğru söylüyorsunuz'가 조금 더 대화체예요."},{"id":"tr-n6","cat":"back","tb":{"t":"Elbette.","ko":"물론입니다."},"na":{"t":"Tabii ki.","ko":"당연하죠."},"tip":"'Tabii ki'가 회화에서 훨씬 자주 쓰이는 동의 표현이에요."},{"id":"tr-n7","cat":"req","tb":{"t":"Su ver.","ko":"물 줘."},"na":{"t":"Su alabilir miyim?","ko":"물 좀 받을 수 있을까요?"},"tip":"부탁은 '~ alabilir miyim?'가 표준이에요. 'ver'는 명령조예요."},{"id":"tr-n8","cat":"req","tb":{"t":"Yapamam.","ko":"할 수 없습니다."},"na":{"t":"Biraz zor.","ko":"좀 어려울 것 같아요."},"tip":"거절은 'Yapamam'보다 'Biraz zor'/'Belki başka zaman'으로 완곡하게 말해요."},{"id":"tr-n9","cat":"req","tb":{"t":"Hayır.","ko":"아니요."},"na":{"t":"Sağ olun, ben iyiyim.","ko":"괜찮아요, 됐어요."},"tip":"권유를 거절할 땐 'Sağ olun, ben iyiyim'이 가장 부드러워요."},{"id":"tr-n10","cat":"req","tb":{"t":"Tekrar söyle.","ko":"다시 말해."},"na":{"t":"Tekrar edebilir misiniz?","ko":"다시 한 번 말씀해 주실 수 있나요?"},"tip":"'Tekrar söyle'는 반말 명령이에요. 공손하게 'Tekrar edebilir misiniz?'."},{"id":"tr-n11","cat":"req","tb":{"t":"Soru soracağım.","ko":"질문할게요."},"na":{"t":"Bir şey sorabilir miyim?","ko":"하나만 물어봐도 될까요?"},"tip":"'Bir şey sorabilir miyim?'이 자연스러운 질문 꺼내기예요."},{"id":"tr-n12","cat":"emo","tb":{"t":"Üzgünüm.","ko":"유감입니다 / 죄송합니다."},"na":{"t":"Çok üzüldüm. / Yazık oldu.","ko":"아, 정말 안타깝네요."},"tip":"상대의 안타까운 소식엔 'Çok üzüldüm'/'Yazık oldu'로 함께 아쉬워해요. 'Üzgünüm'은 사과에도 써요."},{"id":"tr-n13","cat":"emo","tb":{"t":"Cesaretlen.","ko":"힘내."},"na":{"t":"Kendini yıpratma.","ko":"무리하지 마."},"tip":"직역투 'Cesaretlen'보다 'Kendini yıpratma'가 자연스러운 위로예요."},{"id":"tr-n14","cat":"emo","tb":{"t":"Mükemmel.","ko":"훌륭합니다."},"na":{"t":"Çok sevindim!","ko":"정말 기뻐요!"},"tip":"상대의 기쁜 소식엔 'Çok sevindim!'으로 함께 기뻐해요."},{"id":"tr-n15","cat":"emo","tb":{"t":"Seni anlıyorum.","ko":"당신을 이해합니다."},"na":{"t":"Seni çok iyi anlıyorum.","ko":"완전 이해해."},"tip":"'çok iyi'를 넣으면 공감이 훨씬 진하게 전해져요."},{"id":"tr-n16","cat":"emo","tb":{"t":"Kötü.","ko":"나쁩니다."},"na":{"t":"Çok kötü olmuş.","ko":"아, 진짜 안됐다."},"tip":"상대의 힘든 상황엔 'Çok kötü olmuş'로 공감해 줘요."},{"id":"tr-n17","cat":"conn","tb":{"t":"Bu arada, ……","ko":"그런데……"},"na":{"t":"Ha, bu arada…","ko":"아, 그러고 보니…"},"tip":"'Ha'를 앞에 붙이면 생각난 듯 자연스러운 화제 전환이 돼요."},{"id":"tr-n18","cat":"conn","tb":{"t":"Ayrıca, ……","ko":"또한……"},"na":{"t":"Bir de…","ko":"그리고… / 거기다…"},"tip":"회화에선 'Bir de'가 'Ayrıca'보다 자연스러워요."},{"id":"tr-n19","cat":"conn","tb":{"t":"Özetle, ……","ko":"요약하면……"},"na":{"t":"Kısacası, …… / Neyse, ……","ko":"요컨대…… / 아무튼……"},"tip":"말을 정리할 땐 'Kısacası'/'Neyse'가 회화에서 자연스러워요."},{"id":"tr-n20","cat":"conn","tb":{"t":"Ne düşünüyorsun?","ko":"어떻게 생각하세요?"},"na":{"t":"Sen ne dersin?","ko":"너는 어떻게 생각해?"},"tip":"'Sen ne dersin?'이 회화에서 자연스러운 의견 묻기예요."},{"id":"tr-n21","cat":"conn","tb":{"t":"Konuya dönelim.","ko":"화제로 돌아갑시다."},"na":{"t":"Baştaki konuya dönelim.","ko":"처음 얘기로 돌아가면…"},"tip":"'Baştaki konuya dönelim'이 자연스러운 화제 복귀 표현이에요."}]},"shadowing":{"jp":[{"id":"jp-s1","tag":"인사","t":"おはようございます。","ko":"좋은 아침입니다."},{"id":"jp-s2","tag":"인사","t":"はじめまして、よろしくお願いします。","ko":"처음 뵙겠습니다, 잘 부탁드립니다."},{"id":"jp-s3","tag":"일상","t":"すみません、ちょっと聞いてもいいですか。","ko":"죄송합니다, 잠깐 여쭤봐도 될까요?"},{"id":"jp-s4","tag":"감사","t":"ありがとうございます。とても助かりました。","ko":"감사합니다. 정말 큰 도움이 됐어요."},{"id":"jp-s5","tag":"길 묻기","t":"すみません、駅はどこですか。","ko":"죄송합니다, 역은 어디인가요?"},{"id":"jp-s6","tag":"쇼핑","t":"これをください。","ko":"이걸로 주세요."},{"id":"jp-s7","tag":"식당","t":"お会計をお願いします。","ko":"계산 부탁드립니다."},{"id":"jp-s8","tag":"식당","t":"おすすめは何ですか。","ko":"추천 메뉴는 뭐예요?"},{"id":"jp-s9","tag":"예약","t":"予約をしたいのですが。","ko":"예약하고 싶은데요."},{"id":"jp-s10","tag":"호텔","t":"チェックインをお願いします。","ko":"체크인 부탁드립니다."},{"id":"jp-s11","tag":"회화","t":"もう一度ゆっくり言っていただけますか。","ko":"다시 한 번 천천히 말씀해 주실 수 있을까요?"},{"id":"jp-s12","tag":"회화","t":"日本語があまり上手ではありません。","ko":"일본어를 그리 잘하지 못합니다."},{"id":"jp-s13","tag":"회화","t":"聞き取れませんでした。すみません。","ko":"잘 못 들었습니다. 죄송합니다."},{"id":"jp-s14","tag":"마무리","t":"今日はありがとうございました。","ko":"오늘 감사했습니다."},{"id":"jp-s15","tag":"일정","t":"明日の午後は空いていますか。","ko":"내일 오후는 시간이 비어 있나요?"},{"id":"jp-s16","tag":"비즈니스","t":"お疲れさまです。","ko":"수고 많으십니다."},{"id":"jp-s17","tag":"비즈니스","t":"資料を送っていただけますか。","ko":"자료를 보내 주실 수 있을까요?"},{"id":"jp-s18","tag":"비즈니스","t":"締め切りはいつですか。","ko":"마감은 언제인가요?"},{"id":"jp-s19","tag":"비즈니스","t":"お先に失礼します。","ko":"먼저 실례하겠습니다."},{"id":"jp-s20","tag":"배려","t":"気をつけて帰ってくださいね。","ko":"조심히 돌아가세요."}],"zh":[{"id":"zh-s1","tag":"인사","t":"你好，很高兴认识你。","py":"Nǐ hǎo, hěn gāoxìng rènshi nǐ.","ko":"안녕하세요, 만나서 반갑습니다."},{"id":"zh-s2","tag":"감사","t":"谢谢你的帮助。","py":"Xièxie nǐ de bāngzhù.","ko":"도와주셔서 감사합니다."},{"id":"zh-s3","tag":"길 묻기","t":"不好意思，请问地铁站怎么走？","py":"Bù hǎoyìsi, qǐngwèn dìtiězhàn zěnme zǒu?","ko":"실례지만 지하철역은 어떻게 가나요?"},{"id":"zh-s4","tag":"쇼핑","t":"这个多少钱？","py":"Zhège duōshao qián?","ko":"이거 얼마예요?"},{"id":"zh-s5","tag":"식당","t":"我要一杯咖啡，谢谢。","py":"Wǒ yào yì bēi kāfēi, xièxie.","ko":"커피 한 잔 주세요, 감사합니다."},{"id":"zh-s6","tag":"결제","t":"可以刷卡吗？","py":"Kěyǐ shuākǎ ma?","ko":"카드로 계산돼요?"},{"id":"zh-s7","tag":"식당","t":"请给我菜单。","py":"Qǐng gěi wǒ càidān.","ko":"메뉴판 주세요."},{"id":"zh-s8","tag":"호텔","t":"我预订了房间。","py":"Wǒ yùdìng le fángjiān.","ko":"방을 예약했습니다."},{"id":"zh-s9","tag":"회화","t":"请再说一遍，慢一点。","py":"Qǐng zài shuō yí biàn, màn yìdiǎn.","ko":"다시 한 번, 천천히 말해 주세요."},{"id":"zh-s10","tag":"회화","t":"我的中文不太好。","py":"Wǒ de Zhōngwén bú tài hǎo.","ko":"제 중국어가 그리 좋지 않아요."},{"id":"zh-s11","tag":"회화","t":"听不懂，对不起。","py":"Tīng bù dǒng, duìbuqǐ.","ko":"못 알아듣겠어요, 죄송합니다."},{"id":"zh-s12","tag":"일상","t":"没问题，交给我吧。","py":"Méi wèntí, jiāo gěi wǒ ba.","ko":"문제없어요, 제게 맡기세요."},{"id":"zh-s13","tag":"약속","t":"我们约在几点见面？","py":"Wǒmen yuē zài jǐ diǎn jiànmiàn?","ko":"우리 몇 시에 만나기로 할까요?"},{"id":"zh-s14","tag":"일정","t":"明天下午你有空吗？","py":"Míngtiān xiàwǔ nǐ yǒu kòng ma?","ko":"내일 오후에 시간 있어요?"},{"id":"zh-s15","tag":"비즈니스","t":"请多关照。","py":"Qǐng duō guānzhào.","ko":"잘 부탁드립니다."},{"id":"zh-s16","tag":"회의","t":"这是一个很好的想法。","py":"Zhè shì yí ge hěn hǎo de xiǎngfǎ.","ko":"좋은 생각이네요."},{"id":"zh-s17","tag":"비즈니스","t":"我需要确认一下。","py":"Wǒ xūyào quèrèn yíxià.","ko":"확인해 봐야 합니다."},{"id":"zh-s18","tag":"비즈니스","t":"辛苦你了。","py":"Xīnkǔ nǐ le.","ko":"수고 많으셨어요."},{"id":"zh-s19","tag":"배려","t":"路上小心。","py":"Lùshang xiǎoxīn.","ko":"길 조심히 가세요."},{"id":"zh-s20","tag":"마무리","t":"那我们保持联系。","py":"Nà wǒmen bǎochí liánxì.","ko":"그럼 연락하고 지내요."}],"es":[{"id":"es-s1","tag":"인사","t":"Buenos días, ¿qué tal?","ko":"좋은 아침이에요, 잘 지내세요?"},{"id":"es-s2","tag":"인사","t":"Mucho gusto, me llamo Hwiho.","ko":"반갑습니다, 전휘호라고 합니다."},{"id":"es-s3","tag":"감사","t":"Gracias por tu ayuda.","ko":"도와줘서 고마워."},{"id":"es-s4","tag":"길 묻기","t":"Perdona, ¿dónde está el metro?","ko":"실례지만 지하철이 어디예요?"},{"id":"es-s5","tag":"쇼핑","t":"¿Cuánto cuesta esto?","ko":"이거 얼마예요?"},{"id":"es-s6","tag":"식당","t":"Quisiera un café, por favor.","ko":"커피 한 잔 주세요."},{"id":"es-s7","tag":"식당","t":"La cuenta, por favor.","ko":"계산서 부탁드려요."},{"id":"es-s8","tag":"식당","t":"¿Qué me recomienda?","ko":"뭘 추천해 주시겠어요?"},{"id":"es-s9","tag":"호텔","t":"Tengo una reserva a nombre de Jeon.","ko":"전 이름으로 예약했습니다."},{"id":"es-s10","tag":"회화","t":"¿Podría repetirlo más despacio?","ko":"다시 천천히 말씀해 주시겠어요?"},{"id":"es-s11","tag":"회화","t":"No hablo muy bien español.","ko":"스페인어를 그리 잘하지 못합니다."},{"id":"es-s12","tag":"회화","t":"No entendí, lo siento.","ko":"못 알아들었어요, 죄송합니다."},{"id":"es-s13","tag":"약속","t":"¿Quedamos a las tres?","ko":"3시에 만날까요?"},{"id":"es-s14","tag":"일정","t":"¿Tienes tiempo mañana por la tarde?","ko":"내일 오후에 시간 있어?"},{"id":"es-s15","tag":"비즈니스","t":"Mucho gusto en conocerle.","ko":"만나 뵙게 되어 반갑습니다."},{"id":"es-s16","tag":"회의","t":"Es una idea muy buena.","ko":"정말 좋은 생각이에요."},{"id":"es-s17","tag":"비즈니스","t":"Déjeme confirmarlo.","ko":"제가 확인해 볼게요."},{"id":"es-s18","tag":"비즈니스","t":"Gracias por su trabajo.","ko":"수고 많으셨어요."},{"id":"es-s19","tag":"배려","t":"Buen viaje, cuídese.","ko":"좋은 여행 되세요, 몸조심하세요."},{"id":"es-s20","tag":"마무리","t":"Mantengamos el contacto.","ko":"연락하고 지내요."}],"en":[{"id":"en-s1","tag":"인사","t":"Nice to meet you.","ko":"만나서 반갑습니다."},{"id":"en-s2","tag":"감사","t":"Thanks a lot for your help.","ko":"도와주셔서 정말 감사합니다."},{"id":"en-s3","tag":"길 묻기","t":"Excuse me, where's the subway station?","ko":"실례지만 지하철역이 어디인가요?"},{"id":"en-s4","tag":"쇼핑","t":"How much is this?","ko":"이거 얼마예요?"},{"id":"en-s5","tag":"식당","t":"Could I get a coffee, please?","ko":"커피 한 잔 주시겠어요?"},{"id":"en-s6","tag":"식당","t":"Could we get the check, please?","ko":"계산서 주시겠어요?"},{"id":"en-s7","tag":"식당","t":"What do you recommend?","ko":"뭘 추천해 주세요?"},{"id":"en-s8","tag":"호텔","t":"I have a reservation under the name Jeon.","ko":"전 이름으로 예약했습니다."},{"id":"en-s9","tag":"회화","t":"Could you say that again, more slowly?","ko":"다시 한 번 천천히 말씀해 주시겠어요?"},{"id":"en-s10","tag":"회화","t":"I don't speak English very well.","ko":"영어를 그리 잘하지 못합니다."},{"id":"en-s11","tag":"회화","t":"Sorry, I didn't catch that.","ko":"죄송해요, 잘 못 들었어요."},{"id":"en-s12","tag":"약속","t":"Let's meet at three.","ko":"3시에 만나요."},{"id":"en-s13","tag":"일정","t":"Are you free tomorrow afternoon?","ko":"내일 오후에 시간 있어요?"},{"id":"en-s14","tag":"비즈니스","t":"It's a pleasure to meet you.","ko":"만나 뵙게 되어 영광입니다."},{"id":"en-s15","tag":"회의","t":"That's a great idea.","ko":"정말 좋은 생각이에요."},{"id":"en-s16","tag":"비즈니스","t":"Let me confirm that for you.","ko":"제가 확인해 드릴게요."},{"id":"en-s17","tag":"비즈니스","t":"Thanks for your hard work.","ko":"수고 많으셨어요."},{"id":"en-s18","tag":"배려","t":"Have a safe trip.","ko":"안전한 여행 되세요."},{"id":"en-s19","tag":"마무리","t":"Let's stay in touch.","ko":"연락하고 지내요."},{"id":"en-s20","tag":"비즈니스","t":"I'm looking forward to working with you.","ko":"함께 일하게 되어 기대됩니다."}],"tr":[{"id":"tr-s1","tag":"인사","t":"Merhaba, memnun oldum.","ko":"안녕하세요, 만나서 반갑습니다."},{"id":"tr-s2","tag":"감사","t":"Yardımınız için teşekkür ederim.","ko":"도와주셔서 감사합니다."},{"id":"tr-s3","tag":"길 묻기","t":"Affedersiniz, metro istasyonu nerede?","ko":"실례합니다, 지하철역이 어디인가요?"},{"id":"tr-s4","tag":"쇼핑","t":"Bu ne kadar?","ko":"이거 얼마예요?"},{"id":"tr-s5","tag":"식당","t":"Bir kahve alabilir miyim?","ko":"커피 한 잔 받을 수 있을까요?"},{"id":"tr-s6","tag":"식당","t":"Hesabı alabilir miyim?","ko":"계산서 받을 수 있을까요?"},{"id":"tr-s7","tag":"식당","t":"Ne tavsiye edersiniz?","ko":"뭘 추천하시나요?"},{"id":"tr-s8","tag":"호텔","t":"Jeon adına rezervasyonum var.","ko":"전 이름으로 예약이 있습니다."},{"id":"tr-s9","tag":"회화","t":"Daha yavaş tekrar edebilir misiniz?","ko":"좀 더 천천히 다시 말씀해 주실 수 있나요?"},{"id":"tr-s10","tag":"회화","t":"Türkçeyi pek iyi konuşamıyorum.","ko":"튀르키예어를 그리 잘 못합니다."},{"id":"tr-s11","tag":"회화","t":"Anlayamadım, kusura bakmayın.","ko":"못 알아들었어요, 죄송합니다."},{"id":"tr-s12","tag":"약속","t":"Saat üçte buluşalım.","ko":"3시에 만나요."},{"id":"tr-s13","tag":"일정","t":"Yarın öğleden sonra boş musunuz?","ko":"내일 오후에 시간 있으세요?"},{"id":"tr-s14","tag":"비즈니스","t":"Tanıştığımıza çok memnun oldum.","ko":"만나 뵙게 되어 정말 반갑습니다."},{"id":"tr-s15","tag":"회의","t":"Bu harika bir fikir.","ko":"정말 좋은 생각이에요."},{"id":"tr-s16","tag":"비즈니스","t":"Bir kontrol edeyim.","ko":"제가 한번 확인해 볼게요."},{"id":"tr-s17","tag":"비즈니스","t":"Emekleriniz için teşekkürler.","ko":"수고에 감사드립니다."},{"id":"tr-s18","tag":"배려","t":"İyi yolculuklar.","ko":"좋은 여행 되세요."},{"id":"tr-s19","tag":"마무리","t":"İrtibatta kalalım.","ko":"연락하고 지내요."},{"id":"tr-s20","tag":"비즈니스","t":"Sizinle çalışmayı dört gözle bekliyorum.","ko":"함께 일하게 되어 기대됩니다."}]}};
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.SPEAKING_DATA || { meta: {}, roleplay: {}, nuance: {}, shadowing: {} };
+  var LANGS = ['jp', 'zh', 'es', 'en', 'tr'];
+  var CATS = [
+    ['all', '🗂️ 전체', '전체'],
+    ['back', '💬 맞장구·필러', '맞장구·필러'],
+    ['req', '🙏 부탁·거절', '부탁·거절'],
+    ['emo', '💗 감정·공감', '감정·공감'],
+    ['conn', '🔗 대화 연결', '대화 연결']
+  ];
+  var KIND_LABEL = { polite: '정중한 표현', casual: '친근한 구어체', wrong: '어색한 직역' };
+  var GRADE_LABEL = { 2: '자연스러워요 ✓', 1: '상황에 따라 주의', 0: '어색한 표현 ✗' };
+  var GRADE_CLASS = { 2: 'ok', 1: 'mid', 0: 'bad' };
+  var SELF_LABEL = { 1: '😅 아직', 2: '🙂 괜찮아요', 3: '🔥 완벽해요' };
+  var LANG_ORDER = ['jp', 'zh', 'es', 'en', 'tr'];
+  var DEFAULT_GOALS = { jp: 20, zh: 20, es: 20, tr: 10, en: 20 };
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr(d) { d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function addDaysStr(s, n) {
+    var a = String(s || '').split('-');
+    var d = new Date(parseInt(a[0], 10) || 1970, (parseInt(a[1], 10) || 1) - 1, parseInt(a[2], 10) || 1);
+    d.setDate(d.getDate() + n);
+    return todayStr(d);
+  }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function readJSON(k, fb) {
+    var raw = lsGet(k);
+    if (raw == null) return fb;
+    try { var v = JSON.parse(raw); return v == null ? fb : v; } catch (e) { return fb; }
+  }
+  function writeJSON(k, v) { return lsSet(k, JSON.stringify(v)); }
+  function hashText(str) {
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast'); if (!el) return;
+    el.textContent = msg; el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 3000);
+  }
+
+  /* ---------- state ---------- */
+  var state = {
+    lang: 'jp',
+    tab: 'roleplay',
+    rp: { phase: 'list', sc: null, turn: 0, chosen: [], orders: [] },
+    nuance: { cat: 'all' },
+    sh: { id: null, listening: false, recog: null, recogTimer: null, gotError: false, timer: null, mediaRecorder: null, recStream: null, recChunks: [], recUrl: null }
+  };
+  function meta() { return DATA.meta[state.lang]; }
+
+  /* ---------- streak / daily goal (same storage as shared/study-enhancer.js) ---------- */
+  function normalizeStreak(raw) {
+    raw = (raw && typeof raw === 'object') ? raw : {};
+    var dates = Array.isArray(raw.dates) ? raw.dates.filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }) : [];
+    var seen = {}, uniq = [];
+    dates.forEach(function (d) { if (!seen[d]) { seen[d] = true; uniq.push(d); } });
+    uniq.sort();
+    var current = parseInt(raw.current, 10); if (!(current >= 0)) current = 0;
+    var longest = parseInt(raw.longest, 10); if (!(longest >= 0)) longest = 0;
+    var lastDate = (typeof raw.lastDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.lastDate)) ? raw.lastDate : (uniq.length ? uniq[uniq.length - 1] : null);
+    if (!lastDate && current > 0) current = 0;
+    return { dates: uniq, current: current, longest: Math.max(longest, current), lastDate: lastDate };
+  }
+  function getDailyGoal() {
+    var raw = readJSON('langhub.dailyGoal', null); raw = (raw && typeof raw === 'object') ? raw : {};
+    var gRaw = (raw.goals && typeof raw.goals === 'object') ? raw.goals : {};
+    var cRaw = (raw.counts && typeof raw.counts === 'object') ? raw.counts : {};
+    var t = todayStr(), out = { goals: {}, counts: { date: t } };
+    LANG_ORDER.forEach(function (l) {
+      var g = parseInt(gRaw[l], 10); if (!(g >= 5 && g <= 100)) g = DEFAULT_GOALS[l];
+      out.goals[l] = g;
+      out.counts[l] = (cRaw.date === t) ? Math.max(0, parseInt(cRaw[l], 10) || 0) : 0;
+    });
+    return out;
+  }
+  function recordActivity(whichLang, n) {
+    n = (n == null) ? 1 : n;
+    var t = todayStr();
+    var s = normalizeStreak(readJSON('langhub.streak', null));
+    if (s.lastDate !== t) {
+      if (s.lastDate === addDaysStr(t, -1)) s.current = (s.current || 0) + 1; else s.current = 1;
+      if (s.dates.indexOf(t) < 0) s.dates.push(t);
+      s.dates.sort();
+      if (s.dates.length > 400) s.dates = s.dates.slice(-400);
+      s.lastDate = t;
+    }
+    if (!s.current) s.current = 1;
+    if (s.dates.indexOf(t) < 0) { s.dates.push(t); s.dates.sort(); }
+    s.longest = Math.max(s.longest || 0, s.current);
+    s.updatedAt = new Date().toISOString();
+    writeJSON('langhub.streak', s);
+    var g = getDailyGoal();
+    if (!g.counts || g.counts.date !== t) { var fresh = { date: t }; LANG_ORDER.forEach(function (l) { fresh[l] = 0; }); g.counts = fresh; }
+    if (whichLang) g.counts[whichLang] = (g.counts[whichLang] || 0) + n;
+    g.updatedAt = s.updatedAt;
+    writeJSON('langhub.dailyGoal', g);
+    try { window.dispatchEvent(new CustomEvent('langhub:updated', { detail: { lang: whichLang } })); } catch (e) {}
+  }
+
+  /* ---------- TTS ---------- */
+  function ttsSupported() { return !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function'; }
+  function pickVoice(code) {
+    try {
+      var synth = window.speechSynthesis;
+      if (!synth || typeof synth.getVoices !== 'function') return null;
+      var voices = synth.getVoices() || [];
+      var lc = String(code || '').toLowerCase();
+      var pref = lc.split('-')[0];
+      var best = null;
+      for (var i = 0; i < voices.length; i++) {
+        var vl = String(voices[i].lang || '').replace('_', '-').toLowerCase();
+        if (vl === lc) return voices[i];
+        if (!best && vl.split('-')[0] === pref) best = voices[i];
+      }
+      return best;
+    } catch (e) { return null; }
+  }
+  function speak(text, rate) {
+    text = String(text == null ? '' : text).trim();
+    if (!text) return false;
+    if (!ttsSupported()) { toast('이 브라우저는 음성 재생(TTS)을 지원하지 않아요. Chrome·Safari·Edge에서 사용해 주세요.'); return false; }
+    try {
+      var synth = window.speechSynthesis;
+      try { synth.cancel(); } catch (e) {}
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = meta().code;
+      u.rate = (rate === 0.75 || rate === 1 || Number(rate)) ? Number(rate) : 1;
+      var v = pickVoice(meta().code);
+      if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
+      u.onerror = function (ev) {
+        var err = ev && ev.error;
+        if (!err) return;
+        var quiet = ['interrupted', 'canceled', 'synthesis-failed', 'synthesis-unavailable', 'voice-unavailable', 'language-unavailable', 'not-allowed', 'audio-busy'];
+        if (quiet.indexOf(err) >= 0) return;
+        toast('음성을 재생하지 못했어요. (' + err + ')');
+      };
+      synth.speak(u);
+      if (synth.paused && synth.resume) { try { synth.resume(); } catch (e) {} }
+      return true;
+    } catch (e) { toast('음성을 재생하지 못했어요.'); return false; }
+  }
+
+  /* ================================================================
+     Language chips / tabs / URL
+     ================================================================ */
+  function renderChips() {
+    var host = $('#langChips'); if (!host) return;
+    host.innerHTML = LANGS.map(function (k) {
+      var m = DATA.meta[k];
+      return '<button type="button" class="langchip" data-lang="' + k + '" aria-pressed="' + (k === state.lang) + '" ' +
+        'style="--a1:' + m.a1 + ';--a2:' + m.a2 + '"><span class="flag" aria-hidden="true">' + m.flag + '</span><span class="lname">' + esc(m.name) + '</span></button>';
+    }).join('');
+  }
+  function syncURL() {
+    try {
+      var p = new URLSearchParams(location.search);
+      p.set('lang', state.lang);
+      if (state.tab && state.tab !== 'roleplay') p.set('tab', state.tab); else p.delete('tab');
+      history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash);
+    } catch (e) {}
+  }
+  function setLang(k, skipRender) {
+    if (!DATA.meta || !DATA.meta[k]) k = 'jp';
+    state.lang = k;
+    lsSet('langhub.speaking.lang', k);
+    document.body.setAttribute('data-lang', k);
+    document.documentElement.style.setProperty('--a1', meta().a1);
+    document.documentElement.style.setProperty('--a2', meta().a2);
+    var lead = $('#leadText'); if (lead && meta().blurb) lead.textContent = meta().blurb;
+    renderChips();
+    if (!skipRender) {
+      renderRoleplayList();
+      state.nuance.cat = 'all';
+      renderNuance();
+      state.sh.id = null;
+      renderShadowing();
+      syncURL();
+    }
+  }
+  function setTab(tab) {
+    if (['roleplay', 'nuance', 'shadowing'].indexOf(tab) < 0) tab = 'roleplay';
+    state.tab = tab;
+    $$('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    ['roleplay', 'nuance', 'shadowing'].forEach(function (t) {
+      var p = $('#panel-' + t); if (p) p.hidden = (t !== tab);
+    });
+    if (tab !== 'shadowing') stopShadowActivity();
+    syncURL();
+  }
+
+  /* ================================================================
+     1) ROLEPLAY
+     ================================================================ */
+  function rpKey(l) { return 'langhub.speaking.roleplay.' + (l || state.lang); }
+  function rpStore() { var v = readJSON(rpKey(), {}); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
+  function rpSave(id, rec) { var s = rpStore(); s[id] = rec; writeJSON(rpKey(), s); }
+
+  function shuffleIdx(n, seedStr, turnIdx) {
+    var seed = 2166136261;
+    var s = String(seedStr) + ':' + turnIdx + ':' + state.lang;
+    for (var i = 0; i < s.length; i++) { seed ^= s.charCodeAt(i); seed = (seed * 16777619) >>> 0; }
+    var arr = []; for (var j = 0; j < n; j++) arr.push(j);
+    for (var k = n - 1; k > 0; k--) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      var r = seed % (k + 1);
+      var tmp = arr[k]; arr[k] = arr[r]; arr[r] = tmp;
+    }
+    return arr;
+  }
+
+  function renderRoleplayList() {
+    state.rp = { phase: 'list', sc: null, turn: 0, chosen: [], orders: [] };
+    $('#rpList').hidden = false; $('#rpPlay').hidden = true; $('#rpDone').hidden = true;
+    var list = DATA.roleplay[state.lang] || [];
+    var store = rpStore();
+    var doneCount = list.filter(function (s) { return store[s.id] && store[s.id].done; }).length;
+    var metaEl = $('#rpMeta');
+    if (metaEl) metaEl.textContent = list.length + '개 시나리오 · 4턴 대화 · 완료 ' + doneCount + '/' + list.length;
+    $('#rpCards').innerHTML = list.map(function (sc) {
+      var rec = store[sc.id], done = rec && rec.done;
+      var badge = done
+        ? '<span class="rp-done">✓ 완료 · ' + rec.best + '/' + rec.max + '</span>'
+        : '<span class="rp-todo">시작 →</span>';
+      return '<button type="button" class="rp-card' + (done ? ' done' : '') + '" data-id="' + esc(sc.id) + '">' +
+        '<span class="rp-emoji" aria-hidden="true">' + sc.emoji + '</span>' +
+        '<span class="rp-info">' +
+          '<span class="rp-title">' + esc(sc.title) + '</span>' +
+          '<span class="rp-place">' + esc(sc.place) + ' · ' + esc(sc.level) + ' · ' + sc.turns.length + '턴</span>' +
+          '<span class="rp-desc">' + esc(sc.desc) + '</span>' +
+        '</span>' +
+        '<span class="rp-state">' + badge + '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function startScenario(id) {
+    var sc = (DATA.roleplay[state.lang] || []).filter(function (s) { return s.id === id; })[0];
+    if (!sc) return;
+    var orders = sc.turns.map(function (t, i) { return shuffleIdx(t.opts.length, sc.id, i); });
+    state.rp = { phase: 'play', sc: sc, turn: 0, chosen: [], orders: orders };
+    $('#rpList').hidden = true; $('#rpPlay').hidden = false; $('#rpDone').hidden = true;
+    $('#rpPlayTitle').textContent = sc.emoji + ' ' + sc.title;
+    $('#rpPlayPlace').textContent = sc.place + ' · ' + sc.level + ' · ' + sc.turns.length + '턴';
+    renderRpTurn(true);
+  }
+
+  function bubblePartnerHtml(sp, text, ko, autoplayCurrent) {
+    return '<div class="bubble partner">' +
+      '<span class="who">' + esc(sp) + '</span>' +
+      '<div class="bubble-row">' +
+        '<p class="say" lang="' + esc(meta().code) + '">' + esc(text) + '</p>' +
+        '<button type="button" class="spk" data-say="' + esc(text) + '" data-rate="1" aria-label="상대 말 듣기">🔊</button>' +
+      '</div>' +
+      '<p class="tr">' + esc(ko) + '</p>' +
+    '</div>';
+  }
+
+  function renderRpChat() {
+    var rp = state.rp, sc = rp.sc;
+    if (!sc) return;
+    var html = '';
+    for (var i = 0; i <= rp.turn; i++) {
+      var t = sc.turns[i]; var ans = rp.chosen[i];
+      html += '<div class="turn" data-turn="' + i + '">';
+      html += bubblePartnerHtml(t.sp, t.t, t.ko, i === rp.turn);
+      if (ans) {
+        html += '<div class="bubble me"><span class="who">나</span>' +
+          '<p class="say" lang="' + esc(meta().code) + '">' + esc(ans.t) + '</p>' +
+          '<p class="tr">' + esc(ans.ko) + '</p></div>';
+      }
+      html += '</div>';
+    }
+    $('#rpChat').innerHTML = html;
+  }
+
+  function renderRpTurn(autoplay) {
+    var rp = state.rp, sc = rp.sc, idx = rp.turn, t = sc.turns[idx];
+    renderRpChat();
+    var order = rp.orders[idx] || t.opts.map(function (_, i) { return i; });
+    $('#rpOptions').innerHTML = order.map(function (oi) {
+      var o = t.opts[oi];
+      return '<button type="button" class="rp-opt" data-idx="' + oi + '">' +
+        '<span class="opt-text" lang="' + esc(meta().code) + '">' + esc(o.t) + '</span>' +
+        '<span class="opt-ko">' + esc(o.ko) + '</span>' +
+      '</button>';
+    }).join('');
+    $('#rpOptions').hidden = false;
+    $('#rpFeedback').hidden = true;
+    $('#rpProgressText').textContent = (idx + 1) + ' / ' + sc.turns.length + '턴';
+    var pct = Math.round((idx + (rp.chosen[idx] ? 1 : 0)) / sc.turns.length * 100);
+    $('#rpBarFill').style.width = pct + '%';
+    var auto = $('#rpAuto');
+    if (autoplay && auto && auto.checked) speak(t.t, 1);
+  }
+
+  function chooseRpOption(optIdx) {
+    if (!state.rp.sc || state.rp.chosen[state.rp.turn]) return;
+    var t = state.rp.sc.turns[state.rp.turn];
+    var o = t.opts[optIdx];
+    if (!o) return;
+    state.rp.chosen[state.rp.turn] = { idx: optIdx, k: o.k, g: o.g, t: o.t, ko: o.ko, n: o.n };
+    renderRpChat();
+    var order = state.rp.orders[state.rp.turn] || [];
+    $$('#rpOptions .rp-opt').forEach(function (btn) {
+      var oi = parseInt(btn.getAttribute('data-idx'), 10);
+      var oo = t.opts[oi];
+      btn.disabled = true;
+      btn.classList.add(oo.g === 2 ? 'good' : (oo.g === 1 ? 'mid' : 'bad'));
+      if (oi === optIdx) btn.classList.add('picked');
+      btn.setAttribute('aria-pressed', oi === optIdx ? 'true' : 'false');
+    });
+    var fb = $('#rpFeedback');
+    fb.className = 'feedback ' + GRADE_CLASS[o.g];
+    $('#rpFbBadge').textContent = KIND_LABEL[o.k] || o.k;
+    $('#rpFbGrade').textContent = GRADE_LABEL[o.g] || ('+' + o.g + '점');
+    $('#rpFbNote').textContent = o.n || '';
+    $('#rpFbKo').textContent = '내가 고른 대사: ' + o.t + ' — ' + o.ko;
+    fb.hidden = false;
+    var last = state.rp.turn >= state.rp.sc.turns.length - 1;
+    $('#rpNextBtn').textContent = last ? '대화 완성 → 복습 보기' : '다음 턴 →';
+    var pct = Math.round((state.rp.turn + 1) / state.rp.sc.turns.length * 100);
+    $('#rpBarFill').style.width = pct + '%';
+  }
+
+  function nextRpTurn() {
+    var rp = state.rp; if (!rp.sc) return;
+    if (rp.turn >= rp.sc.turns.length - 1) { finishScenario(); return; }
+    rp.turn++;
+    renderRpTurn(true);
+  }
+
+  function finishScenario() {
+    var rp = state.rp, sc = rp.sc, chosen = rp.chosen;
+    var score = 0, c2 = 0, c1 = 0, c0 = 0;
+    chosen.forEach(function (c) {
+      if (!c) return; score += c.g;
+      if (c.g === 2) c2++; else if (c.g === 1) c1++; else c0++;
+    });
+    var max = sc.turns.length * 2;
+    var store = rpStore(); var prev = store[sc.id] || {};
+    var rec = {
+      done: true, last: score, best: Math.max(prev.best || 0, score), max: max,
+      attempts: (prev.attempts || 0) + 1, lastAt: new Date().toISOString()
+    };
+    rpSave(sc.id, rec);
+    recordActivity(state.lang, sc.turns.length);
+    rp.phase = 'done';
+    $('#rpPlay').hidden = true; $('#rpDone').hidden = false;
+
+    $('#rpDoneEmoji').textContent = score >= max * 0.85 ? '🏆' : (score >= max * 0.5 ? '🎉' : '📝');
+    $('#rpDoneTitle').textContent = sc.emoji + ' ' + sc.title + ' — 대화 완성!';
+    var ratio = max ? score / max : 0;
+    var sub;
+    if (ratio >= 0.9) sub = '거의 모든 턴에서 상황에 딱 맞는 말투를 골랐어요.';
+    else if (ratio >= 0.6) sub = '자연스러운 대사가 많아요. 주의 표시가 붙은 턴만 다시 골라 보면 좋아요.';
+    else sub = '어색한 직역이 섞여 있어요. 아래 스크립트로 다시 복습해 보세요.';
+    $('#rpDoneSub').textContent = sub;
+    $('#rpDoneScore').textContent = score;
+    $('#rpDoneMax').textContent = '/ ' + max;
+    $('#rpDoneDetail').innerHTML = '자연스러운 선택 <b>' + c2 + '</b> · 상황 주의 <b>' + c1 + '</b> · 어색한 직역 <b>' + c0 + '</b><br>최고 기록 ' + rec.best + '/' + max + ' · ' + rec.attempts + '회 연습';
+    var html = '';
+    sc.turns.forEach(function (t, i) {
+      var ans = chosen[i];
+      html += '<div class="turn">' + bubblePartnerHtml(t.sp, t.t, t.ko, false);
+      if (ans) {
+        html += '<div class="bubble me"><span class="who">나</span>' +
+          '<p class="say" lang="' + esc(meta().code) + '">' + esc(ans.t) + '</p>' +
+          '<p class="tr">' + esc(ans.ko) + '</p></div>' +
+          '<p class="fb-inline"><b>' + esc(KIND_LABEL[ans.k] || ans.k) + ' · ' + esc(GRADE_LABEL[ans.g]) + '</b> — ' + esc(ans.n) + '</p>';
+      }
+      html += '</div>';
+    });
+    $('#rpScript').innerHTML = html;
+    $('#rpSavedNote').textContent = '✓ 저장됨 — langhub.speaking.roleplay.' + state.lang + '.' + sc.id + ' (' + fmtDate(rec.lastAt) + ')';
+  }
+
+  /* ================================================================
+     2) NUANCE
+     ================================================================ */
+  function catMeta(c) {
+    for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === c) return CATS[i];
+    return CATS[0];
+  }
+  function renderNuance() {
+    var all = DATA.nuance[state.lang] || [];
+    var host = $('#nuanceFilters');
+    host.innerHTML = CATS.map(function (c) {
+      var n = c[0] === 'all' ? all.length : all.filter(function (x) { return x.cat === c[0]; }).length;
+      var on = state.nuance.cat === c[0];
+      return '<button type="button" class="nfilter' + (on ? ' active' : '') + '" data-cat="' + c[0] + '" aria-pressed="' + on + '">' + c[1] + ' <span class="cnt">' + n + '</span></button>';
+    }).join('');
+    var list = state.nuance.cat === 'all' ? all : all.filter(function (x) { return x.cat === state.nuance.cat; });
+    $('#nuanceCount').textContent = list.length + '쌍 표시 중 (전체 ' + all.length + '쌍)';
+    $('#nuanceList').innerHTML = list.map(function (n) {
+      var cm = catMeta(n.cat);
+      return '<article class="nu-card" data-cat="' + n.cat + '" data-id="' + esc(n.id) + '">' +
+        '<div class="nu-cat">' + cm[1] + '</div>' +
+        '<div class="nu-grid">' +
+          '<div class="nu-side tb">' +
+            '<span class="nu-label">📘 교과서 표현</span>' +
+            '<p class="nu-text" lang="' + esc(meta().code) + '">' + esc(n.tb.t) + '</p>' +
+            '<p class="nu-ko">' + esc(n.tb.ko) + '</p>' +
+            '<button type="button" class="spk" data-say="' + esc(n.tb.t) + '" data-rate="0.9" aria-label="교과서 표현 듣기">🔊 듣기</button>' +
+          '</div>' +
+          '<div class="nu-arrow" aria-hidden="true">→</div>' +
+          '<div class="nu-side na">' +
+            '<span class="nu-label">🔥 원어민 실제 말투</span>' +
+            '<p class="nu-text" lang="' + esc(meta().code) + '">' + esc(n.na.t) + '</p>' +
+            '<p class="nu-ko">' + esc(n.na.ko) + '</p>' +
+            '<button type="button" class="spk" data-say="' + esc(n.na.t) + '" data-rate="0.95" aria-label="원어민 표현 듣기">🔊 듣기</button>' +
+          '</div>' +
+        '</div>' +
+        '<p class="nu-tip"><b>💡</b> ' + esc(n.tip) + '</p>' +
+      '</article>';
+    }).join('');
+  }
+
+  /* ================================================================
+     3) SHADOWING
+     ================================================================ */
+  function shStoreKey() { return 'langhub.speaking.shadowing.' + state.lang; }
+  function shStore() { var v = readJSON(shStoreKey(), {}); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
+  function shSave(id, rec) { var s = shStore(); s[id] = rec; writeJSON(shStoreKey(), s); }
+  function shCustomKey() { return 'langhub.speaking.shadowing.custom.' + state.lang; }
+  function shCustomList() {
+    var arr = readJSON(shCustomKey(), []);
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(function (x) { return x && typeof x.t === 'string' && x.t.trim(); }).map(function (x) {
+      return { id: String(x.id || ('custom-' + hashText(x.t))), tag: '직접 입력', t: x.t, ko: '', py: '', custom: true };
+    });
+  }
+  function shListData() {
+    var base = (DATA.shadowing[state.lang] || []).map(function (s) {
+      return { id: s.id, tag: s.tag, t: s.t, ko: s.ko, py: s.py || '', custom: false };
+    });
+    return base.concat(shCustomList());
+  }
+  function currentSh() {
+    var list = shListData();
+    for (var i = 0; i < list.length; i++) if (list[i].id === state.sh.id) return list[i];
+    return list[0] || null;
+  }
+
+  function shBadgeHtml(rec) {
+    if (!rec) return '';
+    if (rec.bestScore != null) return '<span class="badge">' + rec.bestScore + '%</span>';
+    if (rec.selfRating) return '<span class="badge self">' + SELF_LABEL[rec.selfRating].split(' ')[0] + '</span>';
+    return '';
+  }
+  function renderShList() {
+    var list = shListData(), store = shStore();
+    var done = list.filter(function (s) { var r = store[s.id]; return r && (r.bestScore != null || r.selfRating); }).length;
+    $('#shProgress').textContent = '연습 ' + done + ' / ' + list.length;
+    $('#shList').innerHTML = list.map(function (s, i) {
+      var rec = store[s.id];
+      return '<button type="button" class="sh-item' + (s.id === state.sh.id ? ' active' : '') + '" data-id="' + esc(s.id) + '" aria-pressed="' + (s.id === state.sh.id) + '">' +
+        '<span class="num">' + (s.custom ? '✎' : (i + 1)) + '</span>' +
+        '<span class="txt" lang="' + esc(meta().code) + '">' + esc(s.t) + '</span>' +
+        shBadgeHtml(rec) +
+      '</button>';
+    }).join('');
+  }
+
+  function shSavedNoteText(item, rec) {
+    if (!rec) return '아직 연습 기록이 없어요. 문장을 듣고 따라 말해 보세요.';
+    var parts = [];
+    if (rec.bestScore != null) parts.push('최고 유사도 ' + rec.bestScore + '% · 마지막 ' + rec.lastScore + '%');
+    if (rec.selfRating) parts.push('자기 점검 ' + SELF_LABEL[rec.selfRating]);
+    parts.push((rec.attempts || 0) + '회 연습');
+    if (rec.lastAt) parts.push(fmtDate(rec.lastAt));
+    return '✓ 저장됨 — ' + parts.join(' · ');
+  }
+  function updateShSavedNote() {
+    var item = currentSh(); if (!item) return;
+    var rec = shStore()[item.id];
+    $('#shSavedNote').textContent = shSavedNoteText(item, rec);
+  }
+
+  function recognitionCtor() {
+    if (window.__forceNoSR) return null;
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  }
+
+  function updateMicSupport() {
+    var supported = !!recognitionCtor();
+    var btn = $('#micBtn'), notice = $('#micNotice'), fb = $('#fallbackBox');
+    if (!supported) {
+      btn.disabled = true;
+      btn.setAttribute('aria-disabled', 'true');
+      btn.textContent = '🎙️ 마이크 받아쓰기 미지원';
+      notice.textContent = '이 브라우저는 마이크 받아쓰기(SpeechRecognition)를 지원하지 않아요. Chrome(안드로이드·데스크톱)에서 열면 내 발음을 받아쓰고 원문과 비교할 수 있어요. 지금은 아래 쉐도잉 타이머로 연습해 보세요.';
+      notice.hidden = false;
+      fb.hidden = false;
+    } else {
+      btn.disabled = false;
+      btn.removeAttribute('aria-disabled');
+      if (!state.sh.listening) btn.textContent = '🎙️ 따라 말하기 (마이크)';
+      if (notice.getAttribute('data-auto') !== '1') { notice.hidden = true; notice.textContent = ''; fb.hidden = true; }
+    }
+  }
+
+  function setMicStatus(t) { $('#micStatus').textContent = t || ''; }
+
+  function renderShadowing() {
+    var list = shListData();
+    if (!state.sh.id || !list.some(function (s) { return s.id === state.sh.id; })) {
+      state.sh.id = list.length ? list[0].id : null;
+    }
+    renderShList();
+    renderShCard();
+  }
+
+  function renderShCard() {
+    stopShadowActivity();
+    var item = currentSh();
+    if (!item) return;
+    var m = meta();
+    $('#shTag').textContent = item.tag;
+    $('#shText').textContent = item.t;
+    $('#shText').setAttribute('lang', m.code);
+    $('#shText').setAttribute('data-tts', item.t);
+    if (item.py) { $('#shPy').textContent = item.py; $('#shPy').hidden = false; } else { $('#shPy').textContent = ''; $('#shPy').hidden = true; }
+    $('#shKo').textContent = item.ko || '직접 입력한 문장이에요.';
+    $('#shDelBtn').hidden = !item.custom;
+    $('#resultBox').hidden = true;
+    $('#micNotice').hidden = true;
+    $('#micNotice').textContent = '';
+    $('#micNotice').removeAttribute('data-auto');
+    $('#micStatus').textContent = '';
+    $('#fallbackBox').hidden = true;
+    $('#selfCheck').hidden = true;
+    $('#timerCount').textContent = '';
+    $('#recPlayer').hidden = true;
+    $('#recPlayer').removeAttribute('src');
+    $('#recStatus').textContent = '';
+    $('#recBtn').textContent = '🎤 내 목소리 녹음해 비교';
+    $('#recBtn').hidden = false;
+    $$('#selfCheck .btn').forEach(function (b) { b.classList.remove('sel'); });
+    updateMicSupport();
+    updateShSavedNote();
+  }
+
+  function selectSh(id) {
+    if (state.sh.id === id) return;
+    state.sh.id = id;
+    renderShList();
+    renderShCard();
+  }
+
+  /* ---------- comparison ---------- */
+  function stripMarks(s) { try { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) { return s; } }
+  function normTokens(text, lang) {
+    var s = String(text == null ? '' : text);
+    try { s = s.normalize('NFKC'); } catch (e) {}
+    try { s = s.toLocaleLowerCase(lang === 'tr' ? 'tr-TR' : (lang === 'es' ? 'es-ES' : (lang === 'zh' ? 'zh-CN' : (lang === 'jp' ? 'ja-JP' : 'en-US')))); } catch (e) { s = s.toLowerCase(); }
+    if (lang === 'jp' || lang === 'zh') {
+      var out = [];
+      var chars = Array.from(s);
+      for (var i = 0; i < chars.length; i++) {
+        if (/[\p{L}\p{N}]/u.test(chars[i])) out.push(stripMarks(chars[i]));
+      }
+      return out;
+    }
+    return s.replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean).map(stripMarks);
+  }
+  function alignTokens(orig, rec) {
+    var n = orig.length, m = rec.length, i, j;
+    var dp = [];
+    for (i = 0; i <= n; i++) { dp.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) {
+      for (j = m - 1; j >= 0; j--) {
+        dp[i][j] = (orig[i] === rec[j]) ? (dp[i + 1][j + 1] + 1) : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    var matched = new Array(n).fill(false);
+    i = 0; j = 0;
+    while (i < n && j < m) {
+      if (orig[i] === rec[j]) { matched[i] = true; i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+      else j++;
+    }
+    return matched;
+  }
+  function computeCompare(origText, recText, lang) {
+    var orig = normTokens(origText, lang);
+    var rec = normTokens(recText, lang);
+    var matched = alignTokens(orig, rec);
+    var hit = matched.filter(Boolean).length;
+    var score = orig.length ? Math.round(hit / orig.length * 100) : 0;
+    return { origTokens: orig, recTokens: rec, matched: matched, hit: hit, score: score };
+  }
+
+  function applyRecognitionResult(transcript, isMock) {
+    var item = currentSh(); if (!item) return;
+    transcript = String(transcript || '').trim();
+    var res = computeCompare(item.t, transcript, state.lang);
+    $('#resultBox').hidden = false;
+    $('#resScore').textContent = res.score;
+    var msg;
+    if (!transcript) msg = '아무것도 인식되지 않았어요. 마이크에 가까이 대고 다시 말해 보세요.';
+    else if (res.score >= 90) msg = '거의 완벽해요! 🎉';
+    else if (res.score >= 70) msg = '좋아요! 놓친 부분만 천천히 다시 말해 보세요.';
+    else if (res.score >= 40) msg = '절반 이상 맞았어요. 0.75x로 다시 듣고 따라 해 보세요.';
+    else msg = '아직 어려워요. 먼저 0.75x로 충분히 듣고 천천히 따라 해 보세요.';
+    if (isMock) msg += ' (모의 인식 결과)';
+    $('#resMsg').textContent = msg;
+    $('#resTranscript').textContent = transcript || '(인식된 말 없음)';
+    var sep = (state.lang === 'jp' || state.lang === 'zh') ? '' : ' ';
+    var diffHtml = res.origTokens.map(function (tk, i) {
+      return '<span class="tk ' + (res.matched[i] ? 'hit' : 'miss') + '">' + esc(tk) + '</span>';
+    }).join(sep);
+    $('#resDiff').innerHTML = diffHtml;
+
+    var store = shStore(); var prev = store[item.id] || {};
+    var rec = {
+      attempts: (prev.attempts || 0) + 1,
+      lastScore: res.score,
+      bestScore: (prev.bestScore == null) ? res.score : Math.max(prev.bestScore, res.score),
+      lastAt: new Date().toISOString()
+    };
+    if (prev.selfRating) rec.selfRating = prev.selfRating;
+    shSave(item.id, rec);
+    $('#resBest').textContent = '최고 기록 ' + rec.bestScore + '% · ' + rec.attempts + '회 연습' + (isMock ? ' · [모의 테스트]' : '');
+    updateShSavedNote();
+    renderShList();
+    recordActivity(state.lang, 1);
+  }
+
+  /* ---------- mic ---------- */
+  function updateMicBtn() {
+    var btn = $('#micBtn');
+    if (!btn) return;
+    if (!recognitionCtor()) { btn.disabled = true; return; }
+    if (state.sh.listening) {
+      btn.classList.add('recording');
+      btn.textContent = '⏹ 인식 중… 멈추기';
+    } else {
+      btn.classList.remove('recording');
+      btn.textContent = '🎙️ 따라 말하기 (마이크)';
+    }
+  }
+  function showMicNotice(code) {
+    var msgs = {
+      'not-allowed': '마이크 권한이 거부됐어요. 주소창의 마이크 아이콘에서 "허용"으로 바꿔 주세요. 지금은 아래 타이머 쉐도잉으로 연습할 수 있어요.',
+      'service-not-allowed': '이 브라우저에서 마이크 사용이 막혀 있어요. Chrome에서 열거나 아래 타이머 쉐도잉으로 연습해 보세요.',
+      'audio-capture': '마이크를 찾을 수 없어요. 마이크가 연결돼 있는지 확인한 뒤 다시 시도해 주세요.',
+      'network': '음성 인식 서버에 연결할 수 없어요. 인터넷 연결을 확인하거나 아래 타이머 쉐도잉으로 연습해 보세요.',
+      'no-speech': '소리가 잘 들리지 않았어요. 마이크에 가까이 대고 천천히 다시 말해 보세요.',
+      'aborted': '음성 인식이 중단됐어요. 다시 눌러 말해 보세요.',
+      'unsupported': '이 브라우저는 마이크 받아쓰기(SpeechRecognition)를 지원하지 않아요. Chrome(안드로이드·데스크톱)에서 열면 내 발음을 받아쓰고 비교할 수 있어요. 지금은 아래 쉐도잉 타이머로 연습해 보세요.',
+      'error': '음성 인식을 시작하지 못했어요. 잠시 후 다시 시도하거나 아래 타이머 쉐도잉으로 연습해 보세요.'
+    };
+    var text = msgs[code] || msgs.error;
+    var notice = $('#micNotice');
+    notice.textContent = text;
+    notice.hidden = false;
+    notice.setAttribute('data-auto', '1');
+    if (code !== 'no-speech' && code !== 'aborted') $('#fallbackBox').hidden = false;
+  }
+  function stopRecognition() {
+    if (state.sh.recogTimer) { clearTimeout(state.sh.recogTimer); state.sh.recogTimer = null; }
+    if (state.sh.recog) { try { state.sh.recog.stop(); } catch (e) {} try { state.sh.recog.abort(); } catch (e) {} }
+    state.sh.recog = null;
+    state.sh.listening = false;
+    updateMicBtn();
+  }
+  function startRecognition() {
+    if ($('#panel-shadowing').hidden) return;
+    var SR = recognitionCtor();
+    if (!SR) { showMicNotice('unsupported'); $('#fallbackBox').hidden = false; return; }
+    if (state.sh.listening) { stopRecognition(); setMicStatus(''); return; }
+    var recog;
+    try { recog = new SR(); } catch (e) { showMicNotice('error'); return; }
+    state.sh.recog = recog;
+    state.sh.listening = true;
+    state.sh.gotError = false;
+    recog.lang = meta().code;
+    recog.interimResults = true;
+    recog.continuous = false;
+    recog.maxAlternatives = 3;
+    var finalText = '', done = false;
+    recog.onstart = function () { setMicStatus('🎧 듣고 있어요… 문장을 따라 말해 보세요!'); };
+    recog.onresult = function (ev) {
+      var interim = '';
+      try {
+        for (var i = ev.resultIndex || 0; i < ev.results.length; i++) {
+          var r = ev.results[i];
+          if (r.isFinal) finalText += r[0].transcript;
+          else interim += r[0].transcript;
+        }
+      } catch (e) {}
+      if (interim) setMicStatus('🎙️ ' + interim);
+      if (finalText && !done) {
+        done = true;
+        setMicStatus('');
+        applyRecognitionResult(finalText.trim(), false);
+        try { recog.stop(); } catch (e) {}
+      }
+    };
+    recog.onerror = function (ev) {
+      state.sh.gotError = true;
+      state.sh.listening = false;
+      if (state.sh.recogTimer) { clearTimeout(state.sh.recogTimer); state.sh.recogTimer = null; }
+      setMicStatus('');
+      updateMicBtn();
+      showMicNotice(ev && ev.error ? ev.error : 'error');
+    };
+    recog.onend = function () {
+      if (state.sh.recogTimer) { clearTimeout(state.sh.recogTimer); state.sh.recogTimer = null; }
+      state.sh.listening = false;
+      state.sh.recog = null;
+      updateMicBtn();
+      if (!done && !state.sh.gotError) {
+        setMicStatus('아무 말도 인식되지 않았어요. 버튼을 다시 누르고 말해 보세요.');
+      }
+    };
+    updateMicBtn();
+    try { recog.start(); } catch (e) {
+      state.sh.listening = false; state.sh.recog = null; updateMicBtn();
+      showMicNotice('error');
+      return;
+    }
+    state.sh.recogTimer = setTimeout(function () {
+      if (state.sh.listening) { try { recog.stop(); } catch (e) {} }
+    }, 12000);
+  }
+
+  /* ---------- timer fallback ---------- */
+  function clearTimer() {
+    if (state.sh.timer) { clearInterval(state.sh.timer); state.sh.timer = null; }
+  }
+  function startTimer() {
+    clearTimer();
+    var item = currentSh(); if (!item) return;
+    var orig = normTokens(item.t, state.lang);
+    var cjk = (state.lang === 'jp' || state.lang === 'zh');
+    var speakSecs = Math.max(3, Math.min(12, Math.round(orig.length * (cjk ? 0.45 : 0.5))));
+    var ready = 3, phase = 'ready', left = ready;
+    $('#selfCheck').hidden = true;
+    $$('#selfCheck .btn').forEach(function (b) { b.classList.remove('sel'); });
+    $('#timerCount').textContent = '준비… ' + left;
+    speak(item.t, 0.75);
+    state.sh.timer = setInterval(function () {
+      left--;
+      if (phase === 'ready') {
+        if (left > 0) { $('#timerCount').textContent = '준비… ' + left; }
+        else { phase = 'speak'; left = speakSecs; $('#timerCount').textContent = '🗣️ 지금 따라 말하세요! ' + left + '초'; if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) {} } }
+      } else {
+        if (left > 0) { $('#timerCount').textContent = '🗣️ 지금 따라 말하세요! ' + left + '초'; }
+        else {
+          clearTimer();
+          $('#timerCount').textContent = '끝! 스스로 점검해 보세요.';
+          $('#selfCheck').hidden = false;
+        }
+      }
+    }, 1000);
+  }
+  function applySelfCheck(v) {
+    var item = currentSh(); if (!item) return;
+    var store = shStore(); var prev = store[item.id] || {};
+    var rec = {
+      attempts: (prev.attempts || 0) + 1,
+      selfRating: v,
+      lastAt: new Date().toISOString()
+    };
+    if (prev.bestScore != null) { rec.bestScore = prev.bestScore; rec.lastScore = prev.lastScore; }
+    shSave(item.id, rec);
+    $$('#selfCheck .btn').forEach(function (b) { b.classList.toggle('sel', parseInt(b.getAttribute('data-self'), 10) === v); });
+    updateShSavedNote();
+    renderShList();
+    recordActivity(state.lang, 1);
+    toast('자기 점검을 저장했어요: ' + SELF_LABEL[v]);
+  }
+
+  /* ---------- recording fallback (MediaRecorder) ---------- */
+  function toggleRecording() {
+    var btn = $('#recBtn'), status = $('#recStatus');
+    if (state.sh.mediaRecorder && state.sh.mediaRecorder.state === 'recording') {
+      try { state.sh.mediaRecorder.stop(); } catch (e) {}
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof window.MediaRecorder === 'undefined') {
+      status.textContent = '이 브라우저는 녹음을 지원하지 않아요.';
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      state.sh.recStream = stream;
+      var chunks = [];
+      var mr;
+      try { mr = new MediaRecorder(stream); } catch (e) { status.textContent = '녹음을 시작하지 못했어요.'; stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+      state.sh.mediaRecorder = mr;
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = function () {
+        try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        state.sh.mediaRecorder = null;
+        btn.textContent = '🎤 내 목소리 녹음해 비교';
+        var blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+        if (state.sh.recUrl) { try { URL.revokeObjectURL(state.sh.recUrl); } catch (e) {} }
+        state.sh.recUrl = URL.createObjectURL(blob);
+        var pl = $('#recPlayer');
+        pl.src = state.sh.recUrl;
+        pl.hidden = false;
+        status.textContent = '녹음 완료! 원어민 듣기와 번갈아 들으며 비교해 보세요.';
+      };
+      mr.start();
+      btn.textContent = '⏹ 녹음 끝내기';
+      status.textContent = '녹음 중… 문장을 따라 말해 보세요.';
+    }).catch(function (err) {
+      var name = err && err.name;
+      if (name === 'NotAllowedError' || name === 'SecurityError') status.textContent = '마이크 권한이 거부돼 녹음할 수 없어요. 타이머 쉐도잉으로 연습해 보세요.';
+      else if (name === 'NotFoundError') status.textContent = '마이크를 찾을 수 없어요.';
+      else status.textContent = '녹음을 시작하지 못했어요. 타이머 쉐도잉으로 연습해 보세요.';
+    });
+  }
+
+  /* ---------- custom sentence ---------- */
+  function addCustomSentence() {
+    var inp = $('#customInput');
+    var text = inp.value.trim().replace(/\s+/g, ' ');
+    if (text.length < 2) { toast('연습할 문장을 2글자 이상 입력해 주세요.'); inp.focus(); return; }
+    var id = 'custom-' + hashText(state.lang + '|' + text);
+    var list = readJSON(shCustomKey(), []);
+    if (!Array.isArray(list)) list = [];
+    if (!list.some(function (x) { return x && x.t === text; })) {
+      list.unshift({ id: id, t: text });
+      writeJSON(shCustomKey(), list.slice(0, 30));
+    }
+    inp.value = '';
+    state.sh.id = id;
+    renderShadowing();
+    toast('직접 입력한 문장을 추가했어요.');
+  }
+  function deleteCustomSentence() {
+    var item = currentSh(); if (!item || !item.custom) return;
+    var list = readJSON(shCustomKey(), []);
+    if (!Array.isArray(list)) list = [];
+    writeJSON(shCustomKey(), list.filter(function (x) { return x && x.id !== item.id; }));
+    state.sh.id = null;
+    renderShadowing();
+    toast('직접 입력 문장을 삭제했어요.');
+  }
+
+  function stopShadowActivity() {
+    stopRecognition();
+    clearTimer();
+    if (state.sh.mediaRecorder && state.sh.mediaRecorder.state === 'recording') { try { state.sh.mediaRecorder.stop(); } catch (e) {} }
+  }
+
+  /* ================================================================
+     events
+     ================================================================ */
+  function bind() {
+    /* global speak button delegation */
+    document.addEventListener('click', function (ev) {
+      var spk = ev.target && ev.target.closest ? ev.target.closest('[data-say]') : null;
+      if (spk) {
+        var r = spk.getAttribute('data-rate');
+        speak(spk.getAttribute('data-say'), r ? Number(r) : 1);
+      }
+    });
+
+    $('#langChips').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.langchip') : null;
+      if (!b) return;
+      var k = b.getAttribute('data-lang');
+      if (k && k !== state.lang) setLang(k);
+    });
+
+    $('#tabs').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.tab') : null;
+      if (!b) return;
+      setTab(b.getAttribute('data-tab'));
+    });
+    $('#tabs').addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      var order = ['roleplay', 'nuance', 'shadowing'];
+      var i = order.indexOf(state.tab);
+      i = ev.key === 'ArrowRight' ? (i + 1) % order.length : (i + order.length - 1) % order.length;
+      setTab(order[i]);
+      var b = $('.tab[data-tab="' + order[i] + '"]'); if (b) b.focus();
+      ev.preventDefault();
+    });
+
+    /* roleplay */
+    $('#rpCards').addEventListener('click', function (ev) {
+      var c = ev.target.closest ? ev.target.closest('.rp-card') : null;
+      if (!c) return;
+      startScenario(c.getAttribute('data-id'));
+    });
+    $('#rpBackBtn').addEventListener('click', function () { renderRoleplayList(); });
+    $('#rpOptions').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.rp-opt') : null;
+      if (!b || b.disabled) return;
+      chooseRpOption(parseInt(b.getAttribute('data-idx'), 10));
+    });
+    $('#rpNextBtn').addEventListener('click', nextRpTurn);
+    $('#rpRetryBtn').addEventListener('click', function () {
+      if (state.rp.sc) startScenario(state.rp.sc.id);
+    });
+    $('#rpDoneListBtn').addEventListener('click', function () { renderRoleplayList(); });
+    var auto = $('#rpAuto');
+    auto.checked = lsGet('langhub.speaking.autoPlay') !== '0';
+    auto.addEventListener('change', function () { lsSet('langhub.speaking.autoPlay', auto.checked ? '1' : '0'); });
+
+    /* nuance */
+    $('#nuanceFilters').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.nfilter') : null;
+      if (!b) return;
+      state.nuance.cat = b.getAttribute('data-cat');
+      renderNuance();
+    });
+
+    /* shadowing */
+    $('#shList').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.sh-item') : null;
+      if (!b) return;
+      selectSh(b.getAttribute('data-id'));
+    });
+    $('#shPlaySlow').addEventListener('click', function () { var it = currentSh(); if (it) speak(it.t, 0.75); });
+    $('#shPlayNormal').addEventListener('click', function () { var it = currentSh(); if (it) speak(it.t, 1); });
+    $('#micBtn').addEventListener('click', startRecognition);
+    $('#timerBtn').addEventListener('click', startTimer);
+    $('#selfCheck').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-self]') : null;
+      if (!b) return;
+      applySelfCheck(parseInt(b.getAttribute('data-self'), 10));
+    });
+    $('#recBtn').addEventListener('click', toggleRecording);
+    $('#customAddBtn').addEventListener('click', addCustomSentence);
+    $('#customInput').addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); addCustomSentence(); }
+    });
+    $('#shDelBtn').addEventListener('click', deleteCustomSentence);
+
+    window.addEventListener('beforeunload', function () {
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    });
+  }
+
+  /* ================================================================
+     boot
+     ================================================================ */
+  function boot() {
+    var params = new URLSearchParams(location.search);
+    var want = params.get('lang');
+    var saved = lsGet('langhub.speaking.lang');
+    var initLang = (want && DATA.meta[want]) ? want : (saved && DATA.meta[saved] ? saved : 'jp');
+    var initTab = params.get('tab');
+    if (['roleplay', 'nuance', 'shadowing'].indexOf(initTab) < 0) initTab = 'roleplay';
+
+    /* speaking data sanity */
+    if (!DATA.meta || !DATA.meta[initLang]) { $('#leadText').textContent = '데이터를 불러오지 못했어요.'; return; }
+
+    bind();
+    setLang(initLang, true);
+    renderRoleplayList();
+    renderNuance();
+    renderShadowing();
+    setTab(initTab);
+    syncURL();
+  }
+
+  /* tests / debugging hook (harmless in production) */
+  window.__SpeakingLabTest = {
+    state: function () {
+      return {
+        lang: state.lang, tab: state.tab,
+        rpPhase: state.rp.phase, rpId: state.rp.sc ? state.rp.sc.id : null, rpTurn: state.rp.turn,
+        shId: state.sh.id, listening: !!state.sh.listening, recognitionSupported: !!recognitionCtor()
+      };
+    },
+    mockRecognize: function (text) { applyRecognitionResult(String(text == null ? '' : text), true); return true; },
+    computeCompare: function (orig, rec) { var r = computeCompare(orig, rec, state.lang); return { score: r.score, hit: r.hit, total: r.origTokens.length, matched: r.matched, origTokens: r.origTokens }; },
+    forceUnsupported: function (v) { window.__forceNoSR = (v !== false); updateMicSupport(); return !recognitionCtor(); },
+    data: function () { return DATA; }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});});}</script>
+</body>
+</html>

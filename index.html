@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>언어 학습 허브 — 4개 언어 PWA</title>
-<meta name="description" content="일본어 JLPT N2 · 중국어 HSK · 스페인어 DELE · 튀르키예 여행 회화 — 4개 언어 학습 앱 허브">
+<title>언어 학습 허브 — 5개 언어 PWA</title>
+<meta name="description" content="일본어 JLPT N2 · 중국어 HSK · 스페인어 DELE · 영어 TOEIC 900+ · 튀르키예 여행 회화 · 실전 모의고사 370문항 · 말하기 연습실 — 5개 언어 학습 허브">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#14181F">
 <meta name="mobile-web-app-capable" content="yes">
@@ -65,6 +65,8 @@ h1{margin:0; font-size:24px; font-weight:800; letter-spacing:-.03em; line-height
   border:1px solid var(--line); font-size:12.5px; font-weight:600; color:var(--quiet);
   box-shadow:var(--shadow);
 }
+.pill.sm{padding:6px 10px; font-size:11.5px}
+.pill b{color:var(--text); font-weight:800}
 .pill .ic{width:15px; height:15px; flex:none}
 .dot{width:8px; height:8px; border-radius:50%; background:var(--ok); display:inline-block}
 .dot.off{background:var(--warn)}
@@ -74,16 +76,75 @@ h1{margin:0; font-size:24px; font-weight:800; letter-spacing:-.03em; line-height
 }
 .installbtn:active{transform:translateY(1px)}
 
+/* ---------- today's dashboard: streak + daily goals ---------- */
+.dash{
+  margin:0 0 18px; padding:18px 16px; border-radius:20px; background:var(--card);
+  border:1px solid var(--line); box-shadow:var(--shadow);
+}
+.dash-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.dash-head h2{margin:0; font-size:16px; font-weight:800; letter-spacing:-.02em}
+.dash-date{font-size:12px; color:var(--quiet); font-weight:700}
+.streak-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px}
+.streak-badge{
+  display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:16px;
+  background:linear-gradient(135deg, rgba(255,138,61,.18), rgba(255,90,60,.10));
+  border:1px solid rgba(255,120,60,.28); min-width:0;
+}
+.streak-badge .flame{font-size:26px; line-height:1; flex:none}
+.streak-txt{min-width:0}
+.streak-txt b{display:block; font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.25}
+.streak-txt .sub{display:block; font-size:11.5px; color:var(--quiet); font-weight:600; margin-top:1px; line-height:1.4}
+.streak-meta{display:flex; gap:8px; flex-wrap:wrap}
+.goals{margin-top:14px; display:flex; flex-direction:column; gap:10px}
+.goal-row{
+  display:grid; grid-template-columns:88px minmax(70px,1fr) auto; align-items:center; gap:10px;
+}
+.goal-name{display:flex; flex-direction:column; line-height:1.25; font-size:13px; font-weight:800; min-width:0}
+.goal-name small{font-size:10.5px; color:var(--quiet); font-weight:600}
+.goal-bar{height:10px; border-radius:999px; background:var(--fill); overflow:hidden}
+.goal-bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, var(--a1), var(--a2)); transition:width .25s ease}
+.goal-ctl{display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:flex-end}
+.goal-ctl .step{
+  width:30px; height:30px; border-radius:9px; border:1px solid var(--line); background:var(--card);
+  color:var(--text); font:inherit; font-size:15px; font-weight:800; line-height:1; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; padding:0;
+}
+.goal-ctl .step:active{transform:translateY(1px)}
+.goal-ctl input{
+  width:52px; height:30px; text-align:center; font:inherit; font-size:13px; font-weight:800;
+  color:var(--text); background:var(--fill); border:1px solid var(--line); border-radius:9px;
+  padding:0 4px; font-variant-numeric:tabular-nums;
+  -moz-appearance:textfield; appearance:textfield;
+}
+.goal-ctl input::-webkit-outer-spin-button,
+.goal-ctl input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.goal-ctl input:focus-visible{outline:2px solid var(--key); outline-offset:1px}
+.goal-count{font-size:12px; color:var(--quiet); font-weight:800; min-width:58px; text-align:right; font-variant-numeric:tabular-nums}
+.goal-state{font-size:11px; font-weight:700; color:var(--quiet); min-width:56px; white-space:nowrap}
+.goal-row.done .goal-state{color:var(--ok)}
+.goal-row.done .goal-bar i{box-shadow:0 0 0 1px rgba(27,122,61,.25) inset}
+.goal-note{margin:12px 2px 0; font-size:12px; color:var(--quiet); line-height:1.55}
+.goal-note b{color:var(--text); font-weight:800}
+@media (max-width:600px){
+  .goal-row{grid-template-columns:72px minmax(50px,1fr)}
+  .goal-ctl{grid-column:1 / -1; justify-content:flex-start}
+  .goal-count{text-align:left; min-width:0}
+}
+
 .grid{display:grid; gap:12px}
 @media (min-width:680px){ .grid{grid-template-columns:1fr 1fr} }
+.app-card{
+  border-radius:20px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
+  overflow:hidden; display:flex; flex-direction:column;
+}
 .app{
   position:relative; display:grid; grid-template-columns:56px 1fr 22px; column-gap:14px;
-  align-items:start; padding:16px; border-radius:20px; background:var(--card);
-  border:1px solid var(--line); box-shadow:var(--shadow);
+  align-items:start; padding:16px; border-radius:0; background:transparent;
+  border:0; box-shadow:none; flex:1;
   transition:transform .12s ease, box-shadow .12s ease;
 }
 .app:active{transform:scale(.992)}
-.app:focus-visible{outline:3px solid var(--key); outline-offset:2px}
+.app:focus-visible{outline:3px solid var(--key); outline-offset:-3px}
 .tile{
   width:56px; height:56px; border-radius:16px; display:grid; place-items:center;
   color:#fff; font-weight:800; font-size:27px; line-height:1;
@@ -112,6 +173,76 @@ h1{margin:0; font-size:24px; font-weight:800; letter-spacing:-.03em; line-height
   margin-top:2px;
 }
 .go .ic{width:20px; height:20px}
+
+.app-summary{display:flex; flex-wrap:wrap; gap:5px; margin-top:9px}
+.app-summary .tag{
+  padding:3px 8px; border-radius:8px; background:var(--fill);
+  font-size:11px; font-weight:700; color:var(--quiet); font-variant-numeric:tabular-nums;
+}
+.app-summary .tag.ok{background:var(--ok-bg); color:var(--ok)}
+.app-summary .tag.warn{background:var(--warn-bg); color:var(--warn)}
+.app-s-empty{font-size:11.5px; color:var(--faint)}
+
+.app-foot{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  padding:9px 16px 11px; border-top:1px solid var(--line);
+}
+.today-mini{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--quiet)}
+.today-mini .mbar{width:54px; height:6px; border-radius:99px; background:var(--fill); overflow:hidden; display:inline-block}
+.today-mini .mbar i{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg, var(--a1), var(--a2)); transition:width .25s ease}
+.appendix-link{
+  font-size:12px; font-weight:800; color:var(--text); text-decoration:underline; text-underline-offset:2px;
+  padding:4px 2px; border-radius:6px;
+}
+.appendix-link:focus-visible{outline:2px solid var(--key); outline-offset:2px}
+.app-links{display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap}
+.sec-head{margin:24px 2px 10px; display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.sec-head h2{margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em}
+.sec-head .sub{font-size:12px; color:var(--quiet); font-weight:600}
+.hub .tile{font-size:25px}
+.hub .title{font-size:16.5px}
+
+/* ---------- backup / restore ---------- */
+.backup{
+  margin:18px 0 0; padding:18px 16px; border-radius:20px; background:var(--card);
+  border:1px solid var(--line); box-shadow:var(--shadow);
+}
+.backup h2{margin:0 0 8px; font-size:16px; font-weight:800; letter-spacing:-.02em}
+.backup-desc{margin:0; font-size:13px; color:var(--quiet); line-height:1.55}
+.backup-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.btn2{
+  appearance:none; border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+  min-height:44px; font:inherit; font-size:13px; font-weight:800; cursor:pointer;
+  background:var(--card); color:var(--text);
+}
+.btn2.key{background:var(--key); color:var(--on-key); border-color:transparent}
+.btn2:active{transform:translateY(1px)}
+.btn2:focus-visible{outline:2px solid var(--key); outline-offset:2px}
+.backup .storage{margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); font-size:12px; color:var(--faint)}
+
+.modal{position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:16px}
+.modal-backdrop{position:absolute; inset:0; background:rgba(10,10,12,.5)}
+.modal-card{
+  position:relative; width:min(470px,100%); max-height:86vh; overflow:auto;
+  background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:20px;
+  padding:18px; box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.modal-card h2{margin:0 0 4px; font-size:17px; font-weight:800; letter-spacing:-.02em}
+.modal-file{margin:0 0 10px; font-size:12px; color:var(--quiet); word-break:break-all}
+.pv-stats{display:flex; flex-direction:column; gap:6px; margin:10px 0; padding:10px 12px; border-radius:12px; background:var(--fill); font-size:13px}
+.pv-stats div{display:flex; justify-content:space-between; gap:10px}
+.pv-stats b{font-variant-numeric:tabular-nums}
+.pv-modes{display:flex; flex-direction:column; gap:8px; margin:10px 0 0}
+.pv-mode{display:flex; gap:8px; align-items:flex-start; padding:10px 12px; border-radius:12px; border:1px solid var(--line); font-size:13px; cursor:pointer; font-weight:700}
+.pv-mode small{display:block; color:var(--quiet); font-weight:500; line-height:1.45; margin-top:2px}
+.pv-mode input{margin-top:3px; accent-color:var(--text)}
+.pv-note{margin:10px 2px 0; font-size:12px; color:var(--quiet); line-height:1.5}
+.modal-actions{display:flex; justify-content:flex-end; gap:8px; margin-top:14px}
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+  z-index:90; background:var(--key); color:var(--on-key); padding:10px 16px; border-radius:999px;
+  font-size:13px; font-weight:700; box-shadow:0 10px 30px rgba(0,0,0,.3); max-width:92vw; text-align:center;
+}
 
 .guide{
   margin:18px 0 0; padding:18px 16px; border-radius:20px; background:var(--card);
@@ -142,7 +273,7 @@ h1{margin:0; font-size:24px; font-weight:800; letter-spacing:-.03em; line-height
       <h1>언어 학습 허브</h1>
     </div>
   </div>
-  <p class="lead">일본어 · 중국어 · 스페인어 · 튀르키예어 학습 앱을 한 곳에서. 한 번 열어 두면 인터넷 없이도 바로 쓸 수 있어요.</p>
+  <p class="lead">일본어 · 중국어 · 스페인어 · 영어 · 튀르키예어 학습 앱과 실전 모의고사 · 말하기 연습실을 한 곳에서. 한 번 열어 두면 인터넷 없이도 바로 쓸 수 있어요.</p>
 </header>
 
 <main>
@@ -153,51 +284,194 @@ h1{margin:0; font-size:24px; font-weight:800; letter-spacing:-.03em; line-height
     <button type="button" class="installbtn" id="installBtn" hidden>홈 화면에 설치</button>
   </section>
 
-  <section class="grid" aria-label="학습 앱 4개">
-      <a class="app" href="jp/" data-app="jp" style="--a1:#8E2A4B;--a2:#E36A8C">
-        <span class="tile" aria-hidden="true">あ</span>
-        <span class="appbody">
-          <span class="kicker">일본어 · JLPT N2</span>
-          <span class="title">JLPT N2 첫걸음</span>
-          <span class="desc">2027년 JLPT N2 합격 로드맵 · 오디오 3강 · 문법·한자 퀴즈 · 여행 회화</span>
-          <span class="chips"><span>오디오 3강</span><span>PDF 참고서</span><span>여행 회화 30</span></span>
-          <span class="badge" data-badge="jp" data-state="pending">오프라인 상태 확인 중…</span>
-        </span>
-        <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
-      </a>
-      <a class="app" href="zh/" data-app="zh" style="--a1:#8A4A0B;--a2:#E8A33D">
-        <span class="tile" aria-hidden="true">中</span>
-        <span class="appbody">
-          <span class="kicker">중국어 · HSK</span>
-          <span class="title">중국어 HSK 체계적 입문</span>
-          <span class="desc">2년+ 마스터리 로드맵 · 성조·병음 원리 · 오디오 2강 · HSK 단어·표현</span>
-          <span class="chips"><span>오디오 2강</span><span>PDF 참고서</span><span>로드맵 5단계</span></span>
-          <span class="badge" data-badge="zh" data-state="pending">오프라인 상태 확인 중…</span>
-        </span>
-        <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
-      </a>
-      <a class="app" href="es/" data-app="es" style="--a1:#0F5B4E;--a2:#38A38C">
-        <span class="tile" aria-hidden="true">Ñ</span>
-        <span class="appbody">
-          <span class="kicker">스페인어 · DELE A1–C1</span>
-          <span class="title">스페인어 DELE A1–C1</span>
-          <span class="desc">DELE C1 마스터리 로드맵 · 발음·동사 원리 · 오디오 2강 · 회화·시험 대비</span>
-          <span class="chips"><span>오디오 2강</span><span>PDF 가이드</span><span>A1–C1</span></span>
-          <span class="badge" data-badge="es" data-state="pending">오프라인 상태 확인 중…</span>
-        </span>
-        <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
-      </a>
-      <a class="app" href="tr/" data-app="tr" style="--a1:#8E1219;--a2:#DC2F3B">
-        <span class="tile" aria-hidden="true">Ş</span>
-        <span class="appbody">
-          <span class="kicker">튀르키예 · 여행 회화</span>
-          <span class="title">튀르키예 여행 회화</span>
-          <span class="desc">여행 두 번이면 충분한 필수 표현 30 · 단어 퀴즈 · MP3 · 치트시트 PDF</span>
-          <span class="chips"><span>회화 30</span><span>단어 퀴즈</span><span>MP3 · PDF</span></span>
-          <span class="badge" data-badge="tr" data-state="pending">오프라인 상태 확인 중…</span>
-        </span>
-        <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
-      </a>
+  <!-- ============ 오늘의 학습 대시보드 (스트릭 · 일일 목표) ============ -->
+  <section class="dash" aria-labelledby="dashTitle">
+    <div class="dash-head">
+      <h2 id="dashTitle">오늘의 학습 대시보드</h2>
+      <span class="dash-date" id="dashDate"></span>
+    </div>
+    <div class="streak-row">
+      <div class="streak-badge" id="streakBadge">
+        <span class="flame" aria-hidden="true">🔥</span>
+        <div class="streak-txt">
+          <b id="streakNum">0일 연속</b>
+          <span class="sub" id="streakSub">아직 학습 기록이 없어요</span>
+        </div>
+      </div>
+      <div class="streak-meta">
+        <span class="pill sm">최장 <b id="streakLongest">0</b>일</span>
+        <span class="pill sm">누적 학습 <b id="streakDays">0</b>일</span>
+        <span class="pill sm">오늘 총 <b id="todayTotal">0</b>개</span>
+      </div>
+    </div>
+    <div class="goals" id="goalList" role="group" aria-label="언어별 일일 목표"></div>
+    <p class="goal-note">목표는 <b>5~100</b> 사이에서 조정할 수 있어요. 앱에서 단어를 듣거나(🔊) 복습 카드를 풀면 오늘 학습 수와 연속 학습일이 자동으로 올라가요.</p>
+  </section>
+
+  <section class="grid" aria-label="학습 앱 5개">
+      <div class="app-card" data-appcard="jp" style="--a1:#8E2A4B;--a2:#E36A8C">
+        <a class="app" href="jp/" data-app="jp" style="--a1:#8E2A4B;--a2:#E36A8C">
+          <span class="tile" aria-hidden="true">あ</span>
+          <span class="appbody">
+            <span class="kicker">일본어 · JLPT N2</span>
+            <span class="title">JLPT N2 첫걸음</span>
+            <span class="desc">2027년 JLPT N2 합격 로드맵 · 오디오 3강 · 문법·한자 퀴즈 · 여행 회화</span>
+            <span class="chips"><span>오디오 3강</span><span>PDF 참고서</span><span>여행 회화 30</span></span>
+            <span class="app-summary" data-summary="jp"><span class="app-s-empty">진도 불러오는 중…</span></span>
+            <span class="badge" data-badge="jp" data-state="pending">오프라인 상태 확인 중…</span>
+          </span>
+          <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
+        </a>
+        <div class="app-foot">
+          <span class="today-mini" data-today="jp"><span class="mbar"><i></i></span><span class="tmtxt">오늘 0 / 20</span></span>
+          <span class="app-links">
+            <a class="appendix-link" href="jp/vocab-appendix.html">📚 품사별 단어장 부록</a>
+            <a class="appendix-link" href="speaking-lab/index.html?lang=jp">🗣️ 말하기 연습</a>
+          </span>
+        </div>
+      </div>
+      <div class="app-card" data-appcard="zh" style="--a1:#8A4A0B;--a2:#E8A33D">
+        <a class="app" href="zh/" data-app="zh" style="--a1:#8A4A0B;--a2:#E8A33D">
+          <span class="tile" aria-hidden="true">中</span>
+          <span class="appbody">
+            <span class="kicker">중국어 · HSK</span>
+            <span class="title">중국어 HSK 체계적 입문</span>
+            <span class="desc">2년+ 마스터리 로드맵 · 성조·병음 원리 · 오디오 2강 · HSK 단어·표현</span>
+            <span class="chips"><span>오디오 2강</span><span>PDF 참고서</span><span>로드맵 5단계</span></span>
+            <span class="app-summary" data-summary="zh"><span class="app-s-empty">진도 불러오는 중…</span></span>
+            <span class="badge" data-badge="zh" data-state="pending">오프라인 상태 확인 중…</span>
+          </span>
+          <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
+        </a>
+        <div class="app-foot">
+          <span class="today-mini" data-today="zh"><span class="mbar"><i></i></span><span class="tmtxt">오늘 0 / 20</span></span>
+          <span class="app-links">
+            <a class="appendix-link" href="zh/vocab-appendix.html">📚 품사별 단어장 부록</a>
+            <a class="appendix-link" href="speaking-lab/index.html?lang=zh">🗣️ 말하기 연습</a>
+          </span>
+        </div>
+      </div>
+      <div class="app-card" data-appcard="es" style="--a1:#0F5B4E;--a2:#38A38C">
+        <a class="app" href="es/" data-app="es" style="--a1:#0F5B4E;--a2:#38A38C">
+          <span class="tile" aria-hidden="true">Ñ</span>
+          <span class="appbody">
+            <span class="kicker">스페인어 · DELE A1–C1</span>
+            <span class="title">스페인어 DELE A1–C1</span>
+            <span class="desc">DELE C1 마스터리 로드맵 · 발음·동사 원리 · 오디오 2강 · 회화·시험 대비</span>
+            <span class="chips"><span>오디오 2강</span><span>PDF 가이드</span><span>A1–C1</span></span>
+            <span class="app-summary" data-summary="es"><span class="app-s-empty">진도 불러오는 중…</span></span>
+            <span class="badge" data-badge="es" data-state="pending">오프라인 상태 확인 중…</span>
+          </span>
+          <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
+        </a>
+        <div class="app-foot">
+          <span class="today-mini" data-today="es"><span class="mbar"><i></i></span><span class="tmtxt">오늘 0 / 20</span></span>
+          <span class="app-links">
+            <a class="appendix-link" href="es/vocab-appendix.html">📚 품사별 단어장 부록</a>
+            <a class="appendix-link" href="speaking-lab/index.html?lang=es">🗣️ 말하기 연습</a>
+          </span>
+        </div>
+      </div>
+      <div class="app-card" data-appcard="tr" style="--a1:#8E1219;--a2:#DC2F3B">
+        <a class="app" href="tr/" data-app="tr" style="--a1:#8E1219;--a2:#DC2F3B">
+          <span class="tile" aria-hidden="true">Ş</span>
+          <span class="appbody">
+            <span class="kicker">튀르키예 · 여행 회화</span>
+            <span class="title">튀르키예 여행 회화</span>
+            <span class="desc">여행 두 번이면 충분한 필수 표현 30 · 단어 퀴즈 · MP3 · 치트시트 PDF</span>
+            <span class="chips"><span>회화 30</span><span>단어 퀴즈</span><span>MP3 · PDF</span></span>
+            <span class="app-summary" data-summary="tr"><span class="app-s-empty">진도 불러오는 중…</span></span>
+            <span class="badge" data-badge="tr" data-state="pending">오프라인 상태 확인 중…</span>
+          </span>
+          <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
+        </a>
+        <div class="app-foot">
+          <span class="today-mini" data-today="tr"><span class="mbar"><i></i></span><span class="tmtxt">오늘 0 / 10</span></span>
+          <span class="app-links">
+            <a class="appendix-link" href="tr/vocab-appendix.html">📚 품사별 단어장 부록</a>
+            <a class="appendix-link" href="speaking-lab/index.html?lang=tr">🗣️ 말하기 연습</a>
+          </span>
+        </div>
+      </div>
+      <div class="app-card" data-appcard="en" style="--a1:#1E3A8A;--a2:#3B82F6">
+        <a class="app" href="en/" data-app="en" style="--a1:#1E3A8A;--a2:#3B82F6">
+          <span class="tile" aria-hidden="true">A</span>
+          <span class="appbody">
+            <span class="kicker">🇺🇸 영어 · TOEIC 900+</span>
+            <span class="title">영어 TOEIC 900+</span>
+            <span class="desc">올인원 문법 10장 · 어휘 747 · 4단계 승급 모의시험 · 청해 10문항 · 오디오 2강 · PDF 참고서</span>
+            <span class="chips"><span>어휘 747</span><span>승급 모의시험 4단계</span><span>오디오 2강</span><span>PDF 2종</span></span>
+            <span class="app-summary" data-summary="en"><span class="app-s-empty">진도 불러오는 중…</span></span>
+            <span class="badge" data-badge="en" data-state="pending">오프라인 상태 확인 중…</span>
+          </span>
+          <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
+        </a>
+        <div class="app-foot">
+          <span class="today-mini" data-today="en"><span class="mbar"><i></i></span><span class="tmtxt">오늘 0 / 20</span></span>
+          <span class="app-links">
+            <a class="appendix-link" href="en/vocab-appendix.html">📚 품사별 단어장 부록</a>
+            <a class="appendix-link" href="speaking-lab/index.html?lang=en">🗣️ 말하기 연습</a>
+          </span>
+        </div>
+      </div>
+  </section>
+
+  <!-- ============ 특별 연습실 허브 (모의고사 문제 은행 · 말하기 연습실) ============ -->
+  <div class="sec-head">
+    <h2>특별 연습실</h2>
+    <span class="sub">실전 모의고사 · 공식 기출 자료 · 5개 언어 말하기 연습</span>
+  </div>
+  <section class="grid hubs" aria-label="특별 연습실">
+      <div class="app-card hub" data-hubcard="mock-bank" style="--a1:#3B2A8E;--a2:#7A6CF0">
+        <a class="app" href="mock-bank/index.html" style="--a1:#3B2A8E;--a2:#7A6CF0">
+          <span class="tile" aria-hidden="true">📝</span>
+          <span class="appbody">
+            <span class="kicker">특별 연습실 · 모의고사</span>
+            <span class="title">📝 실전 모의고사 문제 은행 (370문항) &amp; 공식 기출 자료실</span>
+            <span class="desc">TOEIC RC 200 · JLPT N2 60 · HSK 60 · DELE 50 — 제한시간 타이머 · OMR 답안지 · 자동 채점 · 전 문항 상세 해설</span>
+            <span class="chips"><span>370문항</span><span>타이머 · OMR · 자동 채점</span><span>공식 기출 자료 31</span></span>
+          </span>
+          <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
+        </a>
+        <div class="app-foot">
+          <span class="today-mini">TOEIC 200 · JLPT 60 · HSK 60 · DELE 50</span>
+          <a class="appendix-link" href="mock-bank/official.html">📚 공식 기출 자료실</a>
+        </div>
+      </div>
+      <div class="app-card hub" data-hubcard="speaking-lab" style="--a1:#0B5C6B;--a2:#2BB3C0">
+        <a class="app" href="speaking-lab/index.html" style="--a1:#0B5C6B;--a2:#2BB3C0">
+          <span class="tile" aria-hidden="true">🗣️</span>
+          <span class="appbody">
+            <span class="kicker">특별 연습실 · 말하기</span>
+            <span class="title">🗣️ 5개 언어 실전 롤플레이 · 말투 비교 · 쉐도잉 연습실</span>
+            <span class="desc">일본어 · 중국어 · 스페인어 · 영어 · 튀르키예어 — 실전 롤플레이 대화, 교과서 vs 원어민 말투 비교, 쉐도잉 · 마이크 발음 체크</span>
+            <span class="chips"><span>롤플레이</span><span>말투 비교</span><span>쉐도잉</span><span>5개 언어</span></span>
+          </span>
+          <span class="go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"></use></svg></span>
+        </a>
+        <div class="app-foot">
+          <span class="today-mini">일본어 · 중국어 · 스페인어 · 영어 · 튀르키예어</span>
+          <span class="app-links">
+            <a class="appendix-link" href="speaking-lab/index.html?lang=jp">🇯🇵 일본어</a>
+            <a class="appendix-link" href="speaking-lab/index.html?lang=zh">🇨🇳 중국어</a>
+            <a class="appendix-link" href="speaking-lab/index.html?lang=es">🇪🇸 스페인어</a>
+            <a class="appendix-link" href="speaking-lab/index.html?lang=en">🇺🇸 영어</a>
+            <a class="appendix-link" href="speaking-lab/index.html?lang=tr">🇹🇷 튀르키예어</a>
+          </span>
+        </div>
+      </div>
+  </section>
+
+  <!-- ============ 학습 기록 백업 / 불러오기 ============ -->
+  <section class="backup" aria-labelledby="backupTitle">
+    <h2 id="backupTitle">학습 기록 백업 · 불러오기</h2>
+    <p class="backup-desc">폰과 태블릿 사이에서 학습 기록을 옮겨요. 단어 체크·오답 표시·복습 일정(SRS)·연속 학습일·일일 목표까지 이 기기의 모든 학습 데이터를 JSON 파일 하나로 백업하고 다시 불러올 수 있어요.</p>
+    <div class="backup-actions">
+      <button type="button" class="btn2 key" id="exportBtn">📤 전체 기록 백업(JSON)</button>
+      <button type="button" class="btn2" id="importBtn">📥 기록 불러오기(JSON)</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <p class="storage" id="backupInfo">저장된 학습 항목 확인 중…</p>
   </section>
 
   <section class="guide" aria-labelledby="guideTitle">
@@ -213,10 +487,41 @@ h1{margin:0; font-size:24px; font-weight:800; letter-spacing:-.03em; line-height
 
 <footer class="foot">정적 웹 호스팅(GitHub Pages 등)에 이 폴더를 그대로 올려서 사용하세요.</footer>
 
+<!-- ============ 불러오기 미리보기 모달 ============ -->
+<div class="modal" id="importModal" hidden>
+  <div class="modal-backdrop" data-import-cancel="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <h2 id="importTitle">📥 기록 불러오기 미리보기</h2>
+    <p class="modal-file" id="importFileName"></p>
+    <div class="pv-stats">
+      <div><span>백업 항목</span><b id="pvTotal">0</b></div>
+      <div><span>새로 추가될 항목</span><b id="pvAdd">0</b></div>
+      <div><span>기존과 값이 다른 항목</span><b id="pvDiff">0</b></div>
+      <div><span>이 기기에만 있는 항목</span><b id="pvOnly">0</b></div>
+    </div>
+    <div class="pv-modes" role="radiogroup" aria-label="불러오기 방식">
+      <label class="pv-mode">
+        <input type="radio" name="importMode" value="merge" checked>
+        <span><b>병합 (권장)</b><small>이 기기에 없는 항목만 추가하고, 기존 기록은 그대로 둬요.</small></span>
+      </label>
+      <label class="pv-mode">
+        <input type="radio" name="importMode" value="overwrite">
+        <span><b>덮어쓰기</b><small>이 기기의 학습 기록을 백업 내용으로 모두 바꿔요. (이 기기에만 있던 항목은 삭제)</small></span>
+      </label>
+    </div>
+    <p class="pv-note" id="pvNote"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn2" data-import-cancel="1">취소</button>
+      <button type="button" class="btn2 key" id="importApply">불러오기</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
 <script>
 (function () {
   'use strict';
-  var PROBES = {"jp": ["jp/index.html", "jp/jlpt_lesson1.mp3", "jp/jlpt_lesson2.mp3", "jp/jlpt_lesson3.mp3"], "zh": ["zh/index.html", "zh/chinese_lesson1.mp3", "zh/chinese_lesson2.mp3"], "es": ["es/index.html", "es/spanish_lesson1.mp3", "es/spanish_lesson2.mp3"], "tr": ["tr/index.html", "tr/turkish_travel.mp3"]};
+  var PROBES = {"jp": ["jp/index.html", "jp/jlpt_lesson1.mp3", "jp/jlpt_lesson2.mp3", "jp/jlpt_lesson3.mp3"], "zh": ["zh/index.html", "zh/chinese_lesson1.mp3", "zh/chinese_lesson2.mp3"], "es": ["es/index.html", "es/spanish_lesson1.mp3", "es/spanish_lesson2.mp3"], "tr": ["tr/index.html", "tr/turkish_travel.mp3"], "en": ["en/index.html", "en/toeic_lesson1.mp3", "en/toeic_lesson2.mp3"]};
   var KEYS = Object.keys(PROBES);
   var $ = function (s) { return document.querySelector(s); };
 
@@ -299,7 +604,7 @@ h1{margin:0; font-size:24px; font-weight:800; letter-spacing:-.03em; line-height
       allReady = okCount === KEYS.length;
       if (cacheText) {
         cacheText.textContent = allReady
-          ? '4개 앱 모두 오프라인 준비됨'
+          ? (KEYS.length + '개 앱 모두 오프라인 준비됨')
           : '오프라인 저장 중… (' + okCount + '/' + KEYS.length + ')';
       }
       return allReady;
@@ -358,6 +663,602 @@ h1{margin:0; font-size:24px; font-weight:800; letter-spacing:-.03em; line-height
         ' / 기기 허용 공간 ' + fmtMB(est.quota);
     }).catch(function () {});
   }
+})();
+</script>
+
+<script>
+/* ==================================================================
+   오늘의 대시보드 · 진도 요약 · JSON 백업/불러오기
+   (shared module ../shared/study-enhancer.js 와 같은 localStorage 키 사용)
+     langhub.streak    { dates:[], current, longest, lastDate }
+     langhub.dailyGoal { goals:{jp,zh,es,tr,en}, counts:{date,jp,zh,es,tr,en} }
+     langhub.srs.<lang>.<id>  복습 카드 (study-enhancer.js)
+   ================================================================== */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var LANG_META = [
+    { id: 'jp', name: '일본어', sub: 'JLPT N2', a1: '#8E2A4B', a2: '#E36A8C', def: 20 },
+    { id: 'zh', name: '중국어', sub: 'HSK', a1: '#8A4A0B', a2: '#E8A33D', def: 20 },
+    { id: 'es', name: '스페인어', sub: 'DELE A1–C1', a1: '#0F5B4E', a2: '#38A38C', def: 20 },
+    { id: 'tr', name: '튀르키예어', sub: '여행 회화', a1: '#8E1219', a2: '#DC2F3B', def: 10 },
+    { id: 'en', name: '영어', sub: 'TOEIC 900+', a1: '#1E3A8A', a2: '#3B82F6', def: 20 }
+  ];
+  var META = {};
+  LANG_META.forEach(function (m) { META[m.id] = m; });
+
+  /* 학습 데이터로 취급하는 localStorage 키 접두어
+     (새 부록 페이지 등에서 키가 추가되면 여기에만 더하면 백업에 자동 포함됩니다) */
+  var LEARNING_PREFIXES = ['jlpt.', 'chinese-hsk.', 'hsk.', 'spanish-dele.', 'turkish-travel.', 'langhub.', 'cv:', 'qz:', 'toeic.', 'mockbank.', 'vocabAppendix:', 'vocab-appendix.', 'appendix.'];
+  var EXAM_TOTALS = { jp: 4, zh: 4, es: 5, en: 4 };
+  var TR_PHRASES_TOTAL = 30, TR_QUIZ_TOTAL = 10, ZH_QUIZ_TOTAL = 10;
+
+  /* ---------- helpers ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dateStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function parseDate(s) {
+    var a = String(s || '').split('-');
+    return new Date(parseInt(a[0], 10) || 1970, (parseInt(a[1], 10) || 1) - 1, parseInt(a[2], 10) || 1);
+  }
+  function addDays(s, n) {
+    var d = parseDate(s);
+    d.setDate(d.getDate() + n);
+    return dateStr(d);
+  }
+  function todayStr() { return dateStr(new Date()); }
+  function fmtWhen(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function lsKeys() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k != null) out.push(k);
+      }
+    } catch (e) {}
+    return out;
+  }
+  function readJSON(k, fb) {
+    var raw = lsGet(k);
+    if (raw == null) return fb;
+    try {
+      var v = JSON.parse(raw);
+      return v == null ? fb : v;
+    } catch (e) { return fb; }
+  }
+  function writeJSON(k, v) { return lsSet(k, JSON.stringify(v)); }
+
+  function isLearningKey(k) {
+    for (var i = 0; i < LEARNING_PREFIXES.length; i++) {
+      if (k.indexOf(LEARNING_PREFIXES[i]) === 0) return true;
+    }
+    return false;
+  }
+  function learningKeys() {
+    return lsKeys().filter(isLearningKey);
+  }
+  function collectLearningData() {
+    var data = {};
+    learningKeys().forEach(function (k) {
+      var v = lsGet(k);
+      if (v != null) data[k] = v;
+    });
+    return data;
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 3200);
+  }
+
+  /* ---------- streak & daily goal (read-only view; records are written by study-enhancer.js) ---------- */
+  function getStreak() {
+    var raw = readJSON('langhub.streak', null);
+    var s = (raw && typeof raw === 'object') ? raw : {};
+    var dates = Array.isArray(s.dates) ? s.dates.filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }) : [];
+    var seen = {}, uniq = [];
+    dates.forEach(function (d) { if (!seen[d]) { seen[d] = true; uniq.push(d); } });
+    uniq.sort();
+    var current = parseInt(s.current, 10);
+    if (!(current >= 0)) current = 0;
+    var longest = parseInt(s.longest, 10);
+    if (!(longest >= 0)) longest = 0;
+    if (!longest) longest = current;
+    var lastDate = (typeof s.lastDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.lastDate))
+      ? s.lastDate : (uniq.length ? uniq[uniq.length - 1] : null);
+    var t = todayStr();
+    var alive = lastDate === t || lastDate === addDays(t, -1);
+    var shown = alive ? current : 0;
+    return {
+      current: shown, stored: current, longest: Math.max(longest, current), lastDate: lastDate,
+      total: uniq.length, todayDone: uniq.indexOf(t) >= 0
+    };
+  }
+
+  function getDailyGoal() {
+    var raw = readJSON('langhub.dailyGoal', null);
+    raw = (raw && typeof raw === 'object') ? raw : {};
+    var gRaw = (raw.goals && typeof raw.goals === 'object') ? raw.goals : {};
+    var cRaw = (raw.counts && typeof raw.counts === 'object') ? raw.counts : {};
+    var t = todayStr();
+    var out = { goals: {}, counts: { date: t } };
+    LANG_META.forEach(function (m) {
+      var g = parseInt(gRaw[m.id], 10);
+      if (!(g >= 5 && g <= 100)) g = m.def;
+      out.goals[m.id] = g;
+      out.counts[m.id] = (cRaw.date === t) ? Math.max(0, parseInt(cRaw[m.id], 10) || 0) : 0;
+    });
+    return out;
+  }
+
+  /* ---------- progress aggregation from app localStorage keys ---------- */
+  function progressCounts() {
+    var p = {
+      jp: { exam: 0, vocab: 0, vRev: 0, kanji: 0, roadmap: 0, travel: 0 },
+      zh: { exam: 0, rm: 0, basics: 0, phr: 0, miss: 0, best: null },
+      es: { exam: 0, vocab: 0, roadmap: 0, conv: 0, review: 0 },
+      tr: { phr: 0, best: null },
+      en: { exam: 0, vocab: 0, roadmap: 0 }
+    };
+    lsKeys().forEach(function (k) {
+      var v = lsGet(k);
+      if (k.indexOf('jlpt.exam.') === 0) {
+        if (/\.pass$/.test(k) && v === '1') p.jp.exam++;
+      } else if (k.indexOf('jlpt.vocab.mark.') === 0) {
+        if (v === 'know') p.jp.vocab++;
+        else if (v === 'unsure' || v === 'unknown') p.jp.vRev++;
+      } else if (k.indexOf('jlpt.kanji.mark.') === 0) {
+        if (v === 'know') p.jp.kanji++;
+      } else if (k.indexOf('jlpt.roadmap.') === 0) {
+        if (v === '1') p.jp.roadmap++;
+      } else if (k.indexOf('jlpt.travel.') === 0) {
+        if (v === '1') p.jp.travel++;
+      } else if (k.indexOf('hsk.') === 0 || k.indexOf('chinese-hsk.') === 0) {
+        if (/\.pass$/.test(k) && v === '1') p.zh.exam++;
+        else if ((k.indexOf('hsk.rm.') === 0 || k.indexOf('chinese-hsk.rm.') === 0) && v === '1') p.zh.rm++;
+        else if ((k.indexOf('hsk.basics.') === 0 || k.indexOf('chinese-hsk.basics.') === 0) && v === '1') p.zh.basics++;
+        else if ((k.indexOf('hsk.phrase.') === 0 || k.indexOf('chinese-hsk.phrase.') === 0) && v === '1') p.zh.phr++;
+        else if ((k.indexOf('hsk.miss.') === 0 || k.indexOf('chinese-hsk.review.') === 0 || k.indexOf('hsk.review.') === 0) && v === '1') p.zh.miss++;
+        else if (k === 'hsk.quiz.best' || k === 'chinese-hsk.quiz.best') p.zh.best = v;
+      } else if (k.indexOf('spanish-dele.') === 0) {
+        if (/\.pass$/.test(k) && v === '1') p.es.exam++;
+        else if (k.indexOf('spanish-dele.vocab.') === 0 && v === '1') p.es.vocab++;
+        else if (k.indexOf('spanish-dele.roadmap.') === 0 && v === '1') p.es.roadmap++;
+        else if (k.indexOf('spanish-dele.conv.') === 0 && v === '1') p.es.conv++;
+        else if (k.indexOf('spanish-dele.review.') === 0 && v === '1') p.es.review++;
+      } else if (k.indexOf('cv:') === 0) {
+        if (v === '1') p.tr.phr++;
+      } else if (k === 'qz:best') {
+        p.tr.best = v;
+      } else if (k.indexOf('turkish-travel.') === 0) {
+        if (v === '1') p.tr.phr++;
+      } else if (k.indexOf('toeic.') === 0) {
+        if (/\.pass$/.test(k) && v === '1') p.en.exam++;
+        else if (k.indexOf('toeic.vocab.done.') === 0 && v === '1') p.en.vocab++;
+        else if (k.indexOf('toeic.roadmap.') === 0 && v === '1') p.en.roadmap++;
+      }
+    });
+    return p;
+  }
+
+  function tag(text, cls) {
+    return '<span class="tag' + (cls ? ' ' + cls : '') + '">' + escHtml(text) + '</span>';
+  }
+
+  function summaryHtml(id, p) {
+    var d = p[id], parts = [];
+    if (id === 'jp') {
+      if (!d.exam && !d.vocab && !d.vRev && !d.kanji && !d.roadmap && !d.travel) return '';
+      parts.push(tag('승급 배지 ' + d.exam + '/' + EXAM_TOTALS.jp, d.exam ? 'ok' : ''));
+      parts.push(tag('외운 단어 ' + d.vocab));
+      if (d.vRev) parts.push(tag('헷갈림 ' + d.vRev, 'warn'));
+      parts.push(tag('한자 ' + d.kanji));
+      parts.push(tag('로드맵 ' + d.roadmap));
+      parts.push(tag('여행 회화 ' + d.travel));
+    } else if (id === 'zh') {
+      if (!d.exam && !d.rm && !d.basics && !d.phr && !d.miss && d.best == null) return '';
+      parts.push(tag('승급 배지 ' + d.exam + '/' + EXAM_TOTALS.zh, d.exam ? 'ok' : ''));
+      parts.push(tag('회화 체크 ' + d.phr));
+      parts.push(tag('로드맵 ' + d.rm));
+      if (d.basics) parts.push(tag('기초 원리 ' + d.basics));
+      if (d.miss) parts.push(tag('복습 필요 ' + d.miss, 'warn'));
+      if (d.best != null) parts.push(tag('퀴즈 최고 ' + d.best + '/' + ZH_QUIZ_TOTAL));
+    } else if (id === 'es') {
+      if (!d.exam && !d.vocab && !d.roadmap && !d.conv && !d.review) return '';
+      parts.push(tag('승급 배지 ' + d.exam + '/' + EXAM_TOTALS.es, d.exam ? 'ok' : ''));
+      parts.push(tag('외운 단어 ' + d.vocab));
+      parts.push(tag('로드맵 ' + d.roadmap));
+      parts.push(tag('회화 ' + d.conv));
+      if (d.review) parts.push(tag('헷갈림 ' + d.review, 'warn'));
+    } else if (id === 'tr') {
+      if (!d.phr && d.best == null) return '';
+      parts.push(tag('외운 회화 ' + d.phr + '/' + TR_PHRASES_TOTAL));
+      if (d.best != null) parts.push(tag('퀴즈 최고 ' + d.best + '/' + TR_QUIZ_TOTAL));
+    } else if (id === 'en') {
+      if (!d.exam && !d.vocab && !d.roadmap) return '';
+      parts.push(tag('승급 배지 ' + d.exam + '/' + EXAM_TOTALS.en, d.exam ? 'ok' : ''));
+      parts.push(tag('외운 단어 ' + d.vocab));
+      parts.push(tag('로드맵 ' + d.roadmap));
+    }
+    return parts.join('');
+  }
+
+  /* ---------- goal rows (built once) ---------- */
+  var goalRefs = {};
+  function buildGoals() {
+    var host = $('#goalList');
+    if (!host) return;
+    host.innerHTML = '';
+    LANG_META.forEach(function (m) {
+      var row = document.createElement('div');
+      row.className = 'goal-row';
+      row.setAttribute('data-lang', m.id);
+      row.style.setProperty('--a1', m.a1);
+      row.style.setProperty('--a2', m.a2);
+      row.innerHTML =
+        '<span class="goal-name"><b>' + m.name + '</b><small>' + m.sub + '</small></span>' +
+        '<div class="goal-bar" role="progressbar" aria-label="' + m.name + ' 오늘의 목표 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>' +
+        '<div class="goal-ctl">' +
+          '<button type="button" class="step" data-step="-5" aria-label="' + m.name + ' 목표 5 줄이기">−</button>' +
+          '<input type="number" min="5" max="100" step="1" inputmode="numeric" aria-label="' + m.name + ' 일일 목표 (5~100)" value="' + m.def + '">' +
+          '<button type="button" class="step" data-step="5" aria-label="' + m.name + ' 목표 5 늘리기">＋</button>' +
+          '<span class="goal-count">0 / ' + m.def + '</span>' +
+          '<span class="goal-state">' + m.def + '개 남음</span>' +
+        '</div>';
+      host.appendChild(row);
+
+      var ref = {
+        row: row,
+        input: row.querySelector('input'),
+        bar: row.querySelector('.goal-bar'),
+        barFill: row.querySelector('.goal-bar i'),
+        count: row.querySelector('.goal-count'),
+        state: row.querySelector('.goal-state')
+      };
+      goalRefs[m.id] = ref;
+
+      $$('.step', row).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cur = parseInt(ref.input.value, 10);
+          if (!(cur >= 5 && cur <= 100)) cur = getDailyGoal().goals[m.id];
+          setGoal(m.id, cur + parseInt(btn.getAttribute('data-step'), 10));
+        });
+      });
+      ref.input.addEventListener('change', function () {
+        var v = parseInt(ref.input.value, 10);
+        if (!(v >= 5 && v <= 100)) {
+          v = isFinite(v) ? Math.max(5, Math.min(100, v)) : getDailyGoal().goals[m.id];
+        }
+        setGoal(m.id, v);
+      });
+      ref.input.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); ref.input.blur(); }
+      });
+    });
+  }
+
+  function setGoal(lang, value) {
+    var v = Math.round(Number(value));
+    if (!isFinite(v)) v = getDailyGoal().goals[lang];
+    v = Math.max(5, Math.min(100, v));
+    var raw = readJSON('langhub.dailyGoal', null);
+    raw = (raw && typeof raw === 'object') ? raw : {};
+    if (!raw.goals || typeof raw.goals !== 'object') raw.goals = {};
+    raw.goals[lang] = v;
+    writeJSON('langhub.dailyGoal', raw);
+    if (goalRefs[lang]) goalRefs[lang].input.value = v;
+    updateDashboard(true);
+    toast(META[lang].name + ' 일일 목표를 ' + v + '개로 저장했어요');
+  }
+
+  /* ---------- dashboard render ---------- */
+  var lastSig = '';
+  function snapshot() {
+    var t = todayStr();
+    return {
+      t: t,
+      streak: getStreak(),
+      goal: getDailyGoal(),
+      prog: progressCounts(),
+      backup: readJSON('langhub.backup', null) || {},
+      count: learningKeys().length
+    };
+  }
+
+  function updateDashboard(force) {
+    var snap = snapshot();
+    var sig = JSON.stringify(snap);
+    if (!force && sig === lastSig) return;
+    lastSig = sig;
+
+    var d = new Date();
+    var dow = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    var dd = $('#dashDate');
+    if (dd) dd.textContent = snap.t + ' (' + dow + ')';
+
+    /* streak */
+    var st = snap.streak;
+    var sn = $('#streakNum'), ss = $('#streakSub');
+    if (sn) sn.textContent = st.current > 0 ? (st.current + '일 연속 🔥') : '0일 연속';
+    if (ss) {
+      var sub;
+      if (st.current > 0) {
+        sub = st.todayDone ? ('오늘이 ' + st.current + '일째! 오늘도 학습 완료 ✓') : ('오늘 학습하면 ' + (st.current + 1) + '일째 이어져요!');
+      } else if (st.lastDate) {
+        sub = '연속 기록이 끊겼어요 — 오늘 다시 시작하면 1일째!';
+      } else {
+        sub = '아직 학습 기록이 없어요 — 앱에서 첫 학습을 시작해 보세요.';
+      }
+      ss.textContent = sub;
+    }
+    var sl = $('#streakLongest'), sd = $('#streakDays');
+    if (sl) sl.textContent = st.longest;
+    if (sd) sd.textContent = st.total;
+
+    /* goals */
+    var g = snap.goal;
+    var totalToday = 0;
+    LANG_META.forEach(function (m) {
+      var ref = goalRefs[m.id];
+      if (!ref) return;
+      var count = g.counts[m.id], goal = g.goals[m.id];
+      totalToday += count;
+      var pct = goal ? Math.min(100, Math.round(count / goal * 100)) : 0;
+      ref.barFill.style.width = pct + '%';
+      ref.bar.setAttribute('aria-valuenow', String(pct));
+      ref.count.textContent = count + ' / ' + goal;
+      ref.state.textContent = count >= goal ? '달성! 🎉' : ((goal - count) + '개 남음');
+      ref.row.classList.toggle('done', count >= goal);
+      if (document.activeElement !== ref.input) ref.input.value = goal;
+    });
+    var tt = $('#todayTotal');
+    if (tt) tt.textContent = totalToday;
+
+    /* per-app summaries & today mini bars */
+    LANG_META.forEach(function (m) {
+      var host = $('[data-summary="' + m.id + '"]');
+      if (host) {
+        var html = summaryHtml(m.id, snap.prog);
+        host.innerHTML = html || '<span class="app-s-empty">아직 학습 기록이 없어요 — 첫 학습을 시작해 보세요</span>';
+      }
+      var mini = $('[data-today="' + m.id + '"]');
+      if (mini) {
+        var c = g.counts[m.id], goal = g.goals[m.id];
+        var mpt = goal ? Math.min(100, Math.round(c / goal * 100)) : 0;
+        var fill = mini.querySelector('i');
+        if (fill) fill.style.width = mpt + '%';
+        var mt = mini.querySelector('.tmtxt');
+        if (mt) mt.textContent = '오늘 ' + c + ' / ' + goal + (c >= goal ? ' 🎉' : '');
+      }
+    });
+
+    /* backup info */
+    var bi = $('#backupInfo');
+    if (bi) {
+      var s = '이 기기에 저장된 학습 항목 ' + snap.count + '개';
+      if (snap.backup.lastExportAt) s += ' · 마지막 백업 ' + fmtWhen(snap.backup.lastExportAt);
+      if (snap.backup.lastImportAt) s += ' · 마지막 불러오기 ' + fmtWhen(snap.backup.lastImportAt);
+      bi.textContent = s;
+    }
+  }
+
+  /* ---------- export ---------- */
+  function doExport() {
+    var data = collectLearningData();
+    var now = new Date();
+    var payload = {
+      app: 'language-study-hub',
+      format: 'langhub-backup',
+      version: 1,
+      exportedAt: now.toISOString(),
+      exportedAtLocal: fmtWhen(now.toISOString()),
+      keyCount: Object.keys(data).length,
+      data: data
+    };
+    var fname = 'language-study-backup-' + todayStr() + '.json';
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1500);
+
+    var meta = readJSON('langhub.backup', null);
+    meta = (meta && typeof meta === 'object') ? meta : {};
+    meta.lastExportAt = payload.exportedAt;
+    meta.lastExportFile = fname;
+    meta.lastExportCount = payload.keyCount;
+    writeJSON('langhub.backup', meta);
+    updateDashboard(true);
+    if (payload.keyCount === 0) toast('📤 백업할 학습 기록이 없어 빈 백업 파일을 만들었어요');
+    else toast('📤 ' + payload.keyCount + '개 항목을 백업했어요 (' + fname + ')');
+  }
+
+  /* ---------- import ---------- */
+  var pendingImport = null;
+
+  function normalizeImport(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+    var src = null, exportedAt = obj.exportedAt || null;
+    if (obj.data && typeof obj.data === 'object' && !Array.isArray(obj.data)) src = obj.data;
+    else src = obj;
+    var out = {}, ignored = 0, total = 0;
+    Object.keys(src).forEach(function (k) {
+      var v = src[k];
+      if (typeof v === 'string') { total++; if (isLearningKey(k)) out[k] = v; else ignored++; }
+      else if (typeof v === 'number' || typeof v === 'boolean') { total++; if (isLearningKey(k)) out[k] = String(v); else ignored++; }
+      else ignored++;
+    });
+    if (!total || Object.keys(out).length === 0) return null;
+    return { data: out, ignored: ignored, exportedAt: exportedAt };
+  }
+
+  function handleImportFile(file) {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { toast('파일이 너무 커요 (5MB 이하만 불러올 수 있어요)'); return; }
+    var reader = new FileReader();
+    reader.onerror = function () { toast('❌ 파일을 읽지 못했어요.'); };
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result || ''));
+        var norm = normalizeImport(parsed);
+        if (!norm) throw new Error('no learning keys');
+        pendingImport = { fileName: file.name, data: norm.data, ignored: norm.ignored, exportedAt: norm.exportedAt };
+        showImportPreview();
+      } catch (e) {
+        pendingImport = null;
+        toast('❌ 백업 파일을 읽지 못했어요. language-study-backup JSON 파일인지 확인해 주세요.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function showImportPreview() {
+    if (!pendingImport) return;
+    var cur = collectLearningData();
+    var imp = pendingImport.data;
+    var add = 0, diff = 0, same = 0, onlyLocal = 0;
+    Object.keys(imp).forEach(function (k) {
+      if (!(k in cur)) add++;
+      else if (cur[k] !== imp[k]) diff++;
+      else same++;
+    });
+    Object.keys(cur).forEach(function (k) { if (!(k in imp)) onlyLocal++; });
+
+    var f = $('#importFileName');
+    if (f) {
+      f.textContent = '파일: ' + pendingImport.fileName +
+        (pendingImport.exportedAt ? ' · 백업 시각: ' + fmtWhen(pendingImport.exportedAt) : '') +
+        ' · 항목 ' + Object.keys(imp).length + '개' +
+        (pendingImport.ignored ? ' (학습 기록 외 ' + pendingImport.ignored + '개 항목은 건너뜀)' : '');
+    }
+    var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
+    set('#pvTotal', Object.keys(imp).length);
+    set('#pvAdd', add);
+    set('#pvDiff', diff);
+    set('#pvOnly', onlyLocal);
+
+    var note = $('#pvNote');
+    if (note) {
+      note.textContent = '병합: 새 항목 ' + add + '개 추가 · 기존 기록 유지 (값이 다른 ' + diff + '개는 기기 값 유지). ' +
+        '덮어쓰기: 백업 내용으로 모두 교체' + (onlyLocal ? ' · 이 기기에만 있는 ' + onlyLocal + '개 항목 삭제' : '') + '.';
+    }
+    var modal = $('#importModal');
+    if (modal) modal.hidden = false;
+    var mergeRadio = $('input[name="importMode"][value="merge"]');
+    if (mergeRadio) mergeRadio.checked = true;
+  }
+
+  function closeImportModal() {
+    var modal = $('#importModal');
+    if (modal) modal.hidden = true;
+    pendingImport = null;
+  }
+
+  function applyImport() {
+    if (!pendingImport) return;
+    var imp = pendingImport.data;
+    var checked = $('input[name="importMode"]:checked');
+    var mode = checked ? checked.value : 'merge';
+    var applied = 0, removed = 0;
+    if (mode === 'overwrite') {
+      learningKeys().forEach(function (k) {
+        if (!(k in imp)) { lsDel(k); removed++; }
+      });
+      Object.keys(imp).forEach(function (k) { if (lsSet(k, imp[k])) applied++; });
+    } else {
+      Object.keys(imp).forEach(function (k) {
+        if (lsGet(k) == null && lsSet(k, imp[k])) applied++;
+      });
+    }
+    var meta = readJSON('langhub.backup', null);
+    meta = (meta && typeof meta === 'object') ? meta : {};
+    meta.lastImportAt = new Date().toISOString();
+    meta.lastImportFile = pendingImport.fileName;
+    meta.lastImportMode = mode;
+    meta.lastImportApplied = applied;
+    writeJSON('langhub.backup', meta);
+
+    var fileName = pendingImport.fileName;
+    closeImportModal();
+    updateDashboard(true);
+    if (mode === 'overwrite') {
+      toast('✅ 덮어쓰기 완료 — ' + applied + '개 항목 복원' + (removed ? ' · ' + removed + '개 정리' : ''));
+    } else {
+      toast('✅ 병합 완료 — ' + applied + '개 항목 추가 (' + fileName + ')');
+    }
+  }
+
+  /* ---------- events ---------- */
+  function bind() {
+    var exportBtn = $('#exportBtn');
+    if (exportBtn) exportBtn.addEventListener('click', doExport);
+
+    var importBtn = $('#importBtn');
+    var importInput = $('#importFile');
+    if (importBtn && importInput) {
+      importBtn.addEventListener('click', function () { importInput.click(); });
+      importInput.addEventListener('change', function () {
+        var file = importInput.files && importInput.files[0];
+        if (file) handleImportFile(file);
+        importInput.value = '';
+      });
+    }
+
+    var modal = $('#importModal');
+    if (modal) {
+      modal.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (t && t.getAttribute && t.getAttribute('data-import-cancel') === '1') closeImportModal();
+      });
+    }
+    var applyBtn = $('#importApply');
+    if (applyBtn) applyBtn.addEventListener('click', applyImport);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && modal && !modal.hidden) closeImportModal();
+    });
+
+    window.addEventListener('storage', function () { updateDashboard(); });
+    window.addEventListener('focus', function () { updateDashboard(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') updateDashboard();
+    });
+    window.addEventListener('langhub:updated', function () { updateDashboard(); });
+  }
+
+  buildGoals();
+  bind();
+  updateDashboard(true);
+  setInterval(function () {
+    if (document.visibilityState !== 'hidden') updateDashboard();
+  }, 2000);
 })();
 </script>
 </body>
